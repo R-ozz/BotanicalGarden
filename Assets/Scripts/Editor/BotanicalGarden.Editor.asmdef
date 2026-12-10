@@ -7,7 +7,8 @@
         "NavMeshPlus",
         "UnityEngine.UI",
         "Unity.2D.Sprite.Editor",
-        "Unity.RenderPipelines.Universal.Runtime"
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime"
     ],
     "includePlatforms": ["Editor"],
     "autoReferenced": false

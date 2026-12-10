@@ -14,7 +14,7 @@ namespace BotanicalGarden.World
     public class PlantController : Interactable
     {
         public string spotId;
-        public LightPreference light = LightPreference.Bright;
+        public LightPreference spotLight = LightPreference.Bright;
         [Tooltip("If set, the spot is only usable after this expansion is unlocked.")]
         public string requiredExpansionId;
 
@@ -52,7 +52,7 @@ namespace BotanicalGarden.World
         void Bind()
         {
             if (PlantManager.Instance == null) return;
-            _state = PlantManager.Instance.GetOrCreate(spotId, (int)light);
+            _state = PlantManager.Instance.GetOrCreate(spotId, (int)spotLight);
             _state.scene = SceneManager.GetActiveScene().name;
             _state.posX = transform.position.x; _state.posY = transform.position.y;
             Refresh();
@@ -74,7 +74,7 @@ namespace BotanicalGarden.World
                 return;
             }
             // Always re-fetch: a save load replaces the state objects.
-            _state = PlantManager.Instance.GetOrCreate(spotId, (int)light);
+            _state = PlantManager.Instance.GetOrCreate(spotId, (int)spotLight);
 
             var d = Data;
             var stage = PlantManager.StageOf(_state, d);

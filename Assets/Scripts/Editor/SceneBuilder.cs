@@ -263,7 +263,7 @@ namespace BotanicalGarden.EditorTools
                 go.transform.localScale = Vector3.one * 0.62f;
                 go.name = $"GH_Spot_{n:00}";
                 var pc = go.GetComponent<PlantController>();
-                pc.spotId = $"gh_{n:00}"; pc.light = light;
+                pc.spotId = $"gh_{n:00}"; pc.spotLight = light;
                 n++;
             }
             foreach (var x in new[] { 575f, 628f, 681f }) Spot(Px(x, 512), LightPreference.Bright);
@@ -421,7 +421,7 @@ namespace BotanicalGarden.EditorTools
                 go.transform.localScale = Vector3.one * 1.25f;
                 go.name = $"{prefix}_Spot_{i:00}";
                 var pc = go.GetComponent<PlantController>();
-                pc.spotId = $"{prefix}_{i:00}"; pc.light = LightPreference.Bright; pc.requiredExpansionId = data.id;
+                pc.spotId = $"{prefix}_{i:00}"; pc.spotLight = LightPreference.Bright; pc.requiredExpansionId = data.id;
                 go.transform.SetParent(sign.transform, true);
                 spots.Add(go);
             }
