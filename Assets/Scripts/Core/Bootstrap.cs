@@ -12,6 +12,8 @@ namespace BotanicalGarden.Core
         static void Init()
         {
             if (Object.FindAnyObjectByType<GameManager>() != null) return;
+            bool autotest = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-autotest") >= 0;
+            if (autotest) Systems.SaveManager.FileName = "autotest_save.json";
             var prefab = Resources.Load<GameObject>("GameSystems");
             if (prefab == null)
             {
@@ -20,6 +22,7 @@ namespace BotanicalGarden.Core
             }
             var go = Object.Instantiate(prefab);
             go.name = "GameSystems";
+            if (autotest) go.AddComponent<AutoTest>();
         }
     }
 }

@@ -20,6 +20,8 @@ namespace BotanicalGarden.Player
             Agent.updateRotation = false;
             Agent.updateUpAxis = false;
             Agent.speed = moveSpeed;
+            // Enabled in Start, after the scene's NavMeshSurface has registered its data (avoids "no valid NavMesh").
+            Agent.enabled = false;
         }
 
         void Start()
@@ -27,6 +29,7 @@ namespace BotanicalGarden.Player
             // Place at the requested spawn point after a scene change.
             var gm = GameManager.Instance;
             string id = gm != null && !string.IsNullOrEmpty(gm.pendingSpawnId) ? gm.pendingSpawnId : "start";
+            Agent.enabled = true;
             foreach (var sp in FindObjectsByType<World.SpawnPoint>(FindObjectsSortMode.None))
                 if (sp.id == id) { Agent.Warp(sp.transform.position); break; }
             if (!Agent.isOnNavMesh)

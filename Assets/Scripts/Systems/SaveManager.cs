@@ -14,7 +14,8 @@ namespace BotanicalGarden.Systems
         public float autosaveSeconds = 20f;
         public bool Loaded { get; private set; }
 
-        string PathMain => System.IO.Path.Combine(Application.persistentDataPath, "botanical_save.json");
+        public static string FileName = "botanical_save.json";
+        string PathMain => System.IO.Path.Combine(Application.persistentDataPath, FileName);
         string PathBak => PathMain + ".bak";
         float _timer;
 
