@@ -1,0 +1,93 @@
+# Botanical Garden – Unity MVP
+
+Cozy 2D izometrik botanik mağaza + sera yönetim oyunu (mobil öncelikli, PC'de test edilebilir).
+
+- **Unity sürümü:** 6000.4.8f1 (referans repo `Puppilica-Unity-ile-Oyun-Gelistirme` ile aynı)
+- **Paketler:** URP 17.4.0 (2D Renderer), Input System 1.19.0, UGUI 2.0.0, 2D Sprite/Tilemap, **NavMeshPlus** (proje içinde `Packages/com.h8man.2d.navmeshplus`, MIT, commit `d615919`)
+- **Sahneler:** `Assets/Scenes/Garden.unity` (ana bahçe), `Assets/Scenes/Greenhouse.unity` (sera iç mekânı)
+
+## 1. İlk açılış (bir kez)
+
+1. Unity Hub → **Add project from disk** → bu klasör. Unity **6000.4.8f1** ile aç (Windows Build Support (Mono) modülü kurulu olmalı).
+2. İlk import bitince menüden: **Botanical Garden → 1. Setup Everything**.
+   Bu komut sırasıyla:
+   - `Assets/Art` altındaki görsellerin import ayarlarını yapar (Sprite, PPU 100, sıkıştırma yok, boyut küçültme yok, pivotlar, karakter/bitki/araç sayfalarının dilimlenmesi). **PNG dosyalarına dokunmaz.**
+   - ScriptableObject'leri üretir (`Assets/ScriptableObjects`, `Assets/Resources/GameDatabase.asset`).
+   - Prefabları üretir (`Assets/Prefabs`, `Assets/Resources/GameSystems.prefab`).
+   - İki sahneyi kurar, NavMesh'i **bake eder ve kaydeder** (`Assets/Scenes/NavMesh_*.asset`), Build Settings'e ekler.
+3. `Assets/Scenes/Garden.unity` aç → **Play**.
+
+Komut satırından (Windows, hepsi + exe):
+
+```
+"C:\Program Files\Unity\Hub\Editor\6000.4.8f1\Editor\Unity.exe" -batchmode -quit -projectPath "C:\...\BotanicalGarden" -executeMethod BotanicalGarden.EditorTools.BuildScript.SetupAndBuildWindows -logFile build.log
+```
+
+## 2. Windows .exe
+
+Menü: **Botanical Garden → 2. Build Windows (x86_64)** → `Builds/Windows/BotanicalGarden.exe` (+ `BotanicalGarden_Data/`, `UnityPlayer.dll` …). Klasörün tamamı gerekir. 1600×900 pencere, yeniden boyutlandırılabilir.
+Development build olarak alınır; NavMesh/müşteri teşhis logları `%USERPROFILE%\AppData\LocalLow\Bobo\BotanicalGarden\Player.log` içine yazılır.
+
+## 3. Nasıl oynanır
+
+| Eylem | PC | Mobil |
+|---|---|---|
+| Yürü | Sol tık zemine / WASD / Oklar | Zemine dokun |
+| Etkileşim | Objeye tıkla (oyuncu NavMesh ile yürür, varınca etkileşir) | Objeye dokun |
+| Zoom | Fare tekerleği | İki parmak |
+
+Döngü: Bahçe → **Seraya Gir** → masadaki boş saksıya tıkla → tohum ek → **Sula** → büyüyünce **Hasat** → müşteriler (NavMesh) seraya girer, rafları gezer, ürün seçer, kasada sıraya girer → müşteriye ya da kasaya tıkla → **Satış**. Sipariş panosu (bahçedeki tohum dükkânının tabelası veya sol menü) → **Teslim Et** → coin + XP. Seviye 4'te Açık Yetiştirme Bahçesi, seviye 5'te Kompost Alanı açılır.
+
+## 4. Görsel eşlemesi (orijinal dosyalar birebir kopyalandı, yalnızca İngilizce dosya adı verildi)
+
+| Yüklenen dosya | Projede | Kullanım |
+|---|---|---|
+| Ana Sera.png | Art/Greenhouses/MainGreenhouse_AnaSera.png | Bahçede ana sera, seraya giriş kapısı |
+| Empty_Sera.png | Art/UI/Backgrounds/GreenhouseInterior_Empty.png | Sera iç mekân arka planı (zemin/mobilyalar buradan izlenip NavMesh'e çevrildi) |
+| Yeni çiçek tohumları ve temel siparişler.png | Art/Environment/Buildings/SeedShopOrderBoard.png | Tohum dükkânı + sipariş panosu |
+| Saksı Değişimi ve Toprak İstasyonu..png | …/RepotSoilStation.png | Lv3 toprak & saksı istasyonu |
+| Açık Yetiştirme Bahçesi..png | …/OpenGrowingGarden.png | Lv4 genişleme alanı |
+| Kompost Alanı.png | …/CompostArea.png | Lv5 kompost + ilk bahçe genişlemesi |
+| Tropikal Cam Serası / Yeni Sera Alanı / Egzotik nadir Bitki Serası | Art/Greenhouses/ | Kilitli gelecek alanlar (Lv10/15/20, dekoratif) |
+| Plants.png | Art/Plants/Plants_Sheet.png (48 dilim) | Papatya r0c0, Gül r0c1, Sukulent r2c1, Lavanta r0c7, Monstera r3c0 |
+| Karakter 1–6.png | Art/Characters/CharacterN_Walk.png | 8 kare × 4 yön yürüyüş; 1 = oyuncu, 2–6 = müşteri |
+| Karakterler.png | Art/Characters/Characters_Lineup.png | HUD portresi |
+| Tools.png | Art/UI/Icons/Tools_Sheet.png (35 dilim) | Mağaza/envanter ikonları |
+| Dolu_Sera, 16.9 Sera, Map, Arayuz, Referans Görselleri (1–4) | Art/Reference/ | Yalnızca referans (build'e girmez) |
+| Budama ve Sukulent Alanı, Büyülü Bitki Serası Atölyesi, Mor Tonlarda Botanik Laboratuvarı, Renkli Dekoratif Saksı Atölyesi, Tohum ve Çoğaltma İstasyonu, Şifalı Bitkiler Hazırlık Tezgâhı | Art/Greenhouses, Art/Environment/Buildings | Projede hazır, MVP sahnesinde henüz yerleştirilmedi (sonraki seviyeler) |
+
+### Placeholder'lar (hepsi `Art/Placeholders/PLACEHOLDER_*.png`, kolayca değiştirilebilir)
+- Bahçe zemini (çim) ve yollar – zemin/tile görseli sağlanmadı.
+- UI panel/buton zemini, coin ve gem ikonları (renklendirilmiş daire) – ayrı UI parçaları sağlanmadı; `Arayuz.png` renkleri kullanıldı.
+- Bitki büyüme aşamaları: olgun bitki sprite'ı küçük ölçekte gösterilir. `PlantData.stageSprites` doldurulunca otomatik kullanılır.
+- Konuşma balonu, uyarı işareti, ilerleme çubuğu, kilitli alan çiti.
+
+## 5. Mimari
+
+`Assets/Scripts` (asmdef: `BotanicalGarden`, editor: `BotanicalGarden.Editor`)
+
+- **Core:** `GameManager` (sahne geçişi, kayıt yükleme), `GameClock` (aktif oyun süresi; uygulama arka plandayken durur), `GameEvents` (event hub), `Bootstrap` (her sahne tek başına oynatılabilir)
+- **Data (ScriptableObject):** `PlantData`, `ItemData`, `EconomyConfig`, `ExpansionData`, `CharacterSpriteSet`, `GameDatabase`
+- **Systems:** `EconomyManager`, `LevelManager`, `InventoryManager`, `PlantManager` (+`PlantState`), `ShopManager`, `OrderManager`, `ExpansionManager`, `SaveManager` (+`SaveData`)
+- **Player:** `InputReader` (Input System; repo'daki TouchController/DragAndDrop/PixelTime PlayerController'dan uyarlandı), `PlayerController` (NavMeshAgent), `PlayerInteraction`, `CameraFollow`, `CharacterAnimator`
+- **World:** `Interactable`, `PlantController`, `StationInteractable`, `SceneDoor`, `ExpansionZone`, `SpawnPoint`
+- **AI:** `NavMeshManager` (runtime rebake, hedef rezervasyonu, açılışta path self-test), `TargetPoint`, `CustomerAI`, `CustomerStateMachine` (Entering → Browsing → SelectingPlant → WaitingForPlayer → Purchasing → Leaving), `CustomerManager` (spawn, stok rezervasyonu)
+- **UI:** `UIManager`, `UIFactory`, `SafeArea`
+
+NavMesh: NavMeshPlus `NavMeshSurface` (X -90° döndürülmüş, XY düzlemi) + `CollectSources2d`, Physics Colliders. Yürünebilir alanlar `Walkable_*` (NavMeshModifier area 0), engeller `Obstacle_*` ve bina siluetleri (area 1 Not Walkable). Waypoint fallback **yok**: ajan NavMesh'te değilse hata loglanır.
+
+## 6. Ekonomi (hepsi `EconomyConfig` ve `PlantData` asset'lerinde)
+
+| Bitki | Tohum | Büyüme | Satış | Su süresi | Işık | Seviye | XP |
+|---|---|---|---|---|---|---|---|
+| Papatya | 4 | 40 sn | 12 | 35 sn | Parlak | 1 | 3 |
+| Gül | 10 | 75 sn | 26 | 45 sn | Parlak | 1 | 5 |
+| Sukulent | 8 | 100 sn | 28 | 120 sn | Yarı gölge | 2 | 6 |
+| Lavanta | 14 | 130 sn | 40 | 60 sn | Parlak | 2 | 8 |
+| Monstera | 30 | 200 sn | 85 | 70 sn | Gölge | 3 | 14 |
+
+Başlangıç 60 coin + 4 papatya + 2 gül tohumu. Sulama 1 coin. Seviye XP: 30 / 90 / 190 / 330. Müşteri: 18–30 sn'de bir, en fazla 3, sabır 75 sn, bahşiş %0–20 (+dekor başına %3). Sipariş ödülü = satış × 1.5. Açık Bahçe: Lv4, 200 coin, 2 Ahşap Sandık. Kompost: Lv5, 400 coin, 2 Toprak Torbası, 2 Ahşap Sandık.
+
+## 7. Kayıt
+
+`Application.persistentDataPath/botanical_save.json` (+ `.bak`), 20 sn'de bir, sahne geçişinde, arka plana alınca ve çıkışta. Seviye, XP, coin, gem, envanter, bitki spot/konum/tür/büyüme/sağlık/su/toprak, açılan alanlar, aktif ve tamamlanan siparişler kaydedilir. Ayarlar → İlerlemeyi Sıfırla.

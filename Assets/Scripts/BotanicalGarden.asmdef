@@ -1,0 +1,10 @@
+{
+    "name": "BotanicalGarden",
+    "rootNamespace": "BotanicalGarden",
+    "references": [
+        "Unity.InputSystem",
+        "NavMeshPlus",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true
+}

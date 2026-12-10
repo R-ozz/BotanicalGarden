@@ -1,0 +1,14 @@
+{
+    "name": "BotanicalGarden.Editor",
+    "rootNamespace": "BotanicalGarden.EditorTools",
+    "references": [
+        "BotanicalGarden",
+        "Unity.InputSystem",
+        "NavMeshPlus",
+        "UnityEngine.UI",
+        "Unity.2D.Sprite.Editor",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}
