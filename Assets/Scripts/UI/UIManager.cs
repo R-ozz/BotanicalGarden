@@ -237,6 +237,14 @@ namespace BotanicalGarden.UI
 
         void EnqueueToast(string msg)
         {
+            // a newer level-up message replaces older queued ones (several XP gains in a row)
+            if (msg.StartsWith("Seviye") && _toasts.Count > 0)
+            {
+                var keep = new Queue<string>();
+                foreach (var t in _toasts) if (!t.StartsWith("Seviye")) keep.Enqueue(t);
+                _toasts.Clear();
+                foreach (var t in keep) _toasts.Enqueue(t);
+            }
             if (_toasts.Count > 4) _toasts.Dequeue();
             _toasts.Enqueue(msg);
         }
@@ -328,12 +336,12 @@ namespace BotanicalGarden.UI
                 var it = item;
                 bool unlocked = ShopManager.Instance.IsUnlocked(it);
                 bool owned = it.isTool && InventoryManager.Instance.Has(it);
-                var cell = ItemCell(shopContent, it, unlocked ? it.displayName : $"Seviye {it.unlockLevel}", it.icon);
+                var cell = ItemCell(shopContent, it, it.displayName, it.icon);
                 PriceRow(cell.transform, it.buyPrice);
                 var b = BuyButton(cell.transform, () => ShopManager.Instance.Buy(it));
                 b.interactable = unlocked && !owned;
                 if (owned) Badge(cell.transform, "Sende");
-                if (!unlocked) Locked(cell);
+                if (!unlocked) { Locked(cell); LevelTag(cell.transform, it.unlockLevel); }
             }
         }
 
@@ -345,16 +353,24 @@ namespace BotanicalGarden.UI
                 var exp = e;
                 bool own = ExpansionManager.Instance.IsUnlocked(e.id);
                 bool lvlOk = LevelManager.Instance.Level >= e.requiredLevel;
-                var cell = ItemCell(shopContent, null, lvlOk || own ? e.displayName : $"Seviye {e.requiredLevel}", e.art, "Place_" + e.id);
+                var cell = ItemCell(shopContent, null, e.displayName, e.art, "Place_" + e.id);
+                if (own)
+                {
+                    OwnedBadge(cell.transform);
+                    continue;
+                }
                 PriceRow(cell.transform, e.coinCost);
                 var b = BuyButton(cell.transform, () =>
                 {
                     if (ExpansionManager.Instance.CanUnlock(exp, out _)) { ExpansionManager.Instance.TryUnlock(exp); RefreshShop(); }
-                    else OpenExpansion(exp);   // shows what is missing (level, coins, materials)
+                    else OpenExpansion(exp);   // shows what is missing (coins, materials)
                 });
-                b.interactable = !own;
-                if (own) Badge(cell.transform, "Sahipsin");
-                if (!lvlOk && !own) Locked(cell);
+                b.interactable = lvlOk;
+                if (!lvlOk)
+                {
+                    Locked(cell);
+                    LevelTag(cell.transform, e.requiredLevel);
+                }
             }
         }
 
@@ -396,13 +412,13 @@ namespace BotanicalGarden.UI
                 if (!InInventoryTab(it, _invTab)) continue;
                 var cell = ItemCell(inventoryContent, it, it.displayName, it.icon);
                 var count = UIFactory.Label(cell.transform, "Count", it.isTool ? "" : $"x{kv.Value}", 30, UIFactory.TextDark, TextAnchor.MiddleRight);
-                count.rectTransform.Fixed(new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-16, 66), new Vector2(120, 36));
+                count.rectTransform.Fixed(new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-16, 58), new Vector2(120, 34));
                 if (it.category == ItemCategory.Product)
                 {
                     int quick = Mathf.Max(1, Mathf.RoundToInt(it.sellPrice * 0.7f));
                     var b = UIFactory.Button(cell.transform, "Sell", $"Sat {quick}", UIFactory.Orange, 24, () => ShopManager.Instance.QuickSell(it));
                     if (uiTabActive) { var bi = b.GetComponent<Image>(); bi.sprite = uiTabActive; bi.color = Color.white; }
-                    ((RectTransform)b.transform).Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 14), new Vector2(160, 48));
+                    ((RectTransform)b.transform).Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 8), new Vector2(150, 46));
                 }
             }
         }
@@ -433,7 +449,7 @@ namespace BotanicalGarden.UI
                 icon.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(110, 110));
                 int have = InventoryManager.Instance.Count(item);
                 var txt = UIFactory.Label(row.transform, "Text",
-                    $"{(item ? item.displayName : o.itemId)}\n<size=26>{have}/{o.amount}  •  {o.rewardXp} XP</size>",
+                    $"{(item ? item.displayName : o.itemId)}\n<size=26>{Mathf.Min(have, o.amount)}/{o.amount}  •  {o.rewardXp} XP</size>",
                     32, UIFactory.TextDark, TextAnchor.MiddleLeft);
                 txt.rectTransform.Anchor(Vector2.zero, Vector2.one, new Vector2(150, 6), new Vector2(-440, -6));
 
@@ -496,7 +512,7 @@ namespace BotanicalGarden.UI
                 var art = UIFactory.Icon(row.transform, "Art", e.art);
                 art.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(170, 120));
                 bool lvlOk = LevelManager.Instance.Level >= e.requiredLevel;
-                if (!lvlOk && !open) art.color = new Color(0.4f, 0.38f, 0.35f, 0.9f);
+                if (!lvlOk && !open) art.color = new Color(0.62f, 0.6f, 0.56f, 1f);
                 var txt = UIFactory.Label(row.transform, "Text",
                     $"{e.displayName}\n<size=24>{(open ? "<color=#3c8a2a>Sahipsin</color>" : $"Seviye {e.requiredLevel} • {e.coinCost} coin")}</size>",
                     30, UIFactory.TextDark, TextAnchor.MiddleLeft);
@@ -513,9 +529,11 @@ namespace BotanicalGarden.UI
             Open(catalogWindow);
             UIFactory.Clear(catalogContent);
             int lvl = LevelManager.Instance.Level;
-            foreach (var p in GameDatabase.Instance.plants)
+            var plants = new List<PlantData>();
+            foreach (var p0 in GameDatabase.Instance.plants) if (p0 != null) plants.Add(p0);
+            plants.Sort((a, b) => a.unlockLevel != b.unlockLevel ? a.unlockLevel.CompareTo(b.unlockLevel) : a.seedCost.CompareTo(b.seedCost));
+            foreach (var p in plants)
             {
-                if (p == null) continue;
                 bool known = p.unlockLevel <= lvl;
                 var row = UIFactory.Panel(catalogContent, "Plant_" + p.id, known ? UIFactory.CreamDark : UIFactory.Gray);
                 row.rectTransform.sizeDelta = new Vector2(0, 130);
@@ -542,15 +560,22 @@ namespace BotanicalGarden.UI
             var cell = UIFactory.Skinned(parent, name ?? ("Cell_" + (item ? item.id : "x")), uiCell, 0.9f);
             if (!uiCell) cell.color = UIFactory.CreamDark;
             var icon = UIFactory.Icon(cell.transform, "Icon", iconSprite);
-            icon.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -14), new Vector2(160, 120));
-            var label = UIFactory.Label(cell.transform, "Name", title, 24, UIFactory.TextDark);
-            label.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -130), new Vector2(204, 38));
+            icon.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -12), new Vector2(150, 100));
+            // seed packets share a few bag sprites: show which plant it is with a small badge
+            if (item && item.category == ItemCategory.Seed && item.plant && item.plant.matureSprite)
+            {
+                var plant = UIFactory.Icon(cell.transform, "PlantBadge", item.plant.matureSprite);
+                plant.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(52, -62), new Vector2(62, 62));
+            }
+            var label = UIFactory.Label(cell.transform, "Name", title, 22, UIFactory.TextDark);
+            label.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -112), new Vector2(196, 34));
+            label.resizeTextForBestFit = true; label.resizeTextMinSize = 14; label.resizeTextMaxSize = 22;
             return cell;
         }
 
         void PriceRow(Transform cell, int price)
         {
-            var row = UIFactory.Rect(cell, "Price").Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 66), new Vector2(180, 36));
+            var row = UIFactory.Rect(cell, "Price").Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 58), new Vector2(180, 34));
             var coin = UIFactory.Icon(row, "Coin", uiCoinSmall ? uiCoinSmall : coinIcon);
             coin.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(34, 34));
             var t = UIFactory.Label(row, "Value", price.ToString("N0"), 28, UIFactory.TextDark, TextAnchor.MiddleLeft);
@@ -562,7 +587,7 @@ namespace BotanicalGarden.UI
             Button b;
             if (uiBuy) b = UIFactory.SpriteButton(cell, "Buy", uiBuy, onClick);   // painted "Satın Al"
             else b = UIFactory.Button(cell, "Buy", "Satın Al", UIFactory.Green, 24, onClick);
-            ((RectTransform)b.transform).Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 8), new Vector2(180, 56));
+            ((RectTransform)b.transform).Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 6), new Vector2(166, 50));
             return b;
         }
 
@@ -570,6 +595,21 @@ namespace BotanicalGarden.UI
         {
             var t = UIFactory.Label(cell, "Badge", text, 22, new Color(0.25f, 0.55f, 0.2f));
             t.rectTransform.Fixed(new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-10, -8), new Vector2(110, 30));
+        }
+
+        static void LevelTag(Transform cell, int level)
+        {
+            var t = UIFactory.Label(cell, "LevelTag", $"Seviye {level}", 22, new Color(0.55f, 0.25f, 0.15f));
+            t.rectTransform.Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 90), new Vector2(190, 28));
+        }
+
+        void OwnedBadge(Transform cell)
+        {
+            var pill = UIFactory.Icon(cell, "Owned", uiCheck);
+            pill.rectTransform.Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-50, 22), new Vector2(54, 54));
+            if (!uiCheck) pill.enabled = false;
+            var t = UIFactory.Label(cell, "Badge", "Sahipsin", 26, new Color(0.22f, 0.5f, 0.18f), TextAnchor.MiddleLeft);
+            t.rectTransform.Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(34, 22), new Vector2(120, 40));
         }
 
         static void Locked(Image cell)
@@ -721,6 +761,7 @@ namespace BotanicalGarden.UI
                 if (Application.isPlaying) Destroy(c); else DestroyImmediate(c);
             }
             UIFactory.RoundedSprite = roundedSprite;
+            ApplySkin();   // the editor builds this hierarchy before Awake: the Arayuz skin must be set first
 
             var canvasRt = UIFactory.Rect(transform, "Canvas");
             canvas = canvasRt.gameObject.AddComponent<Canvas>();
@@ -851,7 +892,7 @@ namespace BotanicalGarden.UI
             var body = UIFactory.Window(root, "ShopWindow", "Mağaza", new Vector2(1300, 720), out _, out var close, UIFactory.WindowStyle.Shop);
             closes.Add(close);
             shopTabs = Row(body, "Tabs", 0.88f, 1f);
-            shopContent = UIFactory.Scroll(body, "Grid", new Vector2(220, 270), 16f);
+            shopContent = UIFactory.Scroll(body, "Grid", new Vector2(210, 250), 14f);
             shopContent.parent.parent.GetComponent<RectTransform>().Anchor(Vector2.zero, new Vector2(1, 0.86f), Vector2.zero, Vector2.zero);
             return FindWindow(body);
         }
@@ -864,7 +905,7 @@ namespace BotanicalGarden.UI
             inventoryCapacityText = UIFactory.Label(body, "Capacity", "Depo", 26, UIFactory.TextDark, TextAnchor.MiddleRight);
             inventoryCapacityText.rectTransform.Anchor(new Vector2(0.78f, 0.84f), new Vector2(1, 1), Vector2.zero, Vector2.zero);
             ((RectTransform)inventoryTabs).anchorMax = new Vector2(0.78f, 1f);
-            inventoryContent = UIFactory.Scroll(body, "Grid", new Vector2(220, 250), 16f);
+            inventoryContent = UIFactory.Scroll(body, "Grid", new Vector2(210, 236), 14f);
             inventoryContent.parent.parent.GetComponent<RectTransform>().Anchor(Vector2.zero, new Vector2(1, 0.82f), Vector2.zero, Vector2.zero);
             return FindWindow(body);
         }

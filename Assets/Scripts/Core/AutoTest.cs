@@ -8,6 +8,7 @@ using BotanicalGarden.Player;
 using BotanicalGarden.Systems;
 using BotanicalGarden.World;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
@@ -234,6 +235,9 @@ namespace BotanicalGarden.Core
             uim.OpenPlaces();
             yield return new WaitForSeconds(0.4f);
             Check(uim.shopWindow.activeSelf, "Shop opens on the Places tab");
+            Image head = null;
+            foreach (var img in uim.shopWindow.GetComponentsInChildren<Image>(true)) if (img.name == "Header") { head = img; break; }
+            Check(head != null && head.sprite != null, "Shop window uses the painted Arayuz header");
             Shot("07_shop_places");
             yield return new WaitForEndOfFrame(); yield return null;
             uim.OpenShop(null);

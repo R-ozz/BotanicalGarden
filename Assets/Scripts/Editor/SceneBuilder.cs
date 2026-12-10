@@ -262,9 +262,9 @@ namespace BotanicalGarden.EditorTools
             Point(pts, "Entrance", TargetPointType.Entrance, Px(840, 600));
             Point(pts, "Exit", TargetPointType.Exit, Px(840, 592));
             Point(pts, "Service_Player", TargetPointType.Service, Px(575, 625));
-            var queue = new[] { Px(560, 712), Px(655, 765), Px(565, 850) };   // zig-zag: neighbours never stand on the same column
+            var queue = new[] { Px(560, 712), Px(700, 712), Px(470, 885) };   // ~1.5 bodies apart; no one stands under another's bubble
             for (int i = 0; i < queue.Length; i++) Point(pts, $"Queue_{i}", TargetPointType.Queue, queue[i], i);
-            var browse = new[] { Px(275, 905), Px(455, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
+            var browse = new[] { Px(275, 905), Px(640, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
             for (int i = 0; i < browse.Length; i++) Point(pts, $"Browse_{i}", TargetPointType.Browse, browse[i]);
 
             // Interactables
@@ -303,9 +303,9 @@ namespace BotanicalGarden.EditorTools
             const float shelf = 0.4f;
             foreach (var (y, xs) in new[] { (399f, new[] { 315f, 365f, 412f }), (457f, new[] { 315f, 365f, 412f }), (517f, new[] { 315f, 365f, 412f }) })
                 foreach (var x in xs) Spot(Px(x, y - (x - 315f) * 0.2f), LightPreference.Partial, shelf);
-            foreach (var y in new[] { 430f, 483f, 533f })
+            foreach (var y in new[] { 435f, 488f, 538f })
                 foreach (var x in new[] { 1160f, 1215f, 1270f }) Spot(Px(x, y), LightPreference.Partial, shelf);
-            foreach (var y in new[] { 423f, 473f }) Spot(Px(1462f, y), LightPreference.Shade, shelf);
+            foreach (var y in new[] { 428f, 478f }) Spot(Px(1462f, y), LightPreference.Shade, shelf);
             Spot(Px(1345, 558), LightPreference.Partial, 0.5f);
             foreach (var x in new[] { 1455f, 1505f }) Spot(Px(x, 640), LightPreference.Shade, 0.5f);
 
@@ -439,7 +439,7 @@ namespace BotanicalGarden.EditorTools
             var sign = Box(null, $"LockSign_{id}", zonePos, zoneSize);
             var zone = sign.AddComponent<ExpansionZone>();
             zone.data = data; zone.priority = 6;
-            zone.label = WorldLabel(sign.transform, "", zonePos + new Vector2(0, -zoneSize.y * 0.5f), 0.3f);
+            zone.label = WorldLabel(sign.transform, "", zonePos + new Vector2(0, -zoneSize.y * 0.5f), 0.14f);
             zone.tintWhenLocked = new SpriteRenderer[0];
 
             var content = new GameObject($"Unlocked_{id}");
@@ -507,7 +507,7 @@ namespace BotanicalGarden.EditorTools
             var sign = Box(null, $"LockSign_{data.id}", rect.center, rect.size);
             var zone = sign.AddComponent<ExpansionZone>();
             zone.data = data; zone.priority = 15;
-            zone.label = WorldLabel(sign.transform, "", rect.center + new Vector2(0, -0.3f), 0.38f);
+            zone.label = WorldLabel(sign.transform, "", rect.center + new Vector2(0, -0.3f), 0.16f);
             zone.tintWhenLocked = new SpriteRenderer[0];
 
             // Revealed when unlocked: the provided building artwork on the plot + its plant spots / station.
@@ -682,7 +682,8 @@ namespace BotanicalGarden.EditorTools
             canvas.sortingLayerName = "Overlay";
             var rt = (RectTransform)go.transform;
             rt.sizeDelta = new Vector2(600, 160);
-            rt.localScale = Vector3.one * 0.01f * scale;
+            float ps = parent ? Mathf.Max(0.0001f, parent.lossyScale.x) : 1f;
+            rt.localScale = Vector3.one * 0.01f * scale / ps;   // same size on screen whatever the sign's scale
             var t = UIFactory.Label(go.transform, "Text", text, 44, Color.white);
             t.rectTransform.Stretch();
             var outline = t.gameObject.AddComponent<UnityEngine.UI.Outline>();

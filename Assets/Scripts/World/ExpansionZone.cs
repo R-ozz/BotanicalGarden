@@ -46,7 +46,9 @@ namespace BotanicalGarden.World
         void UpdateLabel()
         {
             if (!label || !data || ExpansionManager.Instance == null) return;
-            label.text = Unlocked ? "" : $"KİLİTLİ: {data.displayName}\nSeviye {data.requiredLevel} • {data.coinCost} coin";
+            if (Unlocked) { label.text = ""; return; }
+            bool lvlOk = LevelManager.Instance && LevelManager.Instance.Level >= data.requiredLevel;
+            label.text = lvlOk ? $"{data.displayName}\n{data.coinCost} coin" : $"Sv. {data.requiredLevel}";
         }
 
         public override void Interact(Player.PlayerInteraction player)
