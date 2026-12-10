@@ -115,8 +115,11 @@ namespace BotanicalGarden.Core
             float g0 = st.growthSeconds;
             yield return new WaitForSeconds(2f);
             Check(st.growthSeconds > g0, $"Plant grows during active play ({g0:0.0}s -> {st.growthSeconds:0.0}s)");
+            UI.UIManager.Instance.OpenPlantActions(spots[0]);
+            yield return new WaitForSeconds(0.2f);
             Shot("02_planted");
             yield return new WaitForEndOfFrame(); yield return null;
+            UI.UIManager.Instance.CloseContextPanels();
             string scan = PlantManager.Instance.Scan(spots[0].spotId);
             Check(scan.Contains("Papatya") && scan.Contains("Bakım"), "Scanner reports status, problem and care");
             st.growthSeconds = daisy.growingDuration;
@@ -215,6 +218,39 @@ namespace BotanicalGarden.Core
             Shot("05_expansion");
             yield return new WaitForEndOfFrame(); yield return null;
             if (cam) cam.target = player.transform;
+
+            // ---------- Places bought in the shop (Arayuz.png windows)
+            var shopPlace = db.GetExpansion("seed_shop");
+            Check(shopPlace != null && ExpansionManager.Instance.TryUnlock(shopPlace), "Buy a place from the shop (Tohum Dükkanı)");
+            yield return new WaitForSeconds(0.3f);
+            var placeTap = GameObject.Find("Tap_seed_shop");
+            Check(placeTap != null && placeTap.activeInHierarchy, "Bought place appears on the map");
+            if (cam && placeTap) { cam.target = placeTap.transform; cam.Snap(); }
+            yield return new WaitForSeconds(0.4f);
+            Shot("06_place_on_map");
+            yield return new WaitForEndOfFrame(); yield return null;
+            if (cam) cam.target = player.transform;
+            var uim = UI.UIManager.Instance;
+            uim.OpenPlaces();
+            yield return new WaitForSeconds(0.4f);
+            Check(uim.shopWindow.activeSelf, "Shop opens on the Places tab");
+            Shot("07_shop_places");
+            yield return new WaitForEndOfFrame(); yield return null;
+            uim.OpenShop(null);
+            yield return new WaitForSeconds(0.3f);
+            Shot("08_shop_all");
+            yield return new WaitForEndOfFrame(); yield return null;
+            uim.OpenInventory();
+            yield return new WaitForSeconds(0.3f);
+            Shot("09_inventory");
+            yield return new WaitForEndOfFrame(); yield return null;
+            OrderManager.Instance.Fill();
+            uim.OpenOrders();
+            yield return new WaitForSeconds(0.3f);
+            Shot("10_orders");
+            yield return new WaitForEndOfFrame(); yield return null;
+            uim.CloseAll();
+            Check(db.plants.Length == 48, $"All 48 plants of Plants.png are in the game ({db.plants.Length})");
 
             // ---------- Save / Load
             int lvl = LevelManager.Instance.Level, coins = EconomyManager.Instance.Coins, inv = InventoryManager.Instance.UsedCapacity;

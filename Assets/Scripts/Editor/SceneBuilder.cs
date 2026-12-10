@@ -39,7 +39,9 @@ namespace BotanicalGarden.EditorTools
         const string ArtRepot = "Assets/Art/Environment/Buildings/RepotSoilStation.png";
         const string ArtOpenGarden = "Assets/Art/Environment/Buildings/OpenGrowingGarden.png";
         const string ArtCompost = "Assets/Art/Environment/Buildings/CompostArea.png";
-        const string ArtMap = "Assets/Art/Environment/Backgrounds/Map_Level0.png";   // byte-identical copy of the provided Map.png
+        const string ArtMap = "Assets/Art/Environment/Backgrounds/Map_Level0.png";   // byte-identical copy of the provided Map.png (reference)
+        // Working copy of Map.png with its painted HUD filled with nearby forest, because the map now scrolls under the live HUD.
+        const string ArtMapNoHud = "Assets/Art/Environment/Backgrounds/WorkingCopy_Map_Level0_NoHUD.png";
         const string MapLayout = "Assets/Art/Environment/Map_Level0_Nav.json";        // paths/obstacles traced on Map.png (pixels)
         const string HudDir = "Assets/Art/UI/HUD/";                                    // working copies cut from Map.png's HUD
 
@@ -123,6 +125,16 @@ namespace BotanicalGarden.EditorTools
             ui.hudCoinPill = Hud("CoinPill"); ui.hudGemPill = Hud("GemPill"); ui.hudSettings = Hud("Settings");
             ui.hudOrders = Hud("BtnOrders"); ui.hudPlants = Hud("BtnPlants"); ui.hudShop = Hud("BtnShop");
             ui.hudBag = Hud("BtnBag"); ui.hudBuild = Hud("BtnBuild"); ui.hudCatalog = Hud("BtnCatalog");
+            Sprite W(string n) => Single($"Assets/Art/UI/Windows/WorkingCopy_UI_{n}.png");
+            ui.uiBody = W("WindowBody"); ui.uiShopHeader = W("ShopHeader"); ui.uiInventoryHeader = W("InventoryHeader");
+            ui.uiOrdersHeader = W("OrdersHeader"); ui.uiTab = W("Tab"); ui.uiTabActive = W("TabActive"); ui.uiCell = W("Cell");
+            ui.uiRow = W("Row"); ui.uiSlot = W("Slot"); ui.uiSlotSelected = W("SlotSelected"); ui.uiBuy = W("BuyButton");
+            ui.uiDeliver = W("DeliverButton"); ui.uiCheck = W("CheckButton"); ui.uiTrash = W("TrashButton");
+            ui.uiRewardPill = W("RewardPill"); ui.uiCoinSmall = W("CoinSmall");
+            ui.uiInvTabs = new[] { W("InvTab0"), W("InvTab1"), W("InvTab2"), W("InvTab3"), W("InvTab4") };
+            var tools = new Sprite[35];
+            for (int r = 0; r < 5; r++) for (int c = 0; c < 7; c++) tools[r * 7 + c] = DataAssetBuilder.Tool(r, c);
+            ui.toolIcons = tools;
             ui.BuildUI();
 
             Directory.CreateDirectory("Assets/Resources");
@@ -141,10 +153,11 @@ namespace BotanicalGarden.EditorTools
                 col.isTrigger = true; col.size = new Vector2(0.9f, 1.9f); col.offset = new Vector2(0, 0.95f);
             }
             var agent = root.AddComponent<NavMeshAgent>();
-            agent.radius = 0.25f; agent.height = 1f; agent.baseOffset = 0f;
-            agent.speed = customer ? 2.6f : 4.5f; agent.acceleration = 30f; agent.angularSpeed = 0f;
+            // Radius ~ half the body width so walking characters steer around each other instead of overlapping.
+            agent.radius = 0.4f; agent.height = 1f; agent.baseOffset = 0f;
+            agent.speed = customer ? 2.0f : 4.5f; agent.acceleration = 30f; agent.angularSpeed = 0f;
             agent.stoppingDistance = 0.08f; agent.autoBraking = true;
-            agent.obstacleAvoidanceType = ObstacleAvoidanceType.MedQualityObstacleAvoidance;
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
             agent.avoidancePriority = customer ? 50 : 30;
             if (!customer) agent.enabled = false;   // PlayerController enables it once the scene NavMesh is registered
 
@@ -249,7 +262,7 @@ namespace BotanicalGarden.EditorTools
             Point(pts, "Entrance", TargetPointType.Entrance, Px(840, 600));
             Point(pts, "Exit", TargetPointType.Exit, Px(840, 592));
             Point(pts, "Service_Player", TargetPointType.Service, Px(575, 625));
-            var queue = new[] { Px(570, 712), Px(635, 792), Px(695, 885) };
+            var queue = new[] { Px(560, 712), Px(655, 765), Px(565, 850) };   // zig-zag: neighbours never stand on the same column
             for (int i = 0; i < queue.Length; i++) Point(pts, $"Queue_{i}", TargetPointType.Queue, queue[i], i);
             var browse = new[] { Px(275, 905), Px(455, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
             for (int i = 0; i < browse.Length; i++) Point(pts, $"Browse_{i}", TargetPointType.Browse, browse[i]);
@@ -268,12 +281,12 @@ namespace BotanicalGarden.EditorTools
             // Plant spots on the painted tables / benches
             var spots = new GameObject("PlantSpots").transform;
             int n = 0;
-            void Spot(Vector2 p, LightPreference light)
+            void Spot(Vector2 p, LightPreference light, float scale = 0.62f)
             {
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(spotPrefab, scene);
                 go.transform.SetParent(spots);
                 go.transform.position = p;
-                go.transform.localScale = Vector3.one * 0.62f;
+                go.transform.localScale = Vector3.one * scale;
                 go.name = $"GH_Spot_{n:00}";
                 var pc = go.GetComponent<PlantController>();
                 pc.spotId = $"gh_{n:00}"; pc.spotLight = light;
@@ -286,6 +299,15 @@ namespace BotanicalGarden.EditorTools
             foreach (var x in new[] { 795f, 865f, 935f, 1005f }) Spot(Px(x, 688), LightPreference.Bright);
             foreach (var x in new[] { 290f, 355f, 420f, 485f }) Spot(Px(x, 752), LightPreference.Partial);
             foreach (var x in new[] { 1095f, 1150f }) Spot(Px(x, 765), LightPreference.Shade);
+            // Shelves, side tables and the plant stand of the empty interior: filling them gives the "full greenhouse" look.
+            const float shelf = 0.4f;
+            foreach (var (y, xs) in new[] { (399f, new[] { 315f, 365f, 412f }), (457f, new[] { 315f, 365f, 412f }), (517f, new[] { 315f, 365f, 412f }) })
+                foreach (var x in xs) Spot(Px(x, y - (x - 315f) * 0.2f), LightPreference.Partial, shelf);
+            foreach (var y in new[] { 430f, 483f, 533f })
+                foreach (var x in new[] { 1160f, 1215f, 1270f }) Spot(Px(x, y), LightPreference.Partial, shelf);
+            foreach (var y in new[] { 423f, 473f }) Spot(Px(1462f, y), LightPreference.Shade, shelf);
+            Spot(Px(1345, 558), LightPreference.Partial, 0.5f);
+            foreach (var x in new[] { 1455f, 1505f }) Spot(Px(x, 640), LightPreference.Shade, 0.5f);
 
             // Spawn points & actors
             Spawn("from_garden", Px(900, 650));
@@ -330,9 +352,10 @@ namespace BotanicalGarden.EditorTools
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var bounds = new Rect(-BgW / 200f, -BgH / 200f, BgW / 100f, BgH / 100f);
-            SetupCameraAndLight(bounds, bounds.height / 2f, bounds.height / 2f, bounds.height / 2f, true);
+            // Scrolling map, 3x closer by default (zoom out with wheel / pinch up to the whole map).
+            SetupCameraAndLight(bounds, bounds.height / 6f, bounds.height / 6f, bounds.height / 2f, false);
 
-            var map = SpriteGO(null, "Background_Map_Level0", Single(ArtMap), Vector2.zero, -100);
+            var map = SpriteGO(null, "Background_Map_Level0", Single(ArtMapNoHud), Vector2.zero, -100);
             map.sortingLayerName = "Background";
 
             var layout = JsonUtility.FromJson<Layout>(File.ReadAllText(MapLayout));
@@ -352,25 +375,31 @@ namespace BotanicalGarden.EditorTools
             st.type = StationType.Shop; st.title = "Çiçek Tezgahı"; st.priority = 8; st.interactRange = 1.2f;
             st.standPoint = Child(stall.transform, "Stand", Px(731, 478));
 
-            // Painted construction site with the hammer bubble -> build / expansion list
-            Info("ConstructionSite", Px(1180, 410), new Vector2(2.0f, 1.3f), "İnşaat Alanı", "", 0, InfoInteractable.Action.OpenBuildMenu);
-            Info("HammerBubble", Px(1266, 356), new Vector2(0.6f, 0.6f), "İnşaat Alanı", "", 0, InfoInteractable.Action.OpenBuildMenu);
-            // Painted things that are not part of the Level 1-5 MVP
-            Info("Ruins_Broom", Px(945, 350), new Vector2(2.4f, 1.4f), "Eski Harabe", "Temizleme görevi yakında.", 0);
-            Info("Locked_Greenhouse_Lv10", Px(1130, 215), new Vector2(1.9f, 1.5f), "Tropikal Sera", "Kilitli.", 10);
-            Info("Locked_Greenhouse_Lv20", Px(1460, 150), new Vector2(2.2f, 1.6f), "Egzotik Sera", "Kilitli.", 20);
-            Info("Locked_Greenhouse_Lv15", Px(1290, 560), new Vector2(2.5f, 1.8f), "Yeni Sera Alanı", "Kilitli.", 15);
-            Info("Locked_Plot_Left", Px(95, 470), new Vector2(1.8f, 1.0f), "Boş Parsel", "İleride açılacak.", 6);
-            Info("Locked_Plot_Right", Px(1562, 420), new Vector2(2.0f, 1.0f), "Boş Parsel", "İleride açılacak.", 7);
-            Info("Locked_Plot_Top", Px(710, 150), new Vector2(2.5f, 1.1f), "Boş Parsel", "İleride açılacak.", 8);
+            // Hammer bubble on the painted construction site -> build / places list
+            Info("HammerBubble", Px(1266, 356), new Vector2(0.6f, 0.6f), "İnşaat", "", 0, InfoInteractable.Action.OpenBuildMenu);
 
             // Level 1 garden beds: the painted seedling raised bed
             var bed = new GameObject("SeedlingBed_Spots").transform;
-            var bedPx = new[] { (940f, 648f), (975f, 668f), (1000f, 632f), (1015f, 652f), (1035f, 615f), (1055f, 638f) };
+            // one spot on each of the 8 painted sprouts (stem base); a planted plant covers its sprout
+            var bedPx = new[] { (940f, 660f), (960f, 672f), (971f, 647f), (991f, 661f), (1002f, 636f), (1022f, 649f), (1032f, 624f), (1054f, 636f) };
             for (int i = 0; i < bedPx.Length; i++)
                 GardenSpot(scene, spotPrefab, bed, $"bed_{i:00}", Px(bedPx[i].Item1, bedPx[i].Item2), null);
 
-            // Level 4: open growing garden = fenced plot bottom-left
+            // Places (provided building art): bought in the shop, then shown on their spot of the map.
+            const string B = "Assets/Art/Environment/Buildings/", G = "Assets/Art/Greenhouses/";
+            Place(db, "seed_shop", B + "SeedShopOrderBoard.png", Px(418, 228), 0.11f, Px(418, 235), new Vector2(1.4f, 1.0f),
+                  StationType.OrderBoard, "Sipariş Panosu");
+            Place(db, "repot_station", B + "RepotSoilStation.png", Px(100, 470), 0.13f, Px(100, 480), new Vector2(1.9f, 1.1f),
+                  StationType.RepotStation, "Saksı & Toprak");
+            Place(db, "seed_propagation", B + "SeedPropagationStation.png", Px(1190, 405), 0.16f, Px(1180, 420), new Vector2(2.0f, 1.3f));
+            Place(db, "pruning_succulent", B + "PruningSucculentArea.png", Px(950, 345), 0.16f, Px(950, 350), new Vector2(2.4f, 1.5f));
+            Place(db, "pot_workshop", B + "DecorativePotWorkshop.png", Px(712, 150), 0.16f, Px(712, 155), new Vector2(2.5f, 1.2f));
+            Place(db, "botanic_lab", G + "BotanicLab.png", Px(1565, 420), 0.13f, Px(1562, 425), new Vector2(2.0f, 1.1f));
+            Place(db, "tropical_greenhouse", G + "TropicalGreenhouse.png", Px(1130, 200), 0.15f, Px(1130, 205), new Vector2(2.0f, 1.6f));
+            Place(db, "new_greenhouse", G + "NewGreenhouseArea.png", Px(1290, 550), 0.17f, Px(1290, 555), new Vector2(2.6f, 1.9f));
+            Place(db, "exotic_greenhouse", G + "ExoticGreenhouse.png", Px(1460, 145), 0.17f, Px(1460, 150), new Vector2(2.3f, 1.7f));
+
+            // Level 4: open growing garden = fenced plot bottom-left (gets a walkable gate on unlock)
             Expansion(nav.transform, spotPrefab, scene, db.GetExpansion("open_garden"), layout.openGardenPlot, layout.openGardenGate,
                 ArtOpenGarden, Px(257, 835), 0.17f, Px(258, 830),
                 new[] { Px(222, 832), Px(262, 820), Px(300, 838), Px(250, 862) }, "og", null);
@@ -385,7 +414,7 @@ namespace BotanicalGarden.EditorTools
             var player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
             player.transform.position = Px(700, 505);
             player.transform.localScale = Vector3.one * 0.34f;   // painted characters on the map are ~70 px tall
-            player.GetComponent<PlayerController>().moveSpeed = 1.7f;
+            player.GetComponent<PlayerController>().moveSpeed = 1.4f;
             PrefabUtility.RecordPrefabInstancePropertyModifications(player.GetComponent<PlayerController>());
             PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
 
@@ -399,6 +428,40 @@ namespace BotanicalGarden.EditorTools
             var go = Box(null, "Info_" + name, pos, size);
             var info = go.AddComponent<InfoInteractable>();
             info.title = title; info.message = message; info.requiredLevel = level; info.action = action; info.priority = 3;
+        }
+
+        /// <summary>A buyable place without its own walkable plot: tap zone while locked, provided art (+ station) once owned.</summary>
+        static void Place(GameDatabase db, string id, string art, Vector2 artPos, float artScale, Vector2 zonePos, Vector2 zoneSize,
+                          StationType? station = null, string stationTitle = null)
+        {
+            var data = db.GetExpansion(id);
+            if (data == null) { Debug.LogError($"[Botanical] Place data missing: {id}"); return; }
+            var sign = Box(null, $"LockSign_{id}", zonePos, zoneSize);
+            var zone = sign.AddComponent<ExpansionZone>();
+            zone.data = data; zone.priority = 6;
+            zone.label = WorldLabel(sign.transform, "", zonePos + new Vector2(0, -zoneSize.y * 0.5f), 0.3f);
+            zone.tintWhenLocked = new SpriteRenderer[0];
+
+            var content = new GameObject($"Unlocked_{id}");
+            var building = SpriteGO(content.transform, "Art_" + id, Single(art), artPos, 0);
+            building.transform.localScale = Vector3.one * artScale;
+            building.spriteSortPoint = SpriteSortPoint.Pivot;
+            building.sortingOrder = -10;
+            var tap = Box(content.transform, "Tap_" + id, zonePos, zoneSize);
+            if (station.HasValue)
+            {
+                var stc = tap.AddComponent<StationInteractable>();
+                stc.type = station.Value; stc.title = stationTitle ?? data.displayName; stc.priority = 5; stc.interactRange = 1.8f;
+                stc.requiredExpansionId = id;
+            }
+            else
+            {
+                var info = tap.AddComponent<InfoInteractable>();
+                info.title = data.displayName; info.message = data.description; info.priority = 4;
+            }
+            zone.enableWhenUnlocked = new[] { content };
+            zone.disableWhenUnlocked = new GameObject[0];
+            content.SetActive(false);
         }
 
         static GameObject GardenSpot(Scene scene, GameObject spotPrefab, Transform parent, string id, Vector2 pos, string expansionId)
@@ -416,7 +479,8 @@ namespace BotanicalGarden.EditorTools
             // On the map the beds are painted already: an empty spot is a soft soil marker, not a floating pot.
             var marker = pc.emptyPotRenderer;
             marker.sprite = Single(PhCircle);
-            marker.color = new Color(1f, 0.95f, 0.75f, 0.55f);
+            marker.color = expansionId == null ? new Color(1f, 1f, 1f, 0f)          // seedling bed: the painted sprout is the marker
+                                               : new Color(1f, 0.95f, 0.75f, 0.55f);
             marker.transform.localScale = new Vector3(0.9f, 0.45f, 1f);
             marker.transform.localPosition = new Vector3(0f, 0.1f, 0f);
             PrefabUtility.RecordPrefabInstancePropertyModifications(marker);

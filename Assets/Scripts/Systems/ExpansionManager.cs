@@ -50,6 +50,16 @@ namespace BotanicalGarden.Systems
             return true;
         }
 
+        /// <summary>Sum of a bonus over every owned place (e.g. x => x.growthBonus).</summary>
+        public float Bonus(System.Func<ExpansionData, float> pick)
+        {
+            float b = 0f;
+            var db = GameDatabase.Instance;
+            if (db == null || db.expansions == null) return 0f;
+            foreach (var e in db.expansions) if (e != null && _unlocked.Contains(e.id)) b += pick(e);
+            return b;
+        }
+
         public List<string> Export() => new List<string>(_unlocked);
         public void Import(List<string> ids)
         {

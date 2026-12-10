@@ -59,7 +59,7 @@ namespace BotanicalGarden.Systems
         {
             if (!InventoryManager.Instance.Remove(item, 1)) return 0;
             var cfg = GameDatabase.Instance.economy;
-            float tip = Random.Range(0f, cfg.customerTipMax) + DecorationBonus();
+            float tip = Random.Range(0f, cfg.customerTipMax) + DecorationBonus() + ExpansionManager.Instance.Bonus(e => e.tipBonus);
             int price = item.sellPrice + Mathf.RoundToInt(item.sellPrice * tip);
             EconomyManager.Instance.AddCoins(price);
             LevelManager.Instance.AddXp(cfg.xpPerCustomerSale);

@@ -5,8 +5,8 @@ using UnityEngine.UI;
 namespace BotanicalGarden.UI
 {
     /// <summary>
-    /// Builds UGUI elements in the colour language of the provided UI mockup (Arayuz.png): cream panels, wooden borders,
-    /// green confirm buttons. These are PLACEHOLDER widgets until separate UI sprites are provided.
+    /// Builds UGUI elements with the pieces cut from the provided UI sheet (Arayuz.png, working copies in Art/UI/Windows):
+    /// wooden window frame, painted headers (Mağaza / Envanter / Siparişler), tabs, cells, rows and buttons.
     /// Used both by the editor setup (to create the real hierarchy) and at runtime (list rows).
     /// </summary>
     public static class UIFactory
@@ -25,6 +25,10 @@ namespace BotanicalGarden.UI
 
         public static Sprite RoundedSprite;
         public static Font Font;
+
+        public enum WindowStyle { Generic, Shop, Inventory, Orders }
+        // Skin (set by UIManager from the Arayuz.png working copies). Null -> plain fallback widgets.
+        public static Sprite SkinBody, SkinShopHeader, SkinInventoryHeader, SkinOrdersHeader, SkinTab, SkinTabActive;
 
         static Font GetFont()
         {
@@ -165,12 +169,58 @@ namespace BotanicalGarden.UI
             }
         }
 
-        /// <summary>Wooden-framed cream window with a title ribbon and a close button.</summary>
-        public static RectTransform Window(Transform parent, string name, string title, Vector2 size, out Text titleText, out Button close)
+        /// <summary>
+        /// Window in the Arayuz.png style: wooden frame body (9-slice) + painted header strip on top.
+        /// Shop / Inventory / Orders use their own painted header (title painted in it); other windows use the orders header
+        /// with a blank title plate and a live title. The close button sits on the painted X.
+        /// </summary>
+        public static RectTransform Window(Transform parent, string name, string title, Vector2 size, out Text titleText, out Button close,
+                                           WindowStyle style = WindowStyle.Generic)
         {
             var dim = Panel(parent, name, new Color(0f, 0f, 0f, 0.45f));
             dim.sprite = null; dim.type = Image.Type.Simple;
             dim.rectTransform.Stretch();
+            if (SkinBody == null) return PlainWindow(dim, title, size, out titleText, out close);
+
+            var hs = style == WindowStyle.Shop ? SkinShopHeader : style == WindowStyle.Inventory ? SkinInventoryHeader : SkinOrdersHeader;
+            float hh = size.x * hs.rect.height / hs.rect.width;
+            var frame = Icon(dim.transform, "Frame", SkinBody);
+            frame.preserveAspect = false; frame.type = Image.Type.Sliced; frame.pixelsPerUnitMultiplier = 0.55f; frame.raycastTarget = true;
+            frame.rectTransform.Fixed(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -hh * 0.45f), size);
+            var inner = Rect(frame.transform, "Inner").Stretch();
+
+            var header = Icon(frame.transform, "Header", hs);
+            header.preserveAspect = false;
+            header.rectTransform.anchorMin = new Vector2(0, 1); header.rectTransform.anchorMax = new Vector2(1, 1);
+            header.rectTransform.pivot = new Vector2(0.5f, 0f);
+            header.rectTransform.anchoredPosition = new Vector2(0, -hh * 0.06f);
+            header.rectTransform.sizeDelta = new Vector2(0, hh);
+
+            titleText = Label(header.transform, "Title", title, 40, TextDark);
+            if (style == WindowStyle.Generic)
+            {
+                var plate = Panel(header.transform, "TitlePlate", Color.white, false);
+                plate.sprite = SkinTab; plate.type = Image.Type.Sliced; plate.pixelsPerUnitMultiplier = 0.6f;
+                plate.rectTransform.Anchor(new Vector2(0.30f, 0.06f), new Vector2(0.72f, 1.02f), Vector2.zero, Vector2.zero);
+                titleText.transform.SetParent(plate.transform, false);
+                titleText.rectTransform.Stretch(6);
+            }
+            else titleText.gameObject.SetActive(false);   // the title is painted in this header
+
+            Vector2 x = style == WindowStyle.Shop ? new Vector2(0.949f, 0.39f) : style == WindowStyle.Inventory ? new Vector2(0.948f, 0.38f)
+                                                                                : new Vector2(0.953f, 0.5f);
+            var hot = Panel(header.transform, "Close", new Color(1, 1, 1, 0), true);
+            hot.sprite = null;
+            float s = size.x * 0.085f;
+            hot.rectTransform.Fixed(new Vector2(x.x, x.y), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(s, s));
+            close = hot.gameObject.AddComponent<Button>();
+            close.targetGraphic = hot; close.transition = Selectable.Transition.None;
+
+            return Rect(inner, "Body").Anchor(Vector2.zero, Vector2.one, new Vector2(34, 30), new Vector2(-34, -14));
+        }
+
+        static RectTransform PlainWindow(Image dim, string title, Vector2 size, out Text titleText, out Button close)
+        {
             var frame = Panel(dim.transform, "Frame", Wood);
             frame.rectTransform.Fixed(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -20), size);
             var inner = Panel(frame.transform, "Inner", Cream);
@@ -179,11 +229,29 @@ namespace BotanicalGarden.UI
             ribbon.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(380, 70));
             titleText = Label(ribbon.transform, "Title", title, 36, Color.white);
             titleText.rectTransform.Stretch(4);
-            titleText.gameObject.AddComponent<Shadow>().effectColor = new Color(0, 0, 0, 0.4f);
             close = Button(frame.transform, "Close", "X", Red, 32);
             ((RectTransform)close.transform).Fixed(new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(-12, -12), new Vector2(64, 64));
-            var body = Rect(inner.transform, "Body").Anchor(Vector2.zero, Vector2.one, new Vector2(16, 16), new Vector2(-16, -48));
-            return body;
+            return Rect(inner.transform, "Body").Anchor(Vector2.zero, Vector2.one, new Vector2(16, 16), new Vector2(-16, -48));
+        }
+
+        /// <summary>Button that is just a painted sprite (e.g. "Satın Al", "Teslim Et", check, trash).</summary>
+        public static Button SpriteButton(Transform parent, string name, Sprite sprite, UnityAction onClick = null)
+        {
+            var img = Icon(parent, name, sprite);
+            img.raycastTarget = true; img.preserveAspect = true;
+            var b = img.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            var c = b.colors; c.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.75f); c.pressedColor = new Color(0.85f, 0.85f, 0.85f); b.colors = c;
+            if (onClick != null) b.onClick.AddListener(onClick);
+            return b;
+        }
+
+        /// <summary>Panel drawn with a sliced skin sprite.</summary>
+        public static Image Skinned(Transform parent, string name, Sprite sprite, float ppuMultiplier = 1f, bool raycast = false)
+        {
+            var img = Panel(parent, name, Color.white, raycast);
+            if (sprite) { img.sprite = sprite; img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = ppuMultiplier; }
+            return img;
         }
     }
 }

@@ -34,7 +34,8 @@ Development build olarak alınır; NavMesh/müşteri teşhis logları `%USERPROF
 |---|---|---|
 | Yürü | Sol tık zemine / WASD / Oklar | Zemine dokun |
 | Etkileşim | Objeye tıkla (oyuncu NavMesh ile yürür, varınca etkileşir) | Objeye dokun |
-| Zoom (yalnızca serada; bahçe haritası sabit, tam ekran) | Fare tekerleği | İki parmak |
+| Haritayı kaydır | Sürükle | Tek parmakla sürükle |
+| Zoom (bahçe 3x yakın başlar) | Fare tekerleği | İki parmak |
 
 Başlangıç haritası (Level 0) yüklenen **Map.png**'dir. Üstündeki arayüz oyunun gerçek arayüzüdür: sol üstte seviye/XP, sağ üstte coin/elmas/ayarlar, solda Siparişler (pano) / Tohumlar (saksı) / Mağaza (tezgah), sağ altta Çanta (envanter) / Çekiç (inşa & genişleme listesi) / Kitap (bitki kataloğu). Haritada: sera kapısı → seraya gir, çiçek tezgahı → mağaza, fide yatağı → Level 1 bahçe saksıları (6), çekiçli inşaat alanı → genişleme listesi, sol alt çitli parsel → Lv4 Açık Yetiştirme Bahçesi, sağ alt çitli parsel → Lv5 Kompost Alanı. Kilitli seralar (Lv10/15/20), harabe ve diğer parseller dokununca bilgi verir.
 
@@ -94,3 +95,12 @@ Başlangıç 60 coin + 4 papatya + 2 gül tohumu. Sulama 1 coin. Seviye XP: 30 /
 ## 7. Kayıt
 
 `Application.persistentDataPath/botanical_save.json` (+ `.bak`), 20 sn'de bir, sahne geçişinde, arka plana alınca ve çıkışta. Seviye, XP, coin, gem, envanter, bitki spot/konum/tür/büyüme/sağlık/su/toprak, açılan alanlar, aktif ve tamamlanan siparişler kaydedilir. Ayarlar → İlerlemeyi Sıfırla.
+
+
+## 8. Yeni içerik (Arayuz.png, Plants.png, Tools.png, mekanlar)
+
+- **Harita:** `WorkingCopy_Map_Level0_NoHUD.png` = Map.png'nin çalışma kopyası; harita kaydığı için üzerine çizili arayüz, yakındaki orman dokusuyla dolduruldu. Orijinal Map.png değişmedi (`Map_Level0.png` birebir kopya).
+- **Pencereler:** Mağaza / Envanter / Siparişler / diğer pencereler `Art/UI/Windows/WorkingCopy_UI_*.png` parçalarıyla çizilir (Arayuz.png'den kesildi; içi boş hücre/sekme/satır için yalnızca iç kısım krem renkle dolduruldu).
+- **Bitkiler:** Plants.png'deki 48 bitkinin hepsi satılabilir; seviye 1'den 18'e kadar açılır.
+- **Aletler:** Tools.png ikonları bitki eylemlerinde (sula, hasat, tara, ilaçla, saksı, gübre) ve mağazada; Eldiven, Püskürtücü ve Budama Makası gerçek etki verir.
+- **Mekanlar:** 11 mekan görseli mağazanın *Mekanlar* sekmesinde; seviye gelince satın alınır ve haritadaki yerinde belirir (Lv2 Tohum Dükkanı … Lv20 Egzotik Sera). Her birinin küçük bir bonusu var (büyüme, bahşiş, XP, tohum).

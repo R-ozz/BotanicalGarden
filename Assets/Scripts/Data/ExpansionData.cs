@@ -19,5 +19,14 @@ namespace BotanicalGarden.Data
         public int coinCost = 150;
         public ItemAmount[] requiredMaterials = new ItemAmount[0];
         [TextArea] public string description;
+
+        [Header("Place (bought in the shop, shown on the map)")]
+        [Tooltip("Provided building artwork, used as the shop thumbnail.")]
+        public Sprite art;
+        [Tooltip("Passive bonuses while owned.")]
+        [Range(0, 1)] public float growthBonus;
+        [Range(0, 1)] public float tipBonus;
+        [Range(0, 1)] public float xpBonus;
+        [Range(0, 1)] public float seedReturnBonus;
     }
 }

@@ -8,7 +8,7 @@ namespace BotanicalGarden.Systems
     public class LevelManager : MonoBehaviour
     {
         public static LevelManager Instance { get; private set; }
-        public const int MvpMaxLevel = 5;
+        public const int MvpMaxLevel = 20;   // places on the map go up to level 20
 
         public int Level { get; private set; } = 1;
         public int TotalXp { get; private set; }
@@ -27,14 +27,16 @@ namespace BotanicalGarden.Systems
         public void AddXp(int amount)
         {
             if (amount <= 0) return;
-            TotalXp += amount;
+            float bonus = ExpansionManager.Instance ? ExpansionManager.Instance.Bonus(e => e.xpBonus) : 0f;
+            TotalXp += Mathf.RoundToInt(amount * (1f + bonus));
+            int before = Level;
             while (Level < MvpMaxLevel && Level < Table.Length && TotalXp >= Table[Level])
             {
                 Level++;
                 EconomyManager.Instance.AddGems(GameDatabase.Instance.economy.levelUpGemReward);
                 GameEvents.RaiseLevelUp(Level);
-                GameEvents.ShowToast($"Seviye {Level}! {UnlockText(Level)}");
             }
+            if (Level > before) GameEvents.ShowToast($"Seviye {Level}! {UnlockText(Level)}");   // one toast, latest level only
             Broadcast();
         }
 

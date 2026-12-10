@@ -21,6 +21,13 @@ namespace BotanicalGarden.Systems
 
         EconomyConfig Cfg => GameDatabase.Instance.economy;
 
+        /// <summary>Owned tools from Tools.png that change care (shears, mister, gloves).</summary>
+        static bool HasTool(string id)
+        {
+            var it = GameDatabase.Instance.GetItem(id);
+            return it != null && InventoryManager.Instance != null && InventoryManager.Instance.Has(it);
+        }
+
         void Awake() { Instance = this; }
 
         public PlantState GetOrCreate(string spotId, int lightLevel)
@@ -68,7 +75,7 @@ namespace BotanicalGarden.Systems
 
             float loss = 0f;
             if (s.waterSeconds <= 0f) loss += Cfg.dryHealthLossPerSecond;
-            if (s.hasPests) loss += Cfg.pestHealthLossPerSecond;
+            if (s.hasPests) loss += Cfg.pestHealthLossPerSecond * (HasTool("tool_gloves") ? 0.5f : 1f);
 
             if (loss > 0f) s.health = Mathf.Max(5f, s.health - loss * dt);   // never dies completely
             else s.health = Mathf.Min(d.maxHealth, s.health + Cfg.healthRegenPerSecond * dt);
@@ -91,6 +98,7 @@ namespace BotanicalGarden.Systems
             int lightDiff = Mathf.Abs((int)d.lightPreference - s.lightLevel);
             if (lightDiff == 1) m *= 0.75f; else if (lightDiff >= 2) m *= 0.5f;
             if (LevelManager.Instance.Level >= Cfg.soilSystemLevel && s.soil < 0.34f) m *= 0.6f;
+            if (ExpansionManager.Instance) m *= 1f + ExpansionManager.Instance.Bonus(e => e.growthBonus);
             return m;
         }
 
@@ -142,7 +150,7 @@ namespace BotanicalGarden.Systems
                 return false;
             }
             if (!EconomyManager.Instance.TrySpend(Cfg.wateringCost)) return false;
-            s.waterSeconds = d.waterRequirementSeconds;
+            s.waterSeconds = d.waterRequirementSeconds * (HasTool("tool_mister") ? 1.25f : 1f);
             GameEvents.RaisePlant(spotId);
             return true;
         }
@@ -203,8 +211,8 @@ namespace BotanicalGarden.Systems
         {
             var s = Get(spotId); var d = DataOf(s);
             if (d == null || StageOf(s, d) != GrowthStage.Ready) return false;
-            int amount = Random.Range(d.harvestYield.x, d.harvestYield.y + 1);
-            bool seed = Random.value < d.seedReturnChance;
+            int amount = Random.Range(d.harvestYield.x, d.harvestYield.y + 1) + (HasTool("tool_shears") && Random.value < 0.3f ? 1 : 0);
+            bool seed = Random.value < d.seedReturnChance + (ExpansionManager.Instance ? ExpansionManager.Instance.Bonus(e => e.seedReturnBonus) : 0f);
             int needed = amount + (seed ? 1 : 0);
             if (!InventoryManager.Instance.CanAdd(d.productItem, needed))
             {

@@ -64,14 +64,55 @@ namespace BotanicalGarden.EditorTools
                 return p;
             }
 
+            // ----- the 48 sellable plants of Plants.png (8 x 6 sheet), unlocked over levels 1..18
             var seedGeneric = Tool(2, 4);
-            var daisy = MakePlant("daisy", "Papatya", Plant(0, 0), Tool(2, 0), 4, 40f, 12, 35f, LightPreference.Bright, 1, 3, new Vector2Int(1, 2));
-            var rose = MakePlant("rose", "Gül", Plant(0, 1), seedGeneric, 10, 75f, 26, 45f, LightPreference.Bright, 1, 5, new Vector2Int(1, 2));
-            var succ = MakePlant("succulent", "Sukulent", Plant(2, 1), Tool(2, 3), 8, 100f, 28, 120f, LightPreference.Partial, 2, 6, new Vector2Int(1, 2));
-            var lav = MakePlant("lavender", "Lavanta", Plant(0, 7), Tool(2, 1), 14, 130f, 40, 60f, LightPreference.Bright, 2, 8, new Vector2Int(1, 2));
-            var mon = MakePlant("monstera", "Monstera", Plant(3, 0), seedGeneric, 30, 200f, 85, 70f, LightPreference.Shade, 3, 14, new Vector2Int(1, 1));
+            var seedDaisy = Tool(2, 0); var seedLavender = Tool(2, 1); var seedHerb = Tool(2, 3);
+            // kind: F flower, S succulent/cactus, L foliage, H herb, T tree/shrub
+            var table = new (string id, string name, int r, int c, int lvl, char kind)[]
+            {
+                ("daisy", "Papatya", 0, 0, 1, 'F'), ("rose", "Gül", 0, 1, 1, 'F'), ("tulip", "Lale", 0, 2, 1, 'F'),
+                ("hydrangea", "Ortanca", 0, 3, 3, 'F'), ("pansy", "Hercai Menekşe", 0, 4, 1, 'F'), ("lily", "Zambak", 0, 5, 4, 'F'),
+                ("carnation", "Karanfil", 0, 6, 2, 'F'), ("lavender", "Lavanta", 0, 7, 2, 'F'),
+                ("begonia", "Begonya", 1, 0, 3, 'F'), ("hibiscus", "Hibiskus", 1, 1, 5, 'F'), ("sunflower", "Ayçiçeği", 1, 2, 3, 'F'),
+                ("marigold", "Kadife Çiçeği", 1, 3, 2, 'F'), ("echinacea", "Ekinezya", 1, 4, 6, 'F'), ("gardenia", "Gardenya", 1, 5, 7, 'F'),
+                ("impatiens", "Cam Güzeli", 1, 6, 4, 'F'), ("morning_glory", "Gündüz Sefası", 1, 7, 6, 'F'),
+                ("aloe", "Aloe Vera", 2, 0, 4, 'S'), ("succulent", "Sukulent", 2, 1, 2, 'S'), ("haworthia", "Zebra Kaktüsü", 2, 2, 5, 'S'),
+                ("jade", "Yeşim Bitkisi", 2, 3, 6, 'S'), ("string_of_pearls", "İnci Dizisi", 2, 4, 8, 'S'), ("sedum", "Sedum", 2, 5, 7, 'S'),
+                ("lithops", "Canlı Taş", 2, 6, 9, 'S'), ("purple_echeveria", "Mor Ekeverya", 2, 7, 10, 'S'),
+                ("monstera", "Monstera", 3, 0, 3, 'L'), ("aglaonema", "Aglaonema", 3, 1, 8, 'L'), ("areca", "Areka Palmiyesi", 3, 2, 9, 'L'),
+                ("bird_of_paradise", "Cennet Kuşu", 3, 3, 12, 'L'), ("rubber_plant", "Kauçuk", 3, 4, 10, 'L'), ("dieffenbachia", "Difenbahya", 3, 5, 11, 'L'),
+                ("monstera_adansonii", "Delikli Monstera", 3, 6, 13, 'L'), ("anthurium", "Antoryum", 3, 7, 12, 'L'),
+                ("french_lavender", "Fransız Lavantası", 4, 0, 5, 'H'), ("basil", "Fesleğen", 4, 1, 2, 'H'), ("rosemary", "Biberiye", 4, 2, 4, 'H'),
+                ("mint", "Nane", 4, 3, 3, 'H'), ("thyme", "Kekik", 4, 4, 5, 'H'), ("sage", "Adaçayı", 4, 5, 6, 'H'),
+                ("oregano", "Mercanköşk", 4, 6, 7, 'H'), ("chamomile", "Tıbbi Papatya", 4, 7, 8, 'H'),
+                ("bonsai", "Bonsai", 5, 0, 18, 'T'), ("lemon_tree", "Limon Ağacı", 5, 1, 14, 'T'), ("olive_tree", "Zeytin Ağacı", 5, 2, 15, 'T'),
+                ("japanese_maple", "Japon Akçaağacı", 5, 3, 17, 'T'), ("boxwood", "Şimşir", 5, 4, 13, 'T'), ("ivy", "Sarmaşık", 5, 5, 9, 'L'),
+                ("cactus", "Kaktüs", 5, 6, 11, 'S'), ("orchid", "Orkide", 5, 7, 16, 'F'),
+            };
+            // hand-tuned values kept for the original five (seed, grow, sell, water, xp)
+            var tuned = new Dictionary<string, (int seed, float grow, int sell, float water, int xp)>
+            {
+                { "daisy", (4, 40f, 12, 35f, 3) }, { "rose", (10, 75f, 26, 45f, 5) }, { "succulent", (8, 100f, 28, 120f, 6) },
+                { "lavender", (14, 130f, 40, 60f, 8) }, { "monstera", (30, 200f, 85, 70f, 14) },
+            };
+            var byId = new Dictionary<string, PlantData>();
+            foreach (var t in table)
+            {
+                float growK = t.kind == 'S' ? 1.3f : t.kind == 'L' ? 1.3f : t.kind == 'T' ? 1.6f : t.kind == 'H' ? 0.9f : 1f;
+                float water = t.kind == 'S' ? 120f : t.kind == 'L' ? 70f : t.kind == 'T' ? 90f : t.kind == 'H' ? 45f : 40f;
+                var light = t.kind == 'L' ? LightPreference.Shade : (t.kind == 'S' || t.kind == 'T') ? LightPreference.Partial : LightPreference.Bright;
+                int seed = Mathf.RoundToInt(4f * Mathf.Pow(1.28f, t.lvl - 1));
+                float grow = Mathf.Round((40f + 14f * (t.lvl - 1)) * growK);
+                int sell = Mathf.RoundToInt(seed * 2.4f + 6f + t.lvl * 1.5f);
+                int xp = 2 + t.lvl + (t.kind == 'T' ? 3 : 0);
+                if (tuned.TryGetValue(t.id, out var v)) { seed = v.seed; grow = v.grow; sell = v.sell; water = v.water; xp = v.xp; }
+                var icon = t.id == "daisy" ? seedDaisy : (t.id == "lavender" || t.id == "french_lavender") ? seedLavender : t.kind == 'H' ? seedHerb : seedGeneric;
+                var yield = t.kind == 'T' || t.kind == 'L' ? new Vector2Int(1, 1) : new Vector2Int(1, 2);
+                byId[t.id] = MakePlant(t.id, t.name, Plant(t.r, t.c), icon, seed, grow, sell, water, light, t.lvl, xp, yield);
+            }
+            var daisy = byId["daisy"];
 
-            // ----- shop items
+            // ----- shop items (icons from Tools.png)
             var soil = Item("soil_bag", "Toprak Torbası", ItemCategory.Supply, Tool(2, 5), 12, 0, 3, false, "Saksı değiştirirken toprağı yeniler.");
             var fert = Item("fertilizer", "Gübre", ItemCategory.Supply, Tool(3, 5), 35, 0, 5, false, "Büyümeyi %30 hızlandırır. Kompostta bedava üretilir.");
             var crate = Item("planter_crate", "Ahşap Sandık", ItemCategory.Material, Tool(4, 5), 25, 0, 3, false, "Genişleme malzemesi.");
@@ -80,24 +121,56 @@ namespace BotanicalGarden.EditorTools
             Item("tool_watering_can", "Sulama Kabı", ItemCategory.Tool, Tool(0, 0), 0, 0, 1, true, "Bitkileri sular.");
             Item("tool_scanner", "Bitki Tarayıcı", ItemCategory.Tool, Tool(4, 3), 0, 0, 1, true, "Bitki durumunu gösterir.");
             Item("tool_spray", "İlaç Spreyi", ItemCategory.Tool, Tool(0, 2), 45, 0, 2, true, "Zararlıları temizler.");
+            Item("tool_gloves", "Bahçe Eldiveni", ItemCategory.Tool, Tool(1, 5), 70, 0, 2, true, "Zararlıların verdiği hasar yarıya iner.");
+            Item("tool_mister", "Püskürtücü", ItemCategory.Tool, Tool(0, 3), 90, 0, 3, true, "Sulama %25 daha uzun dayanır.");
+            Item("tool_shears", "Budama Makası", ItemCategory.Tool, Tool(0, 4), 120, 0, 4, true, "Hasatta %30 şansla +1 ürün.");
             Item("deco_flower_basket", "Çiçek Sepeti", ItemCategory.Decoration, Tool(4, 6), 80, 0, 2, false, "Dekor: müşteri bahşişi +%3.");
+            Item("deco_seed_jar", "Tohum Kavanozu", ItemCategory.Decoration, Tool(3, 6), 60, 0, 2, false, "Dekor: müşteri bahşişi +%3.");
+            Item("deco_planter_box", "Ahşap Saksılık", ItemCategory.Decoration, Tool(3, 2), 100, 0, 3, false, "Dekor: müşteri bahşişi +%3.");
             Item("deco_hanging_basket", "Asma Saksı", ItemCategory.Decoration, Tool(3, 3), 120, 0, 3, false, "Dekor: müşteri bahşişi +%3.");
             Item("deco_lantern_sign", "Bitki Kitabı", ItemCategory.Decoration, Tool(4, 2), 150, 0, 4, false, "Dekor: müşteri bahşişi +%3.");
 
-            // ----- expansions
-            var expGarden = Asset<ExpansionData>($"{SO}/Expansions/Expansion_open_garden.asset");
-            expGarden.id = "open_garden"; expGarden.displayName = "Açık Yetiştirme Bahçesi"; expGarden.requiredLevel = 4;
-            expGarden.coinCost = 200;
-            expGarden.requiredMaterials = new[] { new ItemAmount { item = crate, amount = 2 } };
-            expGarden.description = "Haritanın sol altındaki çitli parsel: açık alanda 4 yeni yetiştirme yeri. Parsele giden yol açılır.";
-            EditorUtility.SetDirty(expGarden);
+            // ----- places: the provided building images, bought in the shop ("Mekanlar") and shown on their map spot
+            var places = new List<ExpansionData>();
+            ExpansionData Place(string id, string name, string art, int lvl, int cost, ItemAmount[] mats, string desc,
+                                float growth = 0, float tip = 0, float xp = 0, float seedRet = 0)
+            {
+                var e = Asset<ExpansionData>($"{SO}/Expansions/Expansion_{id}.asset");
+                e.id = id; e.displayName = name; e.requiredLevel = lvl; e.coinCost = cost;
+                e.requiredMaterials = mats ?? new ItemAmount[0]; e.description = desc; e.art = Single(art);
+                e.growthBonus = growth; e.tipBonus = tip; e.xpBonus = xp; e.seedReturnBonus = seedRet;
+                EditorUtility.SetDirty(e);
+                places.Add(e);
+                return e;
+            }
+            const string B = "Assets/Art/Environment/Buildings/", G = "Assets/Art/Greenhouses/";
+            Place("seed_shop", "Tohum Dükkanı ve Sipariş Panosu", B + "SeedShopOrderBoard.png", 2, 120, null,
+                  "Şelalenin yanındaki kütüklerin yerine kurulur. Sipariş panosu ve tohum rafı. Müşteri bahşişi +%5.", tip: 0.05f);
+            Place("repot_station", "Saksı Değişimi ve Toprak İstasyonu", B + "RepotSoilStation.png", 3, 150, null,
+                  "Sol parsele kurulur. Toprak ve saksı burada; bitkiler %5 hızlı büyür.", growth: 0.05f);
+            Place("open_garden", "Açık Yetiştirme Bahçesi", B + "OpenGrowingGarden.png", 4, 200, new[] { new ItemAmount { item = crate, amount = 2 } },
+                  "Sol alttaki çitli parsel: açık alanda 4 yeni yetiştirme yeri. Parsele giden yol açılır.");
+            Place("compost", "Kompost Alanı", B + "CompostArea.png", 5, 400,
+                  new[] { new ItemAmount { item = soil, amount = 2 }, new ItemAmount { item = crate, amount = 2 } },
+                  "Sağ alttaki çitli parsel, ilk bahçe genişlemesi: kompost kutusu (2 ürün → 1 gübre) ve 2 yeni saksı.");
+            Place("seed_propagation", "Tohum ve Çoğaltma İstasyonu", B + "SeedPropagationStation.png", 6, 600, null,
+                  "İnşaat alanına kurulur. Hasatta tohum geri gelme şansı +%15.", seedRet: 0.15f);
+            Place("pruning_succulent", "Budama ve Sukulent Alanı", B + "PruningSucculentArea.png", 7, 800, null,
+                  "Eski harabenin yerine kurulur. Bitkiler %10 hızlı büyür.", growth: 0.10f);
+            Place("pot_workshop", "Renkli Dekoratif Saksı Atölyesi", B + "DecorativePotWorkshop.png", 8, 1000, null,
+                  "Üstteki parsele kurulur. Müşteri bahşişi +%10.", tip: 0.10f);
+            Place("botanic_lab", "Botanik Laboratuvarı", G + "BotanicLab.png", 9, 1300, null,
+                  "Sağdaki parsele kurulur. Kazanılan XP +%15.", xp: 0.15f);
+            Place("tropical_greenhouse", "Tropikal Cam Serası", G + "TropicalGreenhouse.png", 10, 1800, null,
+                  "Lv.10 serası. Bitkiler %10 hızlı büyür.", growth: 0.10f);
+            Place("new_greenhouse", "Yeni Sera Alanı", G + "NewGreenhouseArea.png", 15, 3000, null,
+                  "Lv.15 serası. Bitkiler %10 hızlı büyür, bahşiş +%5.", growth: 0.10f, tip: 0.05f);
+            Place("exotic_greenhouse", "Egzotik Nadir Bitki Serası", G + "ExoticGreenhouse.png", 20, 5000, null,
+                  "Lv.20 serası. XP +%20, bahşiş +%10.", tip: 0.10f, xp: 0.20f);
 
-            var expCompost = Asset<ExpansionData>($"{SO}/Expansions/Expansion_compost.asset");
-            expCompost.id = "compost"; expCompost.displayName = "Kompost Alanı ve Bahçe Genişlemesi"; expCompost.requiredLevel = 5;
-            expCompost.coinCost = 400;
-            expCompost.requiredMaterials = new[] { new ItemAmount { item = soil, amount = 2 }, new ItemAmount { item = crate, amount = 2 } };
-            expCompost.description = "Sağ alttaki çitli parsel, ilk bahçe genişlemesi: kompost kutusu (2 ürün → 1 gübre) ve 2 yeni saksı.";
-            EditorUtility.SetDirty(expCompost);
+            eco.customerSpawnInterval = new Vector2(35f, 55f);   // calmer shop
+            eco.maxCustomers = 3;
+            eco.levelXp = new[] { 0, 30, 90, 190, 330, 520, 760, 1050, 1400, 1820, 2320, 2900, 3570, 4340, 5220, 6220, 7350, 8620, 10040, 11620, 13400 };
 
             // ----- characters
             var charSets = new List<CharacterSpriteSet>();
@@ -107,8 +180,9 @@ namespace BotanicalGarden.EditorTools
                 var set = Asset<CharacterSpriteSet>($"{SO}/Characters/Chars_Character{i}.asset");
                 set.down = Frames(sheet, $"Character{i}_Walk_down_");
                 set.up = Frames(sheet, $"Character{i}_Walk_up_");
-                set.left = Frames(sheet, $"Character{i}_Walk_left_");
-                set.right = Frames(sheet, $"Character{i}_Walk_right_");
+                // The sheets' 3rd row faces right and the 4th row faces left (slices are named by row), so swap here.
+                set.left = Frames(sheet, $"Character{i}_Walk_right_");
+                set.right = Frames(sheet, $"Character{i}_Walk_left_");
                 set.framesPerSecond = 10f;
                 EditorUtility.SetDirty(set);
                 charSets.Add(set);
@@ -120,25 +194,24 @@ namespace BotanicalGarden.EditorTools
             db.economy = eco;
             db.plants = plants.ToArray();
             db.items = items.ToArray();
-            db.expansions = new[] { expGarden, expCompost };
+            db.expansions = places.ToArray();
             db.playerSprites = charSets[0];
             db.customerSprites = charSets.GetRange(1, 5).ToArray();
-            db.orderTemplates = new[]
+            var templates = new List<OrderTemplate>();
+            foreach (var pd in plants)
+                templates.Add(new OrderTemplate { plant = pd, minAmount = 1, maxAmount = pd.unlockLevel <= 5 ? 3 : 2, fromLevel = pd.unlockLevel });
+            db.orderTemplates = templates.ToArray();
+            var levels = new List<LevelInfo>();
+            for (int l = 1; l <= 20; l++)
             {
-                new OrderTemplate { plant = daisy, minAmount = 2, maxAmount = 3, fromLevel = 1 },
-                new OrderTemplate { plant = rose, minAmount = 1, maxAmount = 2, fromLevel = 1 },
-                new OrderTemplate { plant = succ, minAmount = 2, maxAmount = 3, fromLevel = 2 },
-                new OrderTemplate { plant = lav, minAmount = 1, maxAmount = 2, fromLevel = 2 },
-                new OrderTemplate { plant = mon, minAmount = 1, maxAmount = 1, fromLevel = 3 },
-            };
-            db.levels = new[]
-            {
-                new LevelInfo { level = 1, unlockText = "Ana sera, Papatya, Gül, sulama, ilk müşteri." },
-                new LevelInfo { level = 2, unlockText = "Yeni tohumlar: Sukulent, Lavanta. Yeni siparişler, İlaç Spreyi." },
-                new LevelInfo { level = 3, unlockText = "Toprak sistemi ve saksı değiştirme. Monstera." },
-                new LevelInfo { level = 4, unlockText = "Açık alan yetiştiriciliği açılabilir." },
-                new LevelInfo { level = 5, unlockText = "Kompost alanı ve ilk bahçe genişlemesi." },
-            };
+                var parts = new List<string>();
+                var names = plants.FindAll(pd => pd.unlockLevel == l).ConvertAll(pd => pd.displayName);
+                if (names.Count > 0) parts.Add("Yeni bitkiler: " + string.Join(", ", names) + ".");
+                foreach (var e in places) if (e.requiredLevel == l) parts.Add($"Mağazada yeni mekan: {e.displayName}.");
+                if (l == 3) parts.Add("Toprak sistemi ve saksı değiştirme.");
+                levels.Add(new LevelInfo { level = l, unlockText = string.Join(" ", parts) });
+            }
+            db.levels = levels.ToArray();
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();
             Debug.Log("[Botanical] Data assets created.");

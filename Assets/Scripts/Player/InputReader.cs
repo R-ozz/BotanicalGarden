@@ -25,7 +25,7 @@ namespace BotanicalGarden.Player
         public Vector2 DragDelta { get; private set; }
 
         InputAction _move;
-        Vector2 _pressPos;
+        Vector2 _pressPos, _lastPos;
         bool _pressing, _pressOverUi, _dragging;
         float _lastPinch;
         const float DragThresholdPixels = 18f;
@@ -76,12 +76,13 @@ namespace BotanicalGarden.Player
         {
             if (down)
             {
-                _pressing = true; _dragging = false; _pressPos = pos;
+                _pressing = true; _dragging = false; _pressPos = pos; _lastPos = pos;
                 _pressOverUi = IsOverUi(pos);
             }
             if (_pressing && held && !_pressOverUi)
             {
-                if (!_dragging && (pos - _pressPos).sqrMagnitude > DragThresholdPixels * DragThresholdPixels) _dragging = true;
+                if (!_dragging && (pos - _pressPos).sqrMagnitude > DragThresholdPixels * DragThresholdPixels) { _dragging = true; _lastPos = _pressPos; }
+                if (_dragging) { DragDelta = pos - _lastPos; _lastPos = pos; }   // camera pan
             }
             if (_pressing && up)
             {

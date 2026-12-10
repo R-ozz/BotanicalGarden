@@ -87,6 +87,18 @@ namespace BotanicalGarden.EditorTools
                 else settings.spritePixelsPerUnit = 64;
                 imp.filterMode = FilterMode.Bilinear;
             }
+            if (path.Contains("/UI/Windows/"))
+            {
+                // Pieces cut from Arayuz.png. Frames / cells / tabs / rows are 9-sliced (border = painted rim), the rest drawn as-is.
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                var borders = new Dictionary<string, Vector4>   // left, bottom, right, top (pixels)
+                {
+                    { "WindowBody", new Vector4(26, 28, 26, 8) }, { "Cell", new Vector4(24, 24, 24, 24) },
+                    { "Tab", new Vector4(22, 16, 22, 16) }, { "TabActive", new Vector4(22, 16, 22, 16) }, { "Row", new Vector4(26, 20, 26, 20) },
+                };
+                foreach (var kv in borders)
+                    if (file == "WorkingCopy_UI_" + kv.Key) settings.spriteBorder = kv.Value;
+            }
             imp.SetTextureSettings(settings);
         }
 

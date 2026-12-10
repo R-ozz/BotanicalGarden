@@ -20,6 +20,7 @@ namespace BotanicalGarden.Player
 
         Camera _cam;
         static Camera _bars;
+        float _panHold;   // seconds the camera stays where the player dragged it
 
         void Awake()
         {
@@ -87,6 +88,22 @@ namespace BotanicalGarden.Player
             if (input != null && Mathf.Abs(input.Zoom) > 0f)
                 _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize - input.Zoom * zoomStep, minSize, MaxAllowedSize());
             _cam.orthographicSize = Mathf.Min(_cam.orthographicSize, MaxAllowedSize());
+
+            // Drag (mouse / one finger) pans the map; the camera returns to the player when the player walks.
+            if (input != null && input.DragDelta.sqrMagnitude > 0f && _cam.pixelHeight > 0)
+            {
+                float unitsPerPixel = 2f * _cam.orthographicSize / _cam.pixelHeight;
+                transform.position = Clamp(transform.position - (Vector3)(input.DragDelta * unitsPerPixel));
+                _panHold = 4f;
+                return;
+            }
+            if (_panHold > 0f)
+            {
+                var agent = target ? target.GetComponent<UnityEngine.AI.NavMeshAgent>() : null;
+                bool walking = agent && agent.enabled && agent.velocity.sqrMagnitude > 0.05f;
+                _panHold = walking ? 0f : _panHold - Time.unscaledDeltaTime;
+                if (_panHold > 0f) return;
+            }
 
             if (!target) return;
             var desired = new Vector3(target.position.x, target.position.y, -10f);
