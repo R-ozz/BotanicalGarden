@@ -53,7 +53,9 @@ namespace BotanicalGarden.AI
             var service = NavMeshManager.Instance.First(TargetPointType.Service);
             if (service) standPoint = service.transform;
             var entrance = NavMeshManager.Instance.First(TargetPointType.Entrance);
-            GoTo(entrance ? entrance.transform.position + Vector3.down * 1.2f : transform.position);
+            // spread the arrivals a little so several customers never fight for one spot inside the door
+            var inside = Vector3.down * 0.6f + Vector3.right * Random.Range(-0.9f, 0.9f);
+            GoTo(entrance ? entrance.transform.position + inside : transform.position);
         }
 
         void Update()
@@ -61,15 +63,16 @@ namespace BotanicalGarden.AI
             float dt = GameClock.Instance ? GameClock.Instance.DeltaTime : Time.deltaTime;
             _fsm.Tick(dt);
             _agent.isStopped = dt <= 0f;
+            _settled = ComputeSettled(dt);
 
             switch (_fsm.Current)
             {
                 case CustomerState.Entering:
-                    if (Arrived()) StartBrowsing();
+                    if (_settled || _fsm.TimeInState > 8f) StartBrowsing();
                     break;
 
                 case CustomerState.Browsing:
-                    if (Arrived() && _fsm.TimeInState > 0.2f)
+                    if (_settled && _fsm.TimeInState > 0.2f)
                     {
                         _agent.velocity = Vector3.zero;
                         _fsm.Go(CustomerState.SelectingPlant);
@@ -97,7 +100,7 @@ namespace BotanicalGarden.AI
                     break;
 
                 case CustomerState.Leaving:
-                    if (Arrived()) { CustomerManager.Instance.Unregister(this); Destroy(gameObject); }
+                    if (_settled || _fsm.TimeInState > 20f) { CustomerManager.Instance.Unregister(this); Destroy(gameObject); }
                     break;
             }
         }
@@ -142,14 +145,14 @@ namespace BotanicalGarden.AI
             GoTo(_target.transform.position);
         }
 
-        public bool IsWaitingAtCounter => _fsm.Current == CustomerState.WaitingForPlayer && Arrived();
+        public bool IsWaitingAtCounter => _fsm.Current == CustomerState.WaitingForPlayer && _settled;
         public int QueueOrder => _target != null ? _target.order : 99;
 
         /// <summary>Player served this customer (tap on customer or cashier).</summary>
         public bool Serve()
         {
             if (_fsm.Current != CustomerState.WaitingForPlayer || _served) return false;
-            if (!Arrived()) { GameEvents.ShowToast("Müşteri kasaya geliyor..."); return false; }
+            if (!_settled) { GameEvents.ShowToast("Müşteri kasaya geliyor..."); return false; }
             _served = true;
             _fsm.Go(CustomerState.Purchasing);
             return true;
@@ -182,12 +185,30 @@ namespace BotanicalGarden.AI
         {
             if (!_agent.isOnNavMesh) return;
             if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out var hit, 2f, NavMesh.AllAreas))
+            {
                 _agent.SetDestination(hit.position);
+                _stuck = 0f; _settled = false;
+            }
             else Debug.LogWarning($"[NavMesh] {name}: target {p} is not on the NavMesh.");
         }
 
         bool Arrived() =>
             !_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance + 0.1f;
+
+        bool _settled;
+        float _stuck;
+
+        /// <summary>Arrived, or blocked close to the target by other agents (avoidance) for a moment:
+        /// then the spot counts as reached instead of pushing forever.</summary>
+        bool ComputeSettled(float dt)
+        {
+            if (!_agent.isOnNavMesh || _agent.pathPending) return false;
+            if (Arrived()) return true;
+            float near = _fsm.Current == CustomerState.Entering ? 1.6f : _fsm.Current == CustomerState.WaitingForPlayer ? 0.7f : 1.1f;
+            if (_agent.remainingDistance > near || _agent.velocity.sqrMagnitude > 0.04f) { _stuck = 0f; return false; }
+            _stuck += dt;
+            return _stuck > 0.8f;
+        }
 
         void SetBubble(Sprite icon)
         {

@@ -409,7 +409,7 @@ namespace BotanicalGarden.EditorTools
                 ArtCompost, Px(1458, 745), 0.18f, Px(1478, 768),
                 new[] { Px(1352, 788), Px(1395, 800) }, "cp", StationType.Compost);
 
-            Spawn("start", Px(700, 505));
+            Spawn("start", Px(750, 545));   // beside (not on top of) the girl painted in front of the greenhouse
             Spawn("from_greenhouse", Px(660, 470));
             var player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
             player.transform.position = Px(700, 505);

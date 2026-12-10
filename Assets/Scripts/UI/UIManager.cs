@@ -599,8 +599,11 @@ namespace BotanicalGarden.UI
 
         static void LevelTag(Transform cell, int level)
         {
-            var t = UIFactory.Label(cell, "LevelTag", $"Seviye {level}", 22, new Color(0.55f, 0.25f, 0.15f));
-            t.rectTransform.Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 90), new Vector2(190, 28));
+            // drawn over the darkened picture, so it never collides with the name line
+            var t = UIFactory.Label(cell, "LevelTag", $"Seviye {level}", 28, Color.white);
+            t.rectTransform.Fixed(new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -44), new Vector2(190, 40));
+            var o = t.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(0.35f, 0.18f, 0.08f, 1f); o.effectDistance = new Vector2(2, -2);
         }
 
         void OwnedBadge(Transform cell)

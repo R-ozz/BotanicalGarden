@@ -64,6 +64,9 @@ namespace BotanicalGarden.Systems
                 if (t.plant != null && t.fromLevel <= LevelManager.Instance.Level && t.plant.unlockLevel <= LevelManager.Instance.Level)
                     candidates.Add(t);
             if (candidates.Count == 0) return null;
+            // no two open orders for the same flower while other flowers are available
+            var fresh = candidates.FindAll(t => !Active.Exists(o => o.itemId == t.plant.productItem.id));
+            if (fresh.Count > 0) candidates = fresh;
             var pick = candidates[UnityEngine.Random.Range(0, candidates.Count)];
             int amount = UnityEngine.Random.Range(pick.minAmount, pick.maxAmount + 1);
             var product = pick.plant.productItem;

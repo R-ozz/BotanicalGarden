@@ -58,6 +58,26 @@ namespace BotanicalGarden.Core
             Check(SceneManager.GetActiveScene().name == GameManager.GardenScene, "Game starts in Garden scene");
             var player = FindAnyObjectByType<PlayerController>();
             Check(player != null && player.Agent.isOnNavMesh, "Player agent is on the Garden NavMesh");
+            if (player != null)
+            {
+                // Facing: walk left, then right; the art row named "Walk_right" is the one that faces left.
+                var body = player.GetComponentInChildren<CharacterAnimator>()?.body;
+                var home = player.transform.position;
+                foreach (var (dir, shot, row) in new[] { (-1f, "00a_walk_left", "_right_"), (1f, "00b_walk_right", "_left_") })
+                {
+                    if (!NavMesh.SamplePosition(home + Vector3.right * 2.5f * dir, out var hit, 1.5f, NavMesh.AllAreas)) continue;
+                    player.MoveTo(hit.position);
+                    yield return new WaitForSeconds(0.45f);
+                    string sprite = body && body.sprite ? body.sprite.name : "";
+                    var v = player.Agent.velocity;
+                    bool sideways = Mathf.Abs(v.x) > Mathf.Abs(v.y);
+                    Check(!sideways || sprite.Contains(row), $"Walking {(dir < 0 ? "left" : "right")} uses the matching art ({sprite}, v={v.x:0.00},{v.y:0.00})");
+                    Shot(shot);
+                    yield return new WaitForEndOfFrame(); yield return null;
+                    player.MoveTo(home);
+                    yield return new WaitForSeconds(0.9f);
+                }
+            }
             var door = FindObjectsByType<SceneDoor>(FindObjectsSortMode.None).FirstOrDefault();
             Check(door != null && PathComplete(player.transform.position, door.StandPosition), "NavMesh path Garden spawn -> greenhouse door");
             if (player != null && door != null)
