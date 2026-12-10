@@ -52,10 +52,8 @@ namespace BotanicalGarden.AI
             SetBubble(null);
             var service = NavMeshManager.Instance.First(TargetPointType.Service);
             if (service) standPoint = service.transform;
-            var entrance = NavMeshManager.Instance.First(TargetPointType.Entrance);
-            // spread the arrivals a little so several customers never fight for one spot inside the door
-            var inside = Vector3.down * 0.6f + Vector3.right * Random.Range(-0.9f, 0.9f);
-            GoTo(entrance ? entrance.transform.position + inside : transform.position);
+            // walk straight from the door to a display spot: nobody waits (and clumps) just inside the door
+            StartBrowsing();
         }
 
         void Update()

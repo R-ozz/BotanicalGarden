@@ -63,19 +63,20 @@ namespace BotanicalGarden.Core
                 // Facing: walk left, then right; the art row named "Walk_right" is the one that faces left.
                 var body = player.GetComponentInChildren<CharacterAnimator>()?.body;
                 var home = player.transform.position;
+                // left: 2.5 units left of the spawn; right: from there back past the spawn (a straight walk to the right)
                 foreach (var (dir, shot, row) in new[] { (-1f, "00a_walk_left", "_right_"), (1f, "00b_walk_right", "_left_") })
                 {
-                    if (!NavMesh.SamplePosition(home + Vector3.right * 2.5f * dir, out var hit, 1.5f, NavMesh.AllAreas)) continue;
+                    var goal = dir < 0 ? home + Vector3.left * 2.5f : home + Vector3.right * 1.4f;
+                    if (!NavMesh.SamplePosition(goal, out var hit, 1.0f, NavMesh.AllAreas)) { Check(false, $"Facing test target {goal} on NavMesh"); continue; }
                     player.MoveTo(hit.position);
                     yield return new WaitForSeconds(0.45f);
                     string sprite = body && body.sprite ? body.sprite.name : "";
                     var v = player.Agent.velocity;
-                    bool sideways = Mathf.Abs(v.x) > Mathf.Abs(v.y);
-                    Check(!sideways || sprite.Contains(row), $"Walking {(dir < 0 ? "left" : "right")} uses the matching art ({sprite}, v={v.x:0.00},{v.y:0.00})");
+                    bool sideways = Mathf.Abs(v.x) > Mathf.Abs(v.y) && Mathf.Sign(v.x) == dir;
+                    Check(sideways && sprite.Contains(row), $"Walking {(dir < 0 ? "left" : "right")} uses the matching art ({sprite}, v={v.x:0.00},{v.y:0.00})");
                     Shot(shot);
                     yield return new WaitForEndOfFrame(); yield return null;
-                    player.MoveTo(home);
-                    yield return new WaitForSeconds(0.9f);
+                    yield return new WaitForSeconds(dir < 0 ? 1.6f : 1.2f);   // let her finish the walk
                 }
             }
             var door = FindObjectsByType<SceneDoor>(FindObjectsSortMode.None).FirstOrDefault();
