@@ -277,6 +277,8 @@ namespace BotanicalGarden.EditorTools
                 go.name = $"GH_Spot_{n:00}";
                 var pc = go.GetComponent<PlantController>();
                 pc.spotId = $"gh_{n:00}"; pc.spotLight = light;
+                pc.matureScale = 0.95f;   // plant (with its own pot) about the size of the painted pots
+                PrefabUtility.RecordPrefabInstancePropertyModifications(pc);
                 n++;
             }
             foreach (var x in new[] { 575f, 628f, 681f }) Spot(Px(x, 512), LightPreference.Bright);
@@ -410,6 +412,15 @@ namespace BotanicalGarden.EditorTools
             var pc = go.GetComponent<PlantController>();
             pc.spotId = "garden_" + id; pc.spotLight = LightPreference.Bright; pc.interactRange = 1.6f;
             pc.requiredExpansionId = expansionId;
+            pc.matureScale = 0.8f;
+            // On the map the beds are painted already: an empty spot is a soft soil marker, not a floating pot.
+            var marker = pc.emptyPotRenderer;
+            marker.sprite = Single(PhCircle);
+            marker.color = new Color(1f, 0.95f, 0.75f, 0.55f);
+            marker.transform.localScale = new Vector3(0.9f, 0.45f, 1f);
+            marker.transform.localPosition = new Vector3(0f, 0.1f, 0f);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(marker);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(marker.transform);
             PrefabUtility.RecordPrefabInstancePropertyModifications(pc);
             PrefabUtility.RecordPrefabInstancePropertyModifications(go.GetComponent<CircleCollider2D>());
             PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);

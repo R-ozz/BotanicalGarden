@@ -83,7 +83,7 @@ namespace BotanicalGarden.EditorTools
             {
                 settings.spriteMeshType = SpriteMeshType.FullRect;
                 if (file.Contains("White")) settings.spritePixelsPerUnit = 16;
-                else if (file.Contains("UIRounded")) { settings.spritePixelsPerUnit = 100; imp.spriteBorder = new Vector4(22, 22, 22, 22); }
+                else if (file.Contains("UIRounded")) { settings.spritePixelsPerUnit = 100; settings.spriteBorder = new Vector4(22, 22, 22, 22); }   // must go through settings: SetTextureSettings overwrites spriteBorder
                 else settings.spritePixelsPerUnit = 64;
                 imp.filterMode = FilterMode.Bilinear;
             }

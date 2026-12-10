@@ -67,6 +67,7 @@ namespace BotanicalGarden.Core
                 Check(Vector2.Distance(player.transform.position, door.StandPosition) < 1.5f, $"Player walked to the door via NavMesh in {t:0.0}s");
             }
             Shot("01_garden");
+            yield return new WaitForEndOfFrame(); yield return null;
             var bed = FindObjectsByType<PlantController>(FindObjectsSortMode.None).Where(p => string.IsNullOrEmpty(p.requiredExpansionId)).OrderBy(p => p.spotId).ToArray();
             Check(bed.Length >= 6, $"Garden seedling bed has plant spots ({bed.Length})");
             var ui = UI.UIManager.Instance;
@@ -78,11 +79,13 @@ namespace BotanicalGarden.Core
                 yield return new WaitForSeconds(0.4f);
                 Check(ui.catalogWindow.activeSelf, "Catalog button opens the plant catalog");
                 Shot("01b_catalog");
+                yield return new WaitForEndOfFrame(); yield return null;
                 ui.CloseAll();
                 ui.buildButton.onClick.Invoke();
                 yield return new WaitForSeconds(0.4f);
                 Check(ui.buildWindow.activeSelf, "Build (hammer) button opens the expansion list");
                 Shot("01c_build");
+                yield return new WaitForEndOfFrame(); yield return null;
                 ui.CloseAll();
             }
             yield return new WaitForSeconds(0.5f);
@@ -113,6 +116,7 @@ namespace BotanicalGarden.Core
             yield return new WaitForSeconds(2f);
             Check(st.growthSeconds > g0, $"Plant grows during active play ({g0:0.0}s -> {st.growthSeconds:0.0}s)");
             Shot("02_planted");
+            yield return new WaitForEndOfFrame(); yield return null;
             string scan = PlantManager.Instance.Scan(spots[0].spotId);
             Check(scan.Contains("Papatya") && scan.Contains("Bakım"), "Scanner reports status, problem and care");
             st.growthSeconds = daisy.growingDuration;
@@ -154,7 +158,7 @@ namespace BotanicalGarden.Core
                     else maxOffMesh = 99f;
                 }
                 wait += Time.unscaledDeltaTime;
-                if (!shot3 && wait > 3f) { shot3 = true; Shot("03_customers_browsing"); }
+                if (!shot3 && wait > 0.7f) { shot3 = true; Shot("03_customers_browsing"); }
                 yield return null;
             }
             Time.timeScale = 1f;
@@ -167,6 +171,7 @@ namespace BotanicalGarden.Core
             for (int i = 0; i < positions.Count; i++) for (int j = i + 1; j < positions.Count; j++) if (Vector2.Distance(positions[i], positions[j]) < 0.3f) overlap = true;
             Check(!overlap, "Queued customers do not overlap (reserved queue slots)");
             Shot("04_queue");
+            yield return new WaitForEndOfFrame(); yield return null;
 
             int coinsBeforeSales = EconomyManager.Instance.Coins;
             foreach (var _ in alive) { cm.ServeNext(); yield return new WaitForSeconds(0.2f); }
@@ -208,6 +213,7 @@ namespace BotanicalGarden.Core
             if (cam && gardenSpot) { cam.target = gardenSpot.transform; cam.Snap(); }
             yield return new WaitForSeconds(0.6f);
             Shot("05_expansion");
+            yield return new WaitForEndOfFrame(); yield return null;
             if (cam) cam.target = player.transform;
 
             // ---------- Save / Load

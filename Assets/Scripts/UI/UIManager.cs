@@ -69,7 +69,7 @@ namespace BotanicalGarden.UI
             CloseAll();
             if (plantPanel) plantPanel.SetActive(false);
             if (toastGroup) toastGroup.alpha = 0f;
-            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (_, __) => AttachToCamera();
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (_, __) => { AttachToCamera(); ClearToasts(); };
             AttachToCamera();
         }
 
@@ -214,8 +214,16 @@ namespace BotanicalGarden.UI
             _plant = null;
         }
 
+        public void ClearToasts()
+        {
+            _toasts.Clear();
+            _toastTimer = 0f;
+            if (toastGroup) toastGroup.alpha = 0f;
+        }
+
         void Open(GameObject w)
         {
+            ClearToasts();   // a window title must never sit under an old toast
             CloseAll();
             CloseContextPanels();
             w.SetActive(true);

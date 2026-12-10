@@ -10,6 +10,7 @@ namespace BotanicalGarden.AI
     /// <summary>Spawns customers in the greenhouse, reserves stock so two customers never want the last flower.</summary>
     public class CustomerManager : MonoBehaviour
     {
+        int _spriteCursor = -1;
         public static CustomerManager Instance { get; private set; }
 
         public CustomerAI customerPrefab;
@@ -46,7 +47,7 @@ namespace BotanicalGarden.AI
             c.transform.localScale = Vector3.one * customerScale;
             var sets = GameDatabase.Instance.customerSprites;
             if (sets != null && sets.Length > 0)
-                c.GetComponent<CharacterAnimator>()?.SetSprites(sets[Random.Range(0, sets.Length)]);
+                c.GetComponent<CharacterAnimator>()?.SetSprites(sets[(_spriteCursor < 0 ? (_spriteCursor = Random.Range(0, sets.Length)) : ++_spriteCursor) % sets.Length]);   // cycle: no look-alike neighbours
             _active.Add(c);
             return c;
         }
