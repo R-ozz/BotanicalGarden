@@ -13,13 +13,48 @@ namespace BotanicalGarden.Player
         public float minSize = 3.5f;
         public float maxSize = 9f;
         public float zoomStep = 0.6f;
+        [Tooltip("Show the whole bounds, no follow / zoom (Garden map).")]
+        public bool fixedFrame;
+        [Tooltip("> 0: keep this width/height ratio on any screen (black bars), so the HUD always matches the painted map.")]
+        public float letterboxAspect = 16f / 9f;
 
         Camera _cam;
+        static Camera _bars;
 
         void Awake()
         {
             _cam = GetComponent<Camera>();
             _cam.orthographic = true;
+            if (letterboxAspect > 0f && _bars == null)
+            {
+                // Clears the screen outside the letterboxed view to black. Lives across scene loads.
+                var go = new GameObject("LetterboxBars");
+                DontDestroyOnLoad(go);
+                _bars = go.AddComponent<Camera>();
+                _bars.depth = -100; _bars.cullingMask = 0;
+                _bars.clearFlags = CameraClearFlags.SolidColor; _bars.backgroundColor = Color.black;
+                _bars.orthographic = true;
+            }
+            ApplyLetterbox();
+        }
+
+        int _lastW, _lastH;
+
+        void ApplyLetterbox()
+        {
+            _lastW = Screen.width; _lastH = Screen.height;
+            if (letterboxAspect <= 0f || Screen.height == 0) { _cam.rect = new Rect(0, 0, 1, 1); return; }
+            float screen = (float)Screen.width / Screen.height;
+            if (screen > letterboxAspect)
+            {
+                float w = letterboxAspect / screen;
+                _cam.rect = new Rect((1f - w) / 2f, 0f, w, 1f);
+            }
+            else
+            {
+                float h = screen / letterboxAspect;
+                _cam.rect = new Rect(0f, (1f - h) / 2f, 1f, h);
+            }
         }
 
         void Start()
@@ -41,6 +76,13 @@ namespace BotanicalGarden.Player
 
         void LateUpdate()
         {
+            if (Screen.width != _lastW || Screen.height != _lastH) ApplyLetterbox();
+            if (fixedFrame)
+            {
+                _cam.orthographicSize = MaxAllowedSize();
+                transform.position = new Vector3(bounds.center.x, bounds.center.y, -10f);
+                return;
+            }
             var input = InputReader.Instance;
             if (input != null && Mathf.Abs(input.Zoom) > 0f)
                 _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize - input.Zoom * zoomStep, minSize, MaxAllowedSize());

@@ -89,14 +89,14 @@ namespace BotanicalGarden.EditorTools
             expGarden.id = "open_garden"; expGarden.displayName = "Açık Yetiştirme Bahçesi"; expGarden.requiredLevel = 4;
             expGarden.coinCost = 200;
             expGarden.requiredMaterials = new[] { new ItemAmount { item = crate, amount = 2 } };
-            expGarden.description = "Açık alanda 6 yeni yetiştirme saksısı. Bahçe yolu yürünebilir hale gelir.";
+            expGarden.description = "Haritanın sol altındaki çitli parsel: açık alanda 4 yeni yetiştirme yeri. Parsele giden yol açılır.";
             EditorUtility.SetDirty(expGarden);
 
             var expCompost = Asset<ExpansionData>($"{SO}/Expansions/Expansion_compost.asset");
             expCompost.id = "compost"; expCompost.displayName = "Kompost Alanı ve Bahçe Genişlemesi"; expCompost.requiredLevel = 5;
             expCompost.coinCost = 400;
             expCompost.requiredMaterials = new[] { new ItemAmount { item = soil, amount = 2 }, new ItemAmount { item = crate, amount = 2 } };
-            expCompost.description = "İlk bahçe genişlemesi: kompost kutusu (2 ürün → 1 gübre) ve 4 yeni saksı.";
+            expCompost.description = "Sağ alttaki çitli parsel, ilk bahçe genişlemesi: kompost kutusu (2 ürün → 1 gübre) ve 2 yeni saksı.";
             EditorUtility.SetDirty(expCompost);
 
             // ----- characters

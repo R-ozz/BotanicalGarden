@@ -100,7 +100,7 @@ namespace BotanicalGarden.World
             {
                 // PLACEHOLDER growth visual: mature artwork shown smaller until stage sprites are provided.
                 plantRenderer.sprite = d.matureSprite;
-                float s = stage == GrowthStage.Seed ? 0.4f : stage == GrowthStage.Sprout ? 0.6f : stage == GrowthStage.Growing ? 0.8f : 1f;
+                float s = stage == GrowthStage.Seed ? 0.6f : stage == GrowthStage.Sprout ? 0.75f : stage == GrowthStage.Growing ? 0.9f : 1f;
                 plantRenderer.transform.localScale = Vector3.one * matureScale * s;
             }
             bool wilted = _state.health < GameDatabase.Instance.economy.wiltThreshold;

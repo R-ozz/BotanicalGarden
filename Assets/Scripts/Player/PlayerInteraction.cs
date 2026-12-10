@@ -38,6 +38,12 @@ namespace BotanicalGarden.Player
             world.z = 0f;
 
             var target = PickInteractable(world);
+            if (target != null && target.ActsImmediately)
+            {
+                _pending = null;
+                Interact(target);
+                return;
+            }
             if (target != null)
             {
                 _pending = target;

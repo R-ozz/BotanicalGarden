@@ -29,8 +29,24 @@ namespace BotanicalGarden.Core
             Debug.Log($"[AutoTest] {(ok ? "PASS" : "FAIL")} - {what}");
         }
 
+        const float HardLimitSeconds = 300f;
+        bool _done;
+
+        void Update()
+        {
+            // Watchdog: a scripted test must never hang the machine.
+            if (!_done && Time.realtimeSinceStartup > HardLimitSeconds)
+            {
+                _done = true;
+                Debug.LogError($"[AutoTest] FAIL - hard time limit {HardLimitSeconds}s reached. {_pass} passed, {_fail} failed so far.");
+                Application.Quit(3);
+            }
+        }
+
         IEnumerator Start()
         {
+            Application.runInBackground = true;
+            GameClock.IgnoreFocus = true;
             _shots = Application.persistentDataPath;
             Debug.Log("[AutoTest] Starting end-to-end test.");
             yield return new WaitForSeconds(1.5f);
@@ -51,6 +67,24 @@ namespace BotanicalGarden.Core
                 Check(Vector2.Distance(player.transform.position, door.StandPosition) < 1.5f, $"Player walked to the door via NavMesh in {t:0.0}s");
             }
             Shot("01_garden");
+            var bed = FindObjectsByType<PlantController>(FindObjectsSortMode.None).Where(p => string.IsNullOrEmpty(p.requiredExpansionId)).OrderBy(p => p.spotId).ToArray();
+            Check(bed.Length >= 6, $"Garden seedling bed has plant spots ({bed.Length})");
+            var ui = UI.UIManager.Instance;
+            Check(ui != null && ui.buildButton && ui.catalogButton && ui.inventoryButton && ui.ordersButton && ui.shopButton && ui.settingsButton,
+                  "Map HUD buttons exist (orders, plants, shop, bag, build, catalog, settings)");
+            if (ui != null)
+            {
+                ui.catalogButton.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Check(ui.catalogWindow.activeSelf, "Catalog button opens the plant catalog");
+                Shot("01b_catalog");
+                ui.CloseAll();
+                ui.buildButton.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Check(ui.buildWindow.activeSelf, "Build (hammer) button opens the expansion list");
+                Shot("01c_build");
+                ui.CloseAll();
+            }
             yield return new WaitForSeconds(0.5f);
 
             // ---------- Greenhouse
@@ -191,6 +225,7 @@ namespace BotanicalGarden.Core
             Check(ExpansionManager.Instance.IsUnlocked("open_garden"), "Load restores unlocked area");
             Check(!PlantManager.Instance.Get(gardenSpot.spotId).IsEmpty, "Load restores planted plant");
 
+            _done = true;
             Debug.Log($"[AutoTest] DONE: {_pass} passed, {_fail} failed. Screenshots in {_shots}");
             yield return new WaitForSeconds(1f);
             Application.Quit(_fail == 0 ? 0 : 2);

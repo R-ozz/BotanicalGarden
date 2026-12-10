@@ -39,6 +39,9 @@ namespace BotanicalGarden.EditorTools
         const string ArtRepot = "Assets/Art/Environment/Buildings/RepotSoilStation.png";
         const string ArtOpenGarden = "Assets/Art/Environment/Buildings/OpenGrowingGarden.png";
         const string ArtCompost = "Assets/Art/Environment/Buildings/CompostArea.png";
+        const string ArtMap = "Assets/Art/Environment/Backgrounds/Map_Level0.png";   // byte-identical copy of the provided Map.png
+        const string MapLayout = "Assets/Art/Environment/Map_Level0_Nav.json";        // paths/obstacles traced on Map.png (pixels)
+        const string HudDir = "Assets/Art/UI/HUD/";                                    // working copies cut from Map.png's HUD
 
         // Placeholders (clearly named, easy to replace)
         const string PhWhite = "Assets/Art/Placeholders/PLACEHOLDER_White.png";
@@ -115,6 +118,11 @@ namespace BotanicalGarden.EditorTools
             ui.waterIcon = DataAssetBuilder.Tool(0, 0);
             ui.scanIcon = DataAssetBuilder.Tool(4, 3);
             ui.sprayIcon = DataAssetBuilder.Tool(0, 2);
+            Sprite Hud(string n) => Single($"{HudDir}WorkingCopy_HUD_{n}.png");
+            ui.hudPlayerPanel = Hud("PlayerPanel"); ui.hudXpFill = Hud("XpFill");
+            ui.hudCoinPill = Hud("CoinPill"); ui.hudGemPill = Hud("GemPill"); ui.hudSettings = Hud("Settings");
+            ui.hudOrders = Hud("BtnOrders"); ui.hudPlants = Hud("BtnPlants"); ui.hudShop = Hud("BtnShop");
+            ui.hudBag = Hud("BtnBag"); ui.hudBuild = Hud("BtnBuild"); ui.hudCatalog = Hud("BtnCatalog");
             ui.BuildUI();
 
             Directory.CreateDirectory("Assets/Resources");
@@ -211,7 +219,7 @@ namespace BotanicalGarden.EditorTools
             // stays outside the view without editing the image.
             var tl = Px(215, 160); var br = Px(1603, 941);
             var bounds = Rect.MinMaxRect(tl.x, br.y, br.x, tl.y);
-            SetupCameraAndLight(bounds, bounds.height / 2f, 2.8f, bounds.height / 2f);
+            SetupCameraAndLight(bounds, bounds.height / 2f, 2.8f, bounds.height / 2f, false);
 
             var bg = SpriteGO(null, "Background_GreenhouseInterior", Single(ArtInterior), Vector2.zero, 0);
             bg.sortingLayerName = "Background";
@@ -297,146 +305,161 @@ namespace BotanicalGarden.EditorTools
 
         // ------------------------------------------------------------------ garden
 
+        [System.Serializable] class Poly { public float[] p; }
+        [System.Serializable] class Layout
+        {
+            public Poly[] walkable, obstacles;
+            public Poly openGardenPlot, openGardenGate, compostPlot, compostGate;
+        }
+
+        static Vector2[] ToWorld(Poly poly)
+        {
+            var pts = new Vector2[poly.p.Length / 2];
+            for (int i = 0; i < pts.Length; i++) pts[i] = Px(poly.p[2 * i], poly.p[2 * i + 1]);
+            return pts;
+        }
+
+        /// <summary>
+        /// Level-0 garden = the provided Map.png, shown whole (fixed camera, letterboxed 16:9).
+        /// Walkable paths, obstacles and locked plots come from Map_Level0_Nav.json, traced on that image.
+        /// Its painted HUD is covered by the live HUD (UIManager) placed on the same pixels.
+        /// </summary>
         static void BuildGarden(GameObject playerPrefab, GameObject spotPrefab, GameDatabase db)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var bounds = new Rect(-34f, -19f, 68f, 44f);
-            SetupCameraAndLight(bounds, 8f, 4.5f, 12f);
+            var bounds = new Rect(-BgW / 200f, -BgH / 200f, BgW / 100f, BgH / 100f);
+            SetupCameraAndLight(bounds, bounds.height / 2f, bounds.height / 2f, bounds.height / 2f, true);
 
-            // PLACEHOLDER ground (no ground/tile artwork provided yet)
-            var grass = SpriteGO(null, "PLACEHOLDER_Ground_Grass", Single(PhGrass), bounds.center, -100);
-            grass.sortingLayerName = "Background";
-            grass.transform.localScale = new Vector3(bounds.width, bounds.height, 1);
-            foreach (var (name, c, s) in new[]
-            {
-                ("PLACEHOLDER_Path_Main", new Vector2(1f, -6f), new Vector2(4f, 13f)),
-                ("PLACEHOLDER_Path_Cross", new Vector2(0f, -11.5f), new Vector2(50f, 3.2f)),
-                ("PLACEHOLDER_Path_Upper", new Vector2(0f, 12.5f), new Vector2(60f, 2.6f)),
-            })
-            {
-                var p = SpriteGO(null, name, Single(PhPath), c, -90);
-                p.sortingLayerName = "Background";
-                p.transform.localScale = new Vector3(s.x, s.y, 1);
-            }
+            var map = SpriteGO(null, "Background_Map_Level0", Single(ArtMap), Vector2.zero, -100);
+            map.sortingLayerName = "Background";
 
+            var layout = JsonUtility.FromJson<Layout>(File.ReadAllText(MapLayout));
             var nav = NavRoot();
-            Walkable(nav.transform, "Ground", new[]
-            {
-                new Vector2(bounds.xMin + 0.5f, bounds.yMin + 0.5f), new Vector2(bounds.xMin + 0.5f, bounds.yMax - 0.5f),
-                new Vector2(bounds.xMax - 0.5f, bounds.yMax - 0.5f), new Vector2(bounds.xMax - 0.5f, bounds.yMin + 0.5f)
-            });
+            for (int i = 0; i < layout.walkable.Length; i++) Walkable(nav.transform, $"MapPath_{i}", ToWorld(layout.walkable[i]));
+            for (int i = 0; i < layout.obstacles.Length; i++) Obstacle(nav.transform, $"MapObstacle_{i}", ToWorld(layout.obstacles[i]));
 
-            // Main greenhouse (Ana Sera) + door to the interior scene
-            var main = Building(nav.transform, "MainGreenhouse_AnaSera", ArtMainGreenhouse, new Vector2(0f, 6f));
-            var door = Box(main.transform, "Door_ToGreenhouse", new Vector2(0.77f, 4.0f), new Vector2(1.6f, 2.4f));
+            // Main greenhouse door (painted) -> interior scene
+            var door = Box(null, "Door_ToGreenhouse", Px(654, 400), new Vector2(0.5f, 0.8f));
             var sd = door.AddComponent<SceneDoor>();
             sd.targetScene = GameManager.GreenhouseScene; sd.targetSpawnId = "from_garden"; sd.label = "Seraya Gir";
-            sd.priority = 10; sd.standPoint = Child(door.transform, "Stand", new Vector2(1.0f, 0.2f));
-            WorldLabel(main.transform, "Seraya Gir", new Vector2(0.77f, 5.7f), 0.9f);
+            sd.priority = 10; sd.interactRange = 1.2f; sd.standPoint = Child(door.transform, "Stand", Px(660, 468));
 
-            // Seed shop + order board
-            var shop = Building(nav.transform, "SeedShop_OrderBoard", ArtSeedShop, new Vector2(-17f, 4f));
-            var shopStation = shop.AddComponent<StationInteractable>();
-            shopStation.type = StationType.Shop; shopStation.title = "Tohum Dükkanı"; shopStation.priority = 2;
-            shopStation.standPoint = Child(shop.transform, "Stand", new Vector2(-15.5f, -1.8f));
-            var board = Box(shop.transform, "OrderBoard", new Vector2(-17f - 4.8f, 4.0f), new Vector2(1.8f, 2.8f));
-            var bs = board.AddComponent<StationInteractable>();
-            bs.type = StationType.OrderBoard; bs.title = "Sipariş Panosu"; bs.priority = 10;
-            bs.standPoint = Child(board.transform, "Stand", new Vector2(-21.5f, 1.0f));
-            WorldLabel(shop.transform, "Sipariş Panosu & Tohumlar", new Vector2(-17f, -1.6f), 0.8f);
+            // Painted flower stall next to the door -> seed shop
+            var stall = Box(null, "Stall_SeedShop", Px(758, 420), new Vector2(1.0f, 0.85f));
+            var st = stall.AddComponent<StationInteractable>();
+            st.type = StationType.Shop; st.title = "Çiçek Tezgahı"; st.priority = 8; st.interactRange = 1.2f;
+            st.standPoint = Child(stall.transform, "Stand", Px(731, 478));
 
-            // Repot & soil station (Level 3)
-            var repot = Building(nav.transform, "RepotSoilStation", ArtRepot, new Vector2(17f, 5f));
-            var rs = repot.AddComponent<StationInteractable>();
-            rs.type = StationType.RepotStation; rs.title = "Saksı & Toprak İstasyonu"; rs.requiredLevel = 3; rs.priority = 2;
-            rs.standPoint = Child(repot.transform, "Stand", new Vector2(17f, -0.8f));
-            WorldLabel(repot.transform, "Saksı & Toprak (Lv.3)", new Vector2(17f, -0.6f), 0.8f);
+            // Painted construction site with the hammer bubble -> build / expansion list
+            Info("ConstructionSite", Px(1180, 410), new Vector2(2.0f, 1.3f), "İnşaat Alanı", "", 0, InfoInteractable.Action.OpenBuildMenu);
+            Info("HammerBubble", Px(1266, 356), new Vector2(0.6f, 0.6f), "İnşaat Alanı", "", 0, InfoInteractable.Action.OpenBuildMenu);
+            // Painted things that are not part of the Level 1-5 MVP
+            Info("Ruins_Broom", Px(945, 350), new Vector2(2.4f, 1.4f), "Eski Harabe", "Temizleme görevi yakında.", 0);
+            Info("Locked_Greenhouse_Lv10", Px(1130, 215), new Vector2(1.9f, 1.5f), "Tropikal Sera", "Kilitli.", 10);
+            Info("Locked_Greenhouse_Lv20", Px(1460, 150), new Vector2(2.2f, 1.6f), "Egzotik Sera", "Kilitli.", 20);
+            Info("Locked_Greenhouse_Lv15", Px(1290, 560), new Vector2(2.5f, 1.8f), "Yeni Sera Alanı", "Kilitli.", 15);
+            Info("Locked_Plot_Left", Px(95, 470), new Vector2(1.8f, 1.0f), "Boş Parsel", "İleride açılacak.", 6);
+            Info("Locked_Plot_Right", Px(1562, 420), new Vector2(2.0f, 1.0f), "Boş Parsel", "İleride açılacak.", 7);
+            Info("Locked_Plot_Top", Px(710, 150), new Vector2(2.5f, 1.1f), "Boş Parsel", "İleride açılacak.", 8);
 
-            // Expansion 1 – open growing garden (Level 4)
-            Expansion(nav.transform, spotPrefab, scene, db.GetExpansion("open_garden"), ArtOpenGarden, new Vector2(-15f, -5.5f),
-                new[] { new Vector2(-20f, -13f), new Vector2(-16f, -13f), new Vector2(-12f, -13f),
-                        new Vector2(-20f, -16f), new Vector2(-16f, -16f), new Vector2(-12f, -16f) }, "og", null);
+            // Level 1 garden beds: the painted seedling raised bed
+            var bed = new GameObject("SeedlingBed_Spots").transform;
+            var bedPx = new[] { (940f, 648f), (975f, 668f), (1000f, 632f), (1015f, 652f), (1035f, 615f), (1055f, 638f) };
+            for (int i = 0; i < bedPx.Length; i++)
+                GardenSpot(scene, spotPrefab, bed, $"bed_{i:00}", Px(bedPx[i].Item1, bedPx[i].Item2), null);
 
-            // Expansion 2 – compost area (Level 5, first garden expansion)
-            Expansion(nav.transform, spotPrefab, scene, db.GetExpansion("compost"), ArtCompost, new Vector2(15f, -5.5f),
-                new[] { new Vector2(11f, -13f), new Vector2(15f, -13f), new Vector2(19f, -13f), new Vector2(15f, -16f) }, "cp",
-                StationType.Compost);
+            // Level 4: open growing garden = fenced plot bottom-left
+            Expansion(nav.transform, spotPrefab, scene, db.GetExpansion("open_garden"), layout.openGardenPlot, layout.openGardenGate,
+                ArtOpenGarden, Px(257, 835), 0.17f, Px(258, 830),
+                new[] { Px(222, 832), Px(262, 820), Px(300, 838), Px(250, 862) }, "og", null);
 
-            // Future content (locked, decorative only for the MVP)
-            foreach (var (name, path, pos, lvl) in new[]
-            {
-                ("Future_TropicalGreenhouse", "Assets/Art/Greenhouses/TropicalGreenhouse.png", new Vector2(-18f, 19f), 10),
-                ("Future_NewGreenhouseArea", "Assets/Art/Greenhouses/NewGreenhouseArea.png", new Vector2(0f, 20f), 15),
-                ("Future_ExoticGreenhouse", "Assets/Art/Greenhouses/ExoticGreenhouse.png", new Vector2(18f, 19f), 20),
-            })
-            {
-                var b = Building(nav.transform, name, path, pos);
-                b.GetComponent<SpriteRenderer>().color = new Color(0.7f, 0.7f, 0.75f);
-                WorldLabel(b.transform, $"Kilitli • Lv.{lvl}", pos + new Vector2(0, -3.8f), 0.9f);
-            }
+            // Level 5: compost area = fenced plot bottom-right (first garden expansion)
+            Expansion(nav.transform, spotPrefab, scene, db.GetExpansion("compost"), layout.compostPlot, layout.compostGate,
+                ArtCompost, Px(1458, 745), 0.18f, Px(1478, 768),
+                new[] { Px(1352, 788), Px(1395, 800) }, "cp", StationType.Compost);
 
-            Spawn("start", new Vector2(2f, -1.5f));
-            Spawn("from_greenhouse", new Vector2(1.2f, 0f));
+            Spawn("start", Px(700, 505));
+            Spawn("from_greenhouse", Px(660, 470));
             var player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
-            player.transform.position = new Vector3(2f, -1.5f, 0);
+            player.transform.position = Px(700, 505);
+            player.transform.localScale = Vector3.one * 0.34f;   // painted characters on the map are ~70 px tall
+            player.GetComponent<PlayerController>().moveSpeed = 1.7f;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(player.GetComponent<PlayerController>());
+            PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
 
             BakeAndSave(nav, "Garden");
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/Garden.unity");
         }
 
-        static void Expansion(Transform nav, GameObject spotPrefab, Scene scene, ExpansionData data, string art, Vector2 pos,
-                              Vector2[] spotPositions, string prefix, StationType? station)
+        static void Info(string name, Vector2 pos, Vector2 size, string title, string message, int level,
+                         InfoInteractable.Action action = InfoInteractable.Action.Toast)
         {
-            var building = Building(nav, "Expansion_" + data.id, art, pos);
-            if (station.HasValue)
-            {
-                var st = building.AddComponent<StationInteractable>();
-                st.type = station.Value; st.title = "Kompost Kutusu"; st.priority = 2;
-                st.requiredExpansionId = data.id;
-                st.standPoint = Child(building.transform, "Stand", pos + new Vector2(0, -4.6f));
-            }
+            var go = Box(null, "Info_" + name, pos, size);
+            var info = go.AddComponent<InfoInteractable>();
+            info.title = title; info.message = message; info.requiredLevel = level; info.action = action; info.priority = 3;
+        }
 
-            // Yard in front of the building: NotWalkable while locked, removed (and NavMesh rebaked) on unlock.
-            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
-            foreach (var p in spotPositions) { minX = Mathf.Min(minX, p.x); maxX = Mathf.Max(maxX, p.x); minY = Mathf.Min(minY, p.y); maxY = Mathf.Max(maxY, p.y); }
-            var yardRect = Rect.MinMaxRect(minX - 2f, minY - 1.5f, maxX + 2f, maxY + 1.6f);
-            var blocker = Obstacle(nav, $"LockedYard_{data.id}", new[]
-            {
-                new Vector2(yardRect.xMin, yardRect.yMin), new Vector2(yardRect.xMin, yardRect.yMax),
-                new Vector2(yardRect.xMax, yardRect.yMax), new Vector2(yardRect.xMax, yardRect.yMin)
-            });
-            var fence = SpriteGO(blocker.transform, "PLACEHOLDER_LockedFence", Single(PhWhite), yardRect.center, -50);
-            fence.sortingLayerName = "Background";
-            fence.color = new Color(0.45f, 0.32f, 0.2f, 0.35f);
-            fence.transform.localScale = new Vector3(yardRect.width, yardRect.height, 1);
+        static GameObject GardenSpot(Scene scene, GameObject spotPrefab, Transform parent, string id, Vector2 pos, string expansionId)
+        {
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(spotPrefab, scene);
+            go.transform.SetParent(parent, true);
+            go.transform.position = pos;
+            go.transform.localScale = Vector3.one * 0.3f;   // map scale
+            go.name = "Garden_Spot_" + id;
+            go.GetComponent<CircleCollider2D>().radius = 0.7f;   // keeps a finger-sized tap area at this scale
+            var pc = go.GetComponent<PlantController>();
+            pc.spotId = "garden_" + id; pc.spotLight = LightPreference.Bright; pc.interactRange = 1.6f;
+            pc.requiredExpansionId = expansionId;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(pc);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(go.GetComponent<CircleCollider2D>());
+            PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
+            return go;
+        }
 
-            var sign = Box(null, $"LockSign_{data.id}", new Vector2(pos.x, (pos.y + yardRect.yMin) * 0.5f),
-                           new Vector2(yardRect.width, pos.y + 3f - yardRect.yMin));
+        static void Expansion(Transform nav, GameObject spotPrefab, Scene scene, ExpansionData data, Poly plot, Poly gate,
+                              string art, Vector2 artPos, float artScale, Vector2 stationPos, Vector2[] spotPositions, string prefix,
+                              StationType? station)
+        {
+            // The fenced plot is walkable but disconnected while locked; the gate path connects it on unlock (runtime rebake).
+            Walkable(nav, $"Plot_{data.id}", ToWorld(plot));
+            var gateGo = Walkable(nav, $"Gate_{data.id}", ToWorld(gate));
+
+            var plotPts = ToWorld(plot);
+            var min = plotPts[0]; var max = plotPts[0];
+            foreach (var p in plotPts) { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
+            var rect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+
+            var sign = Box(null, $"LockSign_{data.id}", rect.center, rect.size);
             var zone = sign.AddComponent<ExpansionZone>();
             zone.data = data; zone.priority = 15;
-            zone.standPoint = Child(sign.transform, "Stand", new Vector2(pos.x, yardRect.yMin - 1.2f));
-            zone.tintWhenLocked = new[] { building.GetComponent<SpriteRenderer>() };
-            zone.label = WorldLabel(sign.transform, "", new Vector2(pos.x, yardRect.center.y), 1f);
+            zone.label = WorldLabel(sign.transform, "", rect.center + new Vector2(0, -0.3f), 0.38f);
+            zone.tintWhenLocked = new SpriteRenderer[0];
 
-            var spots = new List<GameObject>();
-            for (int i = 0; i < spotPositions.Length; i++)
+            // Revealed when unlocked: the provided building artwork on the plot + its plant spots / station.
+            var content = new GameObject($"Unlocked_{data.id}");
+            var building = SpriteGO(content.transform, "Art_" + data.id, Single(art), artPos, 0);
+            building.transform.localScale = Vector3.one * artScale;
+            building.spriteSortPoint = SpriteSortPoint.Pivot;
+            building.sortingOrder = -10;
+            if (station.HasValue)
             {
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(spotPrefab, scene);
-                go.transform.position = spotPositions[i];
-                go.transform.localScale = Vector3.one * 1.25f;
-                go.name = $"{prefix}_Spot_{i:00}";
-                var pc = go.GetComponent<PlantController>();
-                pc.spotId = $"{prefix}_{i:00}"; pc.spotLight = LightPreference.Bright; pc.requiredExpansionId = data.id;
-                go.transform.SetParent(sign.transform, true);
-                spots.Add(go);
+                var stGo = Box(content.transform, "Station_" + data.id, stationPos, new Vector2(1.6f, 1.0f));
+                var stc = stGo.AddComponent<StationInteractable>();
+                stc.type = station.Value; stc.title = "Kompost Kutusu"; stc.priority = 5; stc.interactRange = 1.6f;
+                stc.requiredExpansionId = data.id;
             }
-            zone.disableWhenUnlocked = new[] { blocker };
-            zone.enableWhenUnlocked = new GameObject[0];
+            for (int i = 0; i < spotPositions.Length; i++)
+                GardenSpot(scene, spotPrefab, content.transform, $"{prefix}_{i:00}", spotPositions[i], data.id);
+
+            zone.enableWhenUnlocked = new[] { gateGo, content };
+            zone.disableWhenUnlocked = new GameObject[0];
+            gateGo.SetActive(false);   // baked in the locked state
+            content.SetActive(false);
         }
 
         // ------------------------------------------------------------------ helpers
 
-        static void SetupCameraAndLight(Rect bounds, float size, float min, float max)
+        static void SetupCameraAndLight(Rect bounds, float size, float min, float max, bool fixedFrame)
         {
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
@@ -449,6 +472,8 @@ namespace BotanicalGarden.EditorTools
             camGo.AddComponent<AudioListener>();
             var follow = camGo.AddComponent<CameraFollow>();
             follow.bounds = bounds; follow.minSize = min; follow.maxSize = max;
+            follow.fixedFrame = fixedFrame;
+            follow.letterboxAspect = bounds.width / bounds.height;   // same framing on every screen -> HUD matches the art
 
             var lightGo = new GameObject("Global Light 2D");
             var light = lightGo.AddComponent<Light2D>();

@@ -29,6 +29,9 @@ namespace BotanicalGarden.Core
         public void SetUiPaused(bool paused) => _uiPaused = paused;
 
         void OnApplicationPause(bool pause) => _appPaused = pause;
-        void OnApplicationFocus(bool focus) => _appPaused = !focus;
+        void OnApplicationFocus(bool focus) => _appPaused = !focus && !IgnoreFocus;
+
+        /// <summary>Set by the -autotest run so a lost window focus cannot freeze the scripted test.</summary>
+        public static bool IgnoreFocus;
     }
 }

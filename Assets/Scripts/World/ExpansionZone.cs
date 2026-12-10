@@ -19,6 +19,7 @@ namespace BotanicalGarden.World
         public UnityEngine.UI.Text label;
 
         public override string DisplayName => data ? data.displayName : "Alan";
+        public override bool ActsImmediately => true;   // the locked plot is not reachable yet
 
         void OnEnable() { GameEvents.ExpansionUnlocked += OnUnlocked; GameEvents.LevelUp += OnLevel; GameEvents.InventoryChanged += UpdateLabel; GameEvents.CoinsChanged += OnCoins; }
         void OnDisable() { GameEvents.ExpansionUnlocked -= OnUnlocked; GameEvents.LevelUp -= OnLevel; GameEvents.InventoryChanged -= UpdateLabel; GameEvents.CoinsChanged -= OnCoins; }

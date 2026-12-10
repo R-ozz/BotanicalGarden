@@ -22,6 +22,9 @@ namespace BotanicalGarden.UI
         public Sprite coinIcon, gemIcon, xpIcon, playerPortrait;
         public Sprite shopIcon, inventoryIcon, ordersIcon, settingsIcon;
         public Sprite waterIcon, harvestIcon, scanIcon, sprayIcon, repotIcon, fertilizeIcon, plantIcon;
+        [Tooltip("Working copies cut from the provided Map.png HUD (Assets/Art/UI/HUD).")]
+        public Sprite hudPlayerPanel, hudXpFill, hudCoinPill, hudGemPill, hudSettings,
+                      hudOrders, hudPlants, hudShop, hudBag, hudBuild, hudCatalog;
 
         [Header("Built hierarchy (auto)")]
         public Canvas canvas;
@@ -29,8 +32,10 @@ namespace BotanicalGarden.UI
         public Image xpFill;
         public CanvasGroup toastGroup;
         public Button shopButton, inventoryButton, ordersButton, settingsButton;
+        public Button plantsButton, buildButton, catalogButton, coinPlusButton, gemPlusButton;
         public GameObject shopWindow, inventoryWindow, ordersWindow, settingsWindow, scanWindow, expansionWindow;
-        public RectTransform shopContent, shopTabs, inventoryContent, inventoryTabs, ordersContent;
+        public GameObject buildWindow, catalogWindow;
+        public RectTransform shopContent, shopTabs, inventoryContent, inventoryTabs, ordersContent, buildContent, catalogContent;
         public Text inventoryCapacityText, scanText, expansionTitle, expansionText, settingsInfo;
         public Button expansionUnlockButton, saveButton, resetButton, soundButton, quitButton;
         public Button[] closeButtons;
@@ -41,7 +46,7 @@ namespace BotanicalGarden.UI
 
         public bool IsModalOpen =>
             Active(shopWindow) || Active(inventoryWindow) || Active(ordersWindow) || Active(settingsWindow) ||
-            Active(scanWindow) || Active(expansionWindow);
+            Active(scanWindow) || Active(expansionWindow) || Active(buildWindow) || Active(catalogWindow);
 
         static bool Active(GameObject g) => g != null && g.activeSelf;
 
@@ -64,6 +69,23 @@ namespace BotanicalGarden.UI
             CloseAll();
             if (plantPanel) plantPanel.SetActive(false);
             if (toastGroup) toastGroup.alpha = 0f;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (_, __) => AttachToCamera();
+            AttachToCamera();
+        }
+
+        /// <summary>
+        /// The HUD lives on a Screen Space - Camera canvas so it fills exactly the (letterboxed) game view:
+        /// the live buttons then sit on the same spots as the HUD painted on Map.png.
+        /// </summary>
+        void AttachToCamera()
+        {
+            if (!canvas) return;
+            var cam = Camera.main;
+            canvas.renderMode = cam ? RenderMode.ScreenSpaceCamera : RenderMode.ScreenSpaceOverlay;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 1f;
+            canvas.sortingLayerName = "Overlay";
+            canvas.sortingOrder = 100;
         }
 
         void OnEnable()
@@ -111,6 +133,11 @@ namespace BotanicalGarden.UI
             inventoryButton.onClick.AddListener(OpenInventory);
             ordersButton.onClick.AddListener(OpenOrders);
             settingsButton.onClick.AddListener(OpenSettings);
+            if (plantsButton) plantsButton.onClick.AddListener(() => OpenShop(ItemCategory.Seed));
+            if (buildButton) buildButton.onClick.AddListener(OpenBuild);
+            if (catalogButton) catalogButton.onClick.AddListener(OpenCatalog);
+            if (coinPlusButton) coinPlusButton.onClick.AddListener(() => OpenShop(null));
+            if (gemPlusButton) gemPlusButton.onClick.AddListener(() => GameEvents.ShowToast("Elmas mağazası MVP'de yok. Elmaslar seviye atlayınca gelir."));
             foreach (var b in closeButtons) if (b) b.onClick.AddListener(CloseAll);
             expansionUnlockButton.onClick.AddListener(() =>
             {
@@ -177,7 +204,7 @@ namespace BotanicalGarden.UI
 
         public void CloseAll()
         {
-            foreach (var w in new[] { shopWindow, inventoryWindow, ordersWindow, settingsWindow, scanWindow, expansionWindow })
+            foreach (var w in new[] { shopWindow, inventoryWindow, ordersWindow, settingsWindow, scanWindow, expansionWindow, buildWindow, catalogWindow })
                 if (w) w.SetActive(false);
         }
 
@@ -200,6 +227,7 @@ namespace BotanicalGarden.UI
             if (Active(inventoryWindow)) RefreshInventory();
             if (Active(ordersWindow)) RefreshOrders();
             if (Active(expansionWindow) && _expansion != null) OpenExpansion(_expansion);
+            if (Active(buildWindow)) RefreshBuild();
             if (plantPanel && plantPanel.activeSelf) RefreshPlant();
         }
 
@@ -299,7 +327,7 @@ namespace BotanicalGarden.UI
             Open(settingsWindow);
             soundButton.SetLabel(AudioListener.volume > 0.5f ? "Ses: Açık" : "Ses: Kapalı");
             _resetClicks = 0; resetButton.SetLabel("İlerlemeyi Sıfırla");
-            settingsInfo.text = "Kontroller: Tıkla/dokun = yürü & etkileşim, WASD/Oklar = yürü, Tekerlek/2 parmak = zoom.\n" +
+            settingsInfo.text = "Kontroller: Tıkla/dokun = yürü & etkileşim, WASD/Oklar = yürü, Tekerlek/2 parmak = zoom (serada).\n" +
                                 $"Aktif oyun süresi: {Mathf.FloorToInt((GameClock.Instance ? GameClock.Instance.TotalActiveSeconds : 0) / 60f)} dk";
         }
 
@@ -312,6 +340,64 @@ namespace BotanicalGarden.UI
             expansionText.text = $"{e.description}\n\n<b>Gereksinimler:</b>\n{ExpansionManager.Instance.Requirements(e)}" +
                                  (string.IsNullOrEmpty(reason) ? "" : $"\n\n<color=#b04030>{reason}</color>");
             expansionUnlockButton.interactable = ExpansionManager.Instance.CanUnlock(e, out _);
+        }
+
+        public void OpenBuild()
+        {
+            Open(buildWindow);
+            RefreshBuild();
+        }
+
+        void RefreshBuild()
+        {
+            UIFactory.Clear(buildContent);
+            var db = GameDatabase.Instance;
+            foreach (var e in db.expansions)
+            {
+                if (e == null) continue;
+                var exp = e;
+                bool open = ExpansionManager.Instance.IsUnlocked(e.id);
+                var row = UIFactory.Panel(buildContent, "Exp_" + e.id, UIFactory.CreamDark);
+                row.rectTransform.sizeDelta = new Vector2(0, 130);
+                var txt = UIFactory.Label(row.transform, "Text",
+                    $"{e.displayName}\n<size=24>{(open ? "<color=#3c8a2a>Açıldı</color>" : $"Seviye {e.requiredLevel} • {e.coinCost} coin")}</size>",
+                    30, UIFactory.TextDark, TextAnchor.MiddleLeft);
+                txt.rectTransform.Anchor(Vector2.zero, Vector2.one, new Vector2(24, 6), new Vector2(-250, -6));
+                var b = UIFactory.Button(row.transform, "Open", open ? "Açık" : "İncele", open ? UIFactory.Gray : UIFactory.Green, 26,
+                    () => OpenExpansion(exp));
+                ((RectTransform)b.transform).Fixed(new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(210, 74));
+                b.interactable = !open;
+            }
+            foreach (var (name, lvl) in new[] { ("Tropikal Sera", 10), ("Yeni Sera Alanı", 15), ("Egzotik Sera", 20) })
+            {
+                var row = UIFactory.Panel(buildContent, "Future_" + name, UIFactory.Gray);
+                row.rectTransform.sizeDelta = new Vector2(0, 100);
+                var txt = UIFactory.Label(row.transform, "Text", $"{name}  <size=24>• Seviye {lvl} (MVP sonrası)</size>", 28, UIFactory.TextDark, TextAnchor.MiddleLeft);
+                txt.rectTransform.Anchor(Vector2.zero, Vector2.one, new Vector2(24, 6), new Vector2(-24, -6));
+            }
+        }
+
+        public void OpenCatalog()
+        {
+            Open(catalogWindow);
+            UIFactory.Clear(catalogContent);
+            int lvl = LevelManager.Instance.Level;
+            foreach (var p in GameDatabase.Instance.plants)
+            {
+                if (p == null) continue;
+                bool known = p.unlockLevel <= lvl;
+                var row = UIFactory.Panel(catalogContent, "Plant_" + p.id, known ? UIFactory.CreamDark : UIFactory.Gray);
+                row.rectTransform.sizeDelta = new Vector2(0, 130);
+                var icon = UIFactory.Icon(row.transform, "Icon", p.matureSprite);
+                icon.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(110, 110));
+                if (!known) icon.color = new Color(0.2f, 0.2f, 0.2f, 0.8f);
+                string light = p.lightPreference == LightPreference.Bright ? "Bol ışık" : p.lightPreference == LightPreference.Partial ? "Yarı gölge" : "Gölge";
+                var txt = UIFactory.Label(row.transform, "Text", known
+                        ? $"{p.displayName}\n<size=22>Büyüme {Mathf.RoundToInt(p.growingDuration)} sn • Su her {Mathf.RoundToInt(p.waterRequirementSeconds)} sn • {light}\nTohum {p.seedCost} • Satış {p.sellingPrice} coin • {p.xpOnHarvest} XP</size>"
+                        : $"???\n<size=22>Seviye {p.unlockLevel}'de açılır</size>",
+                    30, UIFactory.TextDark, TextAnchor.MiddleLeft);
+                txt.rectTransform.Anchor(Vector2.zero, Vector2.one, new Vector2(140, 4), new Vector2(-16, -4));
+            }
         }
 
         public void ShowScan(string text)
@@ -447,8 +533,8 @@ namespace BotanicalGarden.UI
 
             var canvasRt = UIFactory.Rect(transform, "Canvas");
             canvas = canvasRt.gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 10;
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;   // switched to Screen Space - Camera at runtime
+            canvas.sortingOrder = 100;
             var scaler = canvasRt.gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
@@ -457,7 +543,10 @@ namespace BotanicalGarden.UI
             var safe = UIFactory.Rect(canvasRt, "SafeArea").Stretch();
             safe.gameObject.AddComponent<SafeArea>();
 
-            BuildHud(safe);
+            // The map HUD is aligned to the painted HUD on Map.png, so it uses the full camera view (no safe-area inset).
+            var hud = UIFactory.Rect(canvasRt, "Hud").Stretch();
+            hud.SetAsFirstSibling();
+            BuildHud(hud);
             plantPanel = BuildPlantPanel(safe);
 
             var list = new List<Button>();
@@ -467,6 +556,8 @@ namespace BotanicalGarden.UI
             settingsWindow = BuildSettings(safe, list);
             scanWindow = BuildScan(safe, list);
             expansionWindow = BuildExpansion(safe, list);
+            buildWindow = BuildListWindow(safe, list, "BuildWindow", "İnşa & Genişleme", out buildContent);
+            catalogWindow = BuildListWindow(safe, list, "CatalogWindow", "Bitki Kataloğu", out catalogContent);
             closeButtons = list.ToArray();
 
             var toast = UIFactory.Panel(safe, "Toast", new Color(0.25f, 0.16f, 0.09f, 0.85f), false);
@@ -477,64 +568,91 @@ namespace BotanicalGarden.UI
             toastText.rectTransform.Stretch(8);
         }
 
+        // Map.png is 1672x941 and fills the 1920x1080 reference canvas: map pixel -> canvas unit.
+        const float MapToCanvas = 1920f / 1672f;
+
+        static RectTransform AtMap(RectTransform rt, float x, float y, float w, float h) =>
+            rt.Fixed(new Vector2(0, 1), new Vector2(0, 1), new Vector2(x * MapToCanvas, -y * MapToCanvas), new Vector2(w * MapToCanvas, h * MapToCanvas));
+
+        Image HudImage(RectTransform root, string name, Sprite sprite, float x, float y, float w, float h, bool raycast = false)
+        {
+            var img = UIFactory.Icon(root, name, sprite);
+            img.preserveAspect = false;
+            img.raycastTarget = raycast;
+            AtMap(img.rectTransform, x, y, w, h);
+            return img;
+        }
+
+        Button HudButton(RectTransform root, string name, Sprite sprite, float x, float y, float w, float h)
+        {
+            var img = HudImage(root, name, sprite, x, y, w, h, true);
+            var b = img.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            var colors = b.colors;
+            colors.highlightedColor = new Color(1f, 0.97f, 0.9f); colors.pressedColor = new Color(0.82f, 0.78f, 0.72f);
+            b.colors = colors;
+            return b;
+        }
+
+        Button HotSpot(RectTransform root, string name, float x, float y, float w, float h)
+        {
+            var img = UIFactory.Panel(root, name, new Color(1, 1, 1, 0), true);
+            img.sprite = null;
+            AtMap(img.rectTransform, x, y, w, h);
+            var b = img.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            b.transition = Selectable.Transition.None;
+            return b;
+        }
+
+        Text HudText(RectTransform root, string name, string text, int size, Color color, TextAnchor align, float x, float y, float w, float h, bool outline)
+        {
+            var t = UIFactory.Label(root, name, text, size, color, align);
+            t.raycastTarget = false;
+            AtMap(t.rectTransform, x, y, w, h);
+            if (outline)
+            {
+                var o = t.gameObject.AddComponent<Outline>();
+                o.effectColor = new Color(0.33f, 0.2f, 0.1f, 0.9f);
+                o.effectDistance = new Vector2(1.5f, -1.5f);
+            }
+            return t;
+        }
+
         void BuildHud(RectTransform root)
         {
-            // Level / XP (top-left, like the mockup)
-            var lvl = UIFactory.Panel(root, "LevelBox", UIFactory.Cream);
-            lvl.rectTransform.Fixed(new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(380, 110));
-            var portrait = UIFactory.Panel(lvl.transform, "PortraitFrame", UIFactory.Wood);
-            portrait.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(96, 96));
-            UIFactory.Icon(portrait.transform, "Portrait", playerPortrait).rectTransform.Stretch(6);
-            levelText = UIFactory.Label(lvl.transform, "Level", "Lv. 1", 34, UIFactory.TextDark, TextAnchor.MiddleLeft);
-            levelText.rectTransform.Anchor(new Vector2(0, 0.5f), new Vector2(1, 1), new Vector2(118, 0), new Vector2(-10, -6));
-            var bar = UIFactory.Panel(lvl.transform, "XpBar", UIFactory.WoodDark);
-            bar.rectTransform.Anchor(new Vector2(0, 0), new Vector2(1, 0.5f), new Vector2(118, 14), new Vector2(-14, -6));
-            xpFill = UIFactory.Panel(bar.transform, "Fill", UIFactory.Green, false);
-            xpFill.sprite = null; xpFill.type = Image.Type.Filled; xpFill.fillMethod = Image.FillMethod.Horizontal; xpFill.fillAmount = 0;
-            xpFill.rectTransform.Stretch(4);
-            xpText = UIFactory.Label(bar.transform, "XpText", "0/30 XP", 20, Color.white);
-            xpText.rectTransform.Stretch();
+            // Every rectangle below is the position of that element on Map.png (pixels), so the live HUD covers the painted one.
+            HudImage(root, "PlayerPanel", hudPlayerPanel, 19, 13, 272, 91);
+            levelText = HudText(root, "Level", "Lv. 1", 27, UIFactory.TextDark, TextAnchor.MiddleLeft, 114, 24, 150, 36, false);
+            var track = UIFactory.Panel(root, "XpTrack", new Color(0.36f, 0.24f, 0.15f), false);
+            AtMap(track.rectTransform, 113, 60, 172, 20);
+            xpFill = HudImage(root, "XpFill", hudXpFill, 112, 59, 174, 22);
+            xpFill.type = Image.Type.Filled; xpFill.fillMethod = Image.FillMethod.Horizontal; xpFill.fillAmount = 0f;
+            xpText = HudText(root, "XpText", "0/30 XP", 15, Color.white, TextAnchor.MiddleCenter, 112, 59, 174, 22, true);
 
-            // Coins / gems / settings (top-right)
-            var coins = Counter(root, "Coins", coinIcon, new Color(1f, 0.8f, 0.25f), new Vector2(-560, -24), out coinsText);
-            var gems = Counter(root, "Gems", gemIcon, new Color(0.95f, 0.45f, 0.65f), new Vector2(-280, -24), out gemsText);
-            settingsButton = IconButton(root, "Settings", settingsIcon, "Ayar", new Vector2(1, 1), new Vector2(-24, -20), new Vector2(96, 96));
+            HudImage(root, "CoinPill", hudCoinPill, 1205, 17, 192, 48);
+            coinsText = HudText(root, "Coins", "0", 27, Color.white, TextAnchor.MiddleRight, 1250, 22, 100, 40, true);
+            coinPlusButton = HotSpot(root, "CoinPlus", 1352, 19, 44, 44);
+            HudImage(root, "GemPill", hudGemPill, 1412, 19, 175, 45);
+            gemsText = HudText(root, "Gems", "0", 27, Color.white, TextAnchor.MiddleRight, 1462, 21, 84, 40, true);
+            gemPlusButton = HotSpot(root, "GemPlus", 1544, 19, 44, 44);
+            settingsButton = HudButton(root, "Settings", hudSettings, 1601, 16, 55, 55);
 
-            // Left menu (Mağaza / Envanter / Siparişler)
-            shopButton = MenuButton(root, "ShopBtn", shopIcon, "Mağaza", 0);
-            inventoryButton = MenuButton(root, "InventoryBtn", inventoryIcon, "Envanter", 1);
-            ordersButton = MenuButton(root, "OrdersBtn", ordersIcon, "Siparişler", 2);
+            ordersButton = HudButton(root, "OrdersBtn", hudOrders, 22, 126, 80, 78);
+            plantsButton = HudButton(root, "PlantsBtn", hudPlants, 22, 211, 74, 72);
+            shopButton = HudButton(root, "ShopBtn", hudShop, 22, 290, 74, 72);
+            inventoryButton = HudButton(root, "BagBtn", hudBag, 1361, 824, 89, 91);
+            buildButton = HudButton(root, "BuildBtn", hudBuild, 1463, 826, 87, 88);
+            catalogButton = HudButton(root, "CatalogBtn", hudCatalog, 1562, 827, 87, 87);
         }
 
-        RectTransform Counter(RectTransform root, string name, Sprite icon, Color tint, Vector2 pos, out Text text)
+        GameObject BuildListWindow(RectTransform root, List<Button> closes, string name, string title, out RectTransform content)
         {
-            var box = UIFactory.Panel(root, name, UIFactory.WoodDark);
-            box.rectTransform.Fixed(new Vector2(1, 1), new Vector2(1, 1), pos, new Vector2(250, 70));
-            var ic = UIFactory.Icon(box.transform, "Icon", icon);
-            ic.color = tint;   // PLACEHOLDER coin/gem: tinted circle until coin & gem icons are provided
-            ic.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(10, 0), new Vector2(76, 76));
-            text = UIFactory.Label(box.transform, "Value", "0", 34, Color.white, TextAnchor.MiddleRight);
-            text.rectTransform.Anchor(Vector2.zero, Vector2.one, new Vector2(56, 0), new Vector2(-18, 0));
-            return box.rectTransform;
-        }
-
-        Button IconButton(RectTransform root, string name, Sprite icon, string fallback, Vector2 anchor, Vector2 pos, Vector2 size)
-        {
-            var b = UIFactory.Button(root, name, icon ? "" : fallback, UIFactory.Wood, 26);
-            ((RectTransform)b.transform).Fixed(anchor, anchor, pos, size);
-            if (icon) UIFactory.Icon(b.transform, "Icon", icon).rectTransform.Stretch(10);
-            return b;
-        }
-
-        Button MenuButton(RectTransform root, string name, Sprite icon, string label, int index)
-        {
-            var b = UIFactory.Button(root, name, "", UIFactory.Cream, 30);
-            ((RectTransform)b.transform).Fixed(new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -160 - index * 100), new Vector2(250, 84));
-            var ic = UIFactory.Icon(b.transform, "Icon", icon);
-            ic.rectTransform.Fixed(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(70, 70));
-            var t = UIFactory.Label(b.transform, "Text", label, 30, UIFactory.TextDark, TextAnchor.MiddleLeft);
-            t.rectTransform.Anchor(Vector2.zero, Vector2.one, new Vector2(88, 0), new Vector2(-6, 0));
-            return b;
+            var body = UIFactory.Window(root, name, title, new Vector2(1200, 800), out _, out var close);
+            closes.Add(close);
+            content = UIFactory.Scroll(body, "List");
+            content.parent.parent.GetComponent<RectTransform>().Stretch();
+            return FindWindow(body);
         }
 
         GameObject BuildShop(RectTransform root, List<Button> closes)
@@ -611,7 +729,7 @@ namespace BotanicalGarden.UI
         GameObject BuildPlantPanel(RectTransform root)
         {
             var panel = UIFactory.Panel(root, "PlantPanel", UIFactory.Wood);
-            panel.rectTransform.Fixed(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(1280, 300));
+            panel.rectTransform.Fixed(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-60, 20), new Vector2(1160, 300));
             var inner = UIFactory.Panel(panel.transform, "Inner", UIFactory.Cream);
             inner.rectTransform.Stretch(8);
             plantIconImage = UIFactory.Icon(inner.transform, "Icon", plantIcon);

@@ -34,31 +34,34 @@ Development build olarak alınır; NavMesh/müşteri teşhis logları `%USERPROF
 |---|---|---|
 | Yürü | Sol tık zemine / WASD / Oklar | Zemine dokun |
 | Etkileşim | Objeye tıkla (oyuncu NavMesh ile yürür, varınca etkileşir) | Objeye dokun |
-| Zoom | Fare tekerleği | İki parmak |
+| Zoom (yalnızca serada; bahçe haritası sabit, tam ekran) | Fare tekerleği | İki parmak |
 
-Döngü: Bahçe → **Seraya Gir** → masadaki boş saksıya tıkla → tohum ek → **Sula** → büyüyünce **Hasat** → müşteriler (NavMesh) seraya girer, rafları gezer, ürün seçer, kasada sıraya girer → müşteriye ya da kasaya tıkla → **Satış**. Sipariş panosu (bahçedeki tohum dükkânının tabelası veya sol menü) → **Teslim Et** → coin + XP. Seviye 4'te Açık Yetiştirme Bahçesi, seviye 5'te Kompost Alanı açılır.
+Başlangıç haritası (Level 0) yüklenen **Map.png**'dir. Üstündeki arayüz oyunun gerçek arayüzüdür: sol üstte seviye/XP, sağ üstte coin/elmas/ayarlar, solda Siparişler (pano) / Tohumlar (saksı) / Mağaza (tezgah), sağ altta Çanta (envanter) / Çekiç (inşa & genişleme listesi) / Kitap (bitki kataloğu). Haritada: sera kapısı → seraya gir, çiçek tezgahı → mağaza, fide yatağı → Level 1 bahçe saksıları (6), çekiçli inşaat alanı → genişleme listesi, sol alt çitli parsel → Lv4 Açık Yetiştirme Bahçesi, sağ alt çitli parsel → Lv5 Kompost Alanı. Kilitli seralar (Lv10/15/20), harabe ve diğer parseller dokununca bilgi verir.
+
+Döngü: Bahçe → **Seraya Gir** → masadaki boş saksıya tıkla → tohum ek → **Sula** → büyüyünce **Hasat** → müşteriler (NavMesh) seraya girer, rafları gezer, ürün seçer, kasada sıraya girer → müşteriye ya da kasaya tıkla → **Satış**. Sipariş panosu (sol üstteki pano butonu) → **Teslim Et** → coin + XP. Seviye 4'te Açık Yetiştirme Bahçesi, seviye 5'te Kompost Alanı açılır.
 
 ## 4. Görsel eşlemesi (orijinal dosyalar birebir kopyalandı, yalnızca İngilizce dosya adı verildi)
 
 | Yüklenen dosya | Projede | Kullanım |
 |---|---|---|
-| Ana Sera.png | Art/Greenhouses/MainGreenhouse_AnaSera.png | Bahçede ana sera, seraya giriş kapısı |
+| Ana Sera.png | Art/Greenhouses/MainGreenhouse_AnaSera.png | Projede hazır (harita kendi serasını içerdiği için bahçede ayrıca kullanılmıyor) |
 | Empty_Sera.png | Art/UI/Backgrounds/GreenhouseInterior_Empty.png | Sera iç mekân arka planı (zemin/mobilyalar buradan izlenip NavMesh'e çevrildi) |
-| Yeni çiçek tohumları ve temel siparişler.png | Art/Environment/Buildings/SeedShopOrderBoard.png | Tohum dükkânı + sipariş panosu |
-| Saksı Değişimi ve Toprak İstasyonu..png | …/RepotSoilStation.png | Lv3 toprak & saksı istasyonu |
-| Açık Yetiştirme Bahçesi..png | …/OpenGrowingGarden.png | Lv4 genişleme alanı |
-| Kompost Alanı.png | …/CompostArea.png | Lv5 kompost + ilk bahçe genişlemesi |
-| Tropikal Cam Serası / Yeni Sera Alanı / Egzotik nadir Bitki Serası | Art/Greenhouses/ | Kilitli gelecek alanlar (Lv10/15/20, dekoratif) |
+| Yeni çiçek tohumları ve temel siparişler.png | Art/Environment/Buildings/SeedShopOrderBoard.png | Projede hazır (mağaza artık haritadaki tezgahta) |
+| Saksı Değişimi ve Toprak İstasyonu..png | …/RepotSoilStation.png | Projede hazır; Lv3 saksı değişimi bitki panelinden yapılır, toprak/saksı tezgahtan alınır |
+| Açık Yetiştirme Bahçesi..png | …/OpenGrowingGarden.png | Lv4: açılınca haritadaki sol alt parselin üstünde görünür |
+| Kompost Alanı.png | …/CompostArea.png | Lv5: açılınca sağ alt parselin üstünde görünür (kompost kutusu) |
+| Tropikal Cam Serası / Yeni Sera Alanı / Egzotik nadir Bitki Serası | Art/Greenhouses/ | Projede hazır (haritada kilitli seralar zaten çizili) |
 | Plants.png | Art/Plants/Plants_Sheet.png (48 dilim) | Papatya r0c0, Gül r0c1, Sukulent r2c1, Lavanta r0c7, Monstera r3c0 |
 | Karakter 1–6.png | Art/Characters/CharacterN_Walk.png | 8 kare × 4 yön yürüyüş; 1 = oyuncu, 2–6 = müşteri |
 | Karakterler.png | Art/Characters/Characters_Lineup.png | HUD portresi |
 | Tools.png | Art/UI/Icons/Tools_Sheet.png (35 dilim) | Mağaza/envanter ikonları |
-| Dolu_Sera, 16.9 Sera, Map, Arayuz, Referans Görselleri (1–4) | Art/Reference/ | Yalnızca referans (build'e girmez) |
+| Map.png | Art/Environment/Backgrounds/Map_Level0.png (birebir kopya) | **Başlangıç (Level 0) bahçe haritası.** Yollar/engeller `Map_Level0_Nav.json`'a piksel piksel izlendi |
+| Map.png'deki arayüz | Art/UI/HUD/WorkingCopy_HUD_*.png | Haritadaki HUD'dan kesilmiş **çalışma kopyaları** (orijinal dosyaya dokunulmadı). Seviye/coin/elmas rakamlarının yeri boşaltıldı, yerine canlı değer yazılır; XP çubuğu canlı doluyor |
+| Dolu_Sera, 16.9 Sera, Arayuz, Referans Görselleri (1–4) | Art/Reference/ | Yalnızca referans (build'e girmez) |
 | Budama ve Sukulent Alanı, Büyülü Bitki Serası Atölyesi, Mor Tonlarda Botanik Laboratuvarı, Renkli Dekoratif Saksı Atölyesi, Tohum ve Çoğaltma İstasyonu, Şifalı Bitkiler Hazırlık Tezgâhı | Art/Greenhouses, Art/Environment/Buildings | Projede hazır, MVP sahnesinde henüz yerleştirilmedi (sonraki seviyeler) |
 
 ### Placeholder'lar (hepsi `Art/Placeholders/PLACEHOLDER_*.png`, kolayca değiştirilebilir)
-- Bahçe zemini (çim) ve yollar – zemin/tile görseli sağlanmadı.
-- UI panel/buton zemini, coin ve gem ikonları (renklendirilmiş daire) – ayrı UI parçaları sağlanmadı; `Arayuz.png` renkleri kullanıldı.
+- Pencerelerin (Mağaza, Envanter, Siparişler, Ayarlar, Katalog, İnşa) panel/buton zemini – ayrı pencere görseli sağlanmadı; harita arayüzünün renkleri kullanıldı.
 - Bitki büyüme aşamaları: olgun bitki sprite'ı küçük ölçekte gösterilir. `PlantData.stageSprites` doldurulunca otomatik kullanılır.
 - Konuşma balonu, uyarı işareti, ilerleme çubuğu, kilitli alan çiti.
 
@@ -70,7 +73,7 @@ Döngü: Bahçe → **Seraya Gir** → masadaki boş saksıya tıkla → tohum e
 - **Data (ScriptableObject):** `PlantData`, `ItemData`, `EconomyConfig`, `ExpansionData`, `CharacterSpriteSet`, `GameDatabase`
 - **Systems:** `EconomyManager`, `LevelManager`, `InventoryManager`, `PlantManager` (+`PlantState`), `ShopManager`, `OrderManager`, `ExpansionManager`, `SaveManager` (+`SaveData`)
 - **Player:** `InputReader` (Input System; repo'daki TouchController/DragAndDrop/PixelTime PlayerController'dan uyarlandı), `PlayerController` (NavMeshAgent), `PlayerInteraction`, `CameraFollow`, `CharacterAnimator`
-- **World:** `Interactable`, `PlantController`, `StationInteractable`, `SceneDoor`, `ExpansionZone`, `SpawnPoint`
+- **World:** `Interactable`, `PlantController`, `StationInteractable`, `SceneDoor`, `ExpansionZone`, `InfoInteractable`, `SpawnPoint`
 - **AI:** `NavMeshManager` (runtime rebake, hedef rezervasyonu, açılışta path self-test), `TargetPoint`, `CustomerAI`, `CustomerStateMachine` (Entering → Browsing → SelectingPlant → WaitingForPlayer → Purchasing → Leaving), `CustomerManager` (spawn, stok rezervasyonu)
 - **UI:** `UIManager`, `UIFactory`, `SafeArea`
 

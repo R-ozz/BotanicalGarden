@@ -13,6 +13,9 @@ namespace BotanicalGarden.World
         [Tooltip("Max distance from standPoint to interact once the player stopped walking.")]
         public float interactRange = 4.5f;
 
+        /// <summary>True: runs on tap without walking there first (info signs, locked buildings, build menu).</summary>
+        public virtual bool ActsImmediately => false;
+
         public Vector3 StandPosition => standPoint ? standPoint.position : transform.position;
 
         public abstract string DisplayName { get; }

@@ -13,7 +13,18 @@ namespace BotanicalGarden.Core
         {
             if (Object.FindAnyObjectByType<GameManager>() != null) return;
             bool autotest = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-autotest") >= 0;
-            if (autotest) Systems.SaveManager.FileName = "autotest_save.json";
+            if (autotest)
+            {
+                // Fresh, isolated run: own save file (old one deleted), keeps running without window focus.
+                Systems.SaveManager.FileName = "autotest_save.json";
+                foreach (var f in new[] { "autotest_save.json", "autotest_save.json.bak", "autotest_save.json.tmp" })
+                {
+                    var path = System.IO.Path.Combine(Application.persistentDataPath, f);
+                    if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+                }
+                Application.runInBackground = true;
+                GameClock.IgnoreFocus = true;
+            }
             var prefab = Resources.Load<GameObject>("GameSystems");
             if (prefab == null)
             {
