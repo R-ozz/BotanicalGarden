@@ -262,7 +262,7 @@ namespace BotanicalGarden.EditorTools
             Point(pts, "Entrance", TargetPointType.Entrance, Px(840, 600));
             Point(pts, "Exit", TargetPointType.Exit, Px(840, 592));
             Point(pts, "Service_Player", TargetPointType.Service, Px(575, 625));
-            var queue = new[] { Px(575, 765), Px(700, 765), Px(470, 890) };   // ~1.5 bodies apart; no one stands under another's bubble
+            var queue = new[] { Px(575, 765), Px(705, 765), Px(400, 895) };   // ~1.5 bodies apart; no one stands under another's bubble
             for (int i = 0; i < queue.Length; i++) Point(pts, $"Queue_{i}", TargetPointType.Queue, queue[i], i);
             var browse = new[] { Px(275, 905), Px(640, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
             for (int i = 0; i < browse.Length; i++) Point(pts, $"Browse_{i}", TargetPointType.Browse, browse[i]);
@@ -409,7 +409,7 @@ namespace BotanicalGarden.EditorTools
                 ArtCompost, Px(1458, 745), 0.18f, Px(1478, 768),
                 new[] { Px(1352, 788), Px(1395, 800) }, "cp", StationType.Compost);
 
-            Spawn("start", Px(600, 565));   // beside (not on top of) the girl painted in front of the greenhouse
+            Spawn("start", Px(800, 655));   // path junction below the shop: clear of both painted girls   // beside (not on top of) the girl painted in front of the greenhouse
             Spawn("from_greenhouse", Px(660, 470));
             var player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
             player.transform.position = Px(700, 505);

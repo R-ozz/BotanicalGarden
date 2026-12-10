@@ -63,11 +63,11 @@ namespace BotanicalGarden.Core
                 // Facing: walk left, then right; the art row named "Walk_right" is the one that faces left.
                 var body = player.GetComponentInChildren<CharacterAnimator>()?.body;
                 var home = player.transform.position;
-                // left: 2.5 units left of the spawn; right: from there back past the spawn (a straight walk to the right)
+                // along the paved paths from the spawn junction: down-left path, then back up the right-hand path
                 foreach (var (dir, shot, row) in new[] { (-1f, "00a_walk_left", "_right_"), (1f, "00b_walk_right", "_left_") })
                 {
-                    var goal = dir < 0 ? home + Vector3.left * 2.5f : home + Vector3.right * 1.4f;
-                    if (!NavMesh.SamplePosition(goal, out var hit, 1.0f, NavMesh.AllAreas)) { Check(false, $"Facing test target {goal} on NavMesh"); continue; }
+                    var goal = dir < 0 ? home + new Vector3(-1.5f, -0.69f, 0f) : home + new Vector3(1.5f, 0.43f, 0f);
+                    if (!NavMesh.SamplePosition(goal, out var hit, 0.5f, NavMesh.AllAreas)) { Check(false, $"Facing test target {goal} on NavMesh"); continue; }
                     player.MoveTo(hit.position);
                     yield return new WaitForSeconds(0.45f);
                     string sprite = body && body.sprite ? body.sprite.name : "";
