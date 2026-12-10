@@ -520,7 +520,7 @@ namespace BotanicalGarden.UI
 
         Button IconButton(RectTransform root, string name, Sprite icon, string fallback, Vector2 anchor, Vector2 pos, Vector2 size)
         {
-            var b = UIFactory.Button(root, name, icon ? "" : fallback, UIFactory.Cream, 24);
+            var b = UIFactory.Button(root, name, icon ? "" : fallback, UIFactory.Wood, 26);
             ((RectTransform)b.transform).Fixed(anchor, anchor, pos, size);
             if (icon) UIFactory.Icon(b.transform, "Icon", icon).rectTransform.Stretch(10);
             return b;

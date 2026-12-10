@@ -138,6 +138,7 @@ namespace BotanicalGarden.EditorTools
             agent.stoppingDistance = 0.08f; agent.autoBraking = true;
             agent.obstacleAvoidanceType = ObstacleAvoidanceType.MedQualityObstacleAvoidance;
             agent.avoidancePriority = customer ? 50 : 30;
+            if (!customer) agent.enabled = false;   // PlayerController enables it once the scene NavMesh is registered
 
             var anim = root.AddComponent<CharacterAnimator>();
             anim.sprites = sprites; anim.body = body; anim.agent = agent;
@@ -145,8 +146,8 @@ namespace BotanicalGarden.EditorTools
             if (customer)
             {
                 var ai = root.AddComponent<CustomerAI>();
-                var bubble = SpriteGO(root.transform, "Bubble", Single(PhBubble), new Vector2(0, 2.45f), 50);
-                bubble.transform.localScale = Vector3.one * 1.1f;
+                var bubble = SpriteGO(root.transform, "Bubble", Single(PhBubble), new Vector2(0.55f, 2.25f), 50);
+                bubble.transform.localScale = Vector3.one * 0.62f;
                 var icon = SpriteGO(bubble.transform, "Icon", null, new Vector2(0, 0.17f), 51);
                 icon.transform.localScale = Vector3.one * 0.45f;
                 ai.bubble = bubble; ai.bubbleIcon = icon;
@@ -205,8 +206,12 @@ namespace BotanicalGarden.EditorTools
         static void BuildGreenhouse(GameObject playerPrefab, GameObject customerPrefab, GameObject spotPrefab)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var bounds = new Rect(-BgW / 200f, -BgH / 200f, BgW / 100f, BgH / 100f);
-            SetupCameraAndLight(bounds, 4.7f, 3.2f, 4.7f);
+            // Camera frame (non-destructive): the provided interior artwork has a mock-up HUD painted into its
+            // top strip and left column. The camera only shows px x 215..1603, y 160..941, so that painted HUD
+            // stays outside the view without editing the image.
+            var tl = Px(215, 160); var br = Px(1603, 941);
+            var bounds = Rect.MinMaxRect(tl.x, br.y, br.x, tl.y);
+            SetupCameraAndLight(bounds, bounds.height / 2f, 2.8f, bounds.height / 2f);
 
             var bg = SpriteGO(null, "Background_GreenhouseInterior", Single(ArtInterior), Vector2.zero, 0);
             bg.sortingLayerName = "Background";
@@ -216,7 +221,7 @@ namespace BotanicalGarden.EditorTools
             // Walkable floor (traced on the provided interior artwork)
             Walkable(nav.transform, "Floor", new[]
             {
-                Px(0, 941), Px(0, 700), Px(265, 590), Px(330, 578), Px(1300, 578), Px(1545, 625),
+                Px(232, 941), Px(232, 640), Px(265, 590), Px(330, 578), Px(1300, 578), Px(1545, 625),
                 Px(1545, 790), Px(1672, 800), Px(1672, 941)
             });
 
@@ -236,9 +241,9 @@ namespace BotanicalGarden.EditorTools
             Point(pts, "Entrance", TargetPointType.Entrance, Px(840, 600));
             Point(pts, "Exit", TargetPointType.Exit, Px(840, 592));
             Point(pts, "Service_Player", TargetPointType.Service, Px(575, 625));
-            var queue = new[] { Px(590, 715), Px(650, 770), Px(700, 830) };
+            var queue = new[] { Px(570, 712), Px(635, 792), Px(695, 885) };
             for (int i = 0; i < queue.Length; i++) Point(pts, $"Queue_{i}", TargetPointType.Queue, queue[i], i);
-            var browse = new[] { Px(150, 845), Px(385, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
+            var browse = new[] { Px(275, 905), Px(455, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
             for (int i = 0; i < browse.Length; i++) Point(pts, $"Browse_{i}", TargetPointType.Browse, browse[i]);
 
             // Interactables
@@ -327,7 +332,7 @@ namespace BotanicalGarden.EditorTools
             var sd = door.AddComponent<SceneDoor>();
             sd.targetScene = GameManager.GreenhouseScene; sd.targetSpawnId = "from_garden"; sd.label = "Seraya Gir";
             sd.priority = 10; sd.standPoint = Child(door.transform, "Stand", new Vector2(1.0f, 0.2f));
-            WorldLabel(main.transform, "Seraya Gir ▸", new Vector2(0.9f, 0.9f), 0.9f);
+            WorldLabel(main.transform, "Seraya Gir", new Vector2(0.77f, 5.7f), 0.9f);
 
             // Seed shop + order board
             var shop = Building(nav.transform, "SeedShop_OrderBoard", ArtSeedShop, new Vector2(-17f, 4f));

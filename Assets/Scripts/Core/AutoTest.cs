@@ -109,7 +109,8 @@ namespace BotanicalGarden.Core
             float wait = 0f;
             var maxOffMesh = 0f;
             var seenStates = new HashSet<CustomerState>();
-            while (wait < 90f && customers.Any(c => c != null && c.State != CustomerState.WaitingForPlayer))
+            bool shot3 = false;
+            while (wait < 90f && customers.Any(c => c != null && !c.IsWaitingAtCounter))
             {
                 foreach (var c in customers.Where(c => c != null))
                 {
@@ -119,12 +120,12 @@ namespace BotanicalGarden.Core
                     else maxOffMesh = 99f;
                 }
                 wait += Time.unscaledDeltaTime;
-                if (Mathf.Abs(wait - 6f) < 0.02f) Shot("03_customers_browsing");
+                if (!shot3 && wait > 3f) { shot3 = true; Shot("03_customers_browsing"); }
                 yield return null;
             }
             Time.timeScale = 1f;
             var alive = customers.Where(c => c != null).ToList();
-            Check(alive.Count > 0 && alive.All(c => c.State == CustomerState.WaitingForPlayer), $"Customers browsed and queued at the cashier ({alive.Count} waiting, {wait:0}s)");
+            Check(alive.Count > 0 && alive.All(c => c.IsWaitingAtCounter), $"Customers browsed and queued at the cashier ({alive.Count} waiting, {wait:0}s)");
             Check(seenStates.Contains(CustomerState.Browsing) && seenStates.Contains(CustomerState.SelectingPlant), "State machine went through Browsing and SelectingPlant");
             Check(maxOffMesh < 0.2f, $"Customers stayed on the NavMesh (max offset {maxOffMesh:0.00})");
             var positions = alive.Select(c => (Vector2)c.transform.position).ToList();
@@ -169,7 +170,11 @@ namespace BotanicalGarden.Core
             bool reachAfter = gardenSpot != null && PathEndsNear(player.transform.position, gardenSpot.transform.position, 0.8f);
             Check(!reachBefore && reachAfter, $"Unlocked yard became walkable after runtime NavMesh rebake (before {reachBefore}, after {reachAfter})");
             Check(gardenSpot != null && gardenSpot.IsAvailable && PlantManager.Instance.Plant(gardenSpot.spotId, daisy), "New garden spot is usable");
+            var cam = FindAnyObjectByType<CameraFollow>();
+            if (cam && gardenSpot) { cam.target = gardenSpot.transform; cam.Snap(); }
+            yield return new WaitForSeconds(0.6f);
             Shot("05_expansion");
+            if (cam) cam.target = player.transform;
 
             // ---------- Save / Load
             int lvl = LevelManager.Instance.Level, coins = EconomyManager.Instance.Coins, inv = InventoryManager.Instance.UsedCapacity;

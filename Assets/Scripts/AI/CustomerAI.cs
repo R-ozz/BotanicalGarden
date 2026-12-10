@@ -149,6 +149,7 @@ namespace BotanicalGarden.AI
         public bool Serve()
         {
             if (_fsm.Current != CustomerState.WaitingForPlayer || _served) return false;
+            if (!Arrived()) { GameEvents.ShowToast("Müşteri kasaya geliyor..."); return false; }
             _served = true;
             _fsm.Go(CustomerState.Purchasing);
             return true;

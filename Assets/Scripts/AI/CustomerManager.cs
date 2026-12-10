@@ -85,7 +85,7 @@ namespace BotanicalGarden.AI
         {
             CustomerAI best = null;
             foreach (var c in _active)
-                if (c && c.State == CustomerState.WaitingForPlayer && (best == null || c.QueueOrder < best.QueueOrder)) best = c;
+                if (c && c.IsWaitingAtCounter && (best == null || c.QueueOrder < best.QueueOrder)) best = c;
             if (best == null) { GameEvents.ShowToast("Kasada bekleyen müşteri yok."); return; }
             best.Serve();
         }

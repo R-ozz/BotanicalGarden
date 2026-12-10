@@ -87,8 +87,9 @@ namespace BotanicalGarden.World
                 return;
             }
 
-            if (emptyPotRenderer) emptyPotRenderer.enabled = stage == GrowthStage.Seed;
-            plantRenderer.enabled = stage != GrowthStage.Seed;
+            // Planted: the potted plant artwork replaces the empty pot and grows in size with each stage.
+            if (emptyPotRenderer) emptyPotRenderer.enabled = false;
+            plantRenderer.enabled = true;
             int stageIndex = (int)stage - 1; // Seed=0, Sprout=1, Growing=2, Ready=3
             if (d.stageSprites != null && stageIndex < d.stageSprites.Length && d.stageSprites[stageIndex] != null)
             {
@@ -99,7 +100,7 @@ namespace BotanicalGarden.World
             {
                 // PLACEHOLDER growth visual: mature artwork shown smaller until stage sprites are provided.
                 plantRenderer.sprite = d.matureSprite;
-                float s = stage == GrowthStage.Sprout ? 0.45f : stage == GrowthStage.Growing ? 0.75f : 1f;
+                float s = stage == GrowthStage.Seed ? 0.4f : stage == GrowthStage.Sprout ? 0.6f : stage == GrowthStage.Growing ? 0.8f : 1f;
                 plantRenderer.transform.localScale = Vector3.one * matureScale * s;
             }
             bool wilted = _state.health < GameDatabase.Instance.economy.wiltThreshold;
