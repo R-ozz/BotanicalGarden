@@ -1,8 +1,30 @@
-# Botanical Garden – Unity MVP
+# BOTONİKA – Botanik Bahçe ve Sera Oyunu
 
-Cozy 2D izometrik botanik mağaza + sera yönetim oyunu (mobil öncelikli, PC'de test edilebilir).
+Cozy 2D izometrik botanik mağaza + sera yönetim oyunu. Bitki yetiştir, seranı kendin döşe, müşterilere sat, siparişleri tamamla ve bahçeni seviye seviye büyüt. Unity 6 ile geliştirildi, mobil öncelikli ama PC'de oynanabilir.
 
-- **Unity sürümü:** 6000.4.8f1 (referans repo `Puppilica-Unity-ile-Oyun-Gelistirme` ile aynı)
+Geliştiren: **[R-ozz](https://github.com/R-ozz)**
+
+## İndir ve oyna (Windows)
+
+1. Bu sayfanın sağındaki **Releases** bölümünden en son `BOTONİKA.zip` dosyasını indir (ya da Unity'de kendin derle, bkz. [2. Windows .exe](#2-windows-exe)).
+2. Zip'i bir klasöre çıkar. Klasördeki tüm dosyalar gerekli, sadece exe'yi kopyalama.
+3. `BotanicalGarden.exe` dosyasını çalıştır. Windows "bilgisayarınız korundu" uyarısı verirse **Ek bilgi → Yine de çalıştır**.
+
+## Öne çıkan özellikler
+
+- **Kayan büyük harita:** Başlangıç bahçesi, harita üzerine çizili gerçek oyun arayüzü (seviye/XP, coin, elmas, siparişler, mağaza, çanta, inşa, katalog).
+- **48 bitki:** Tohum ek, sula, büyüt, hasat et. Bitkiler seviye 1'den 18'e kadar açılır; ışık, su ve toprak ihtiyaçları var.
+- **Sera döşeme:** Saksı, raf, tezgah ve dekorları ızgaraya yerleştir; yeşil/kırmızı önizleme, taşı / döndür / kaldır. Sera kapasitesi seviyeyle artar.
+- **Akıllı müşteriler:** NavMesh ile seraya girip rafları gezen, ürün seçip kasada sıraya giren müşteriler. Bazıları oyuncunun yanına gelip soru sorar; diyalogla satış yapılır, stokta olmayan ürün yerine başka ürün önerilebilir.
+- **Siparişler, seviyeler ve mekanlar:** Sipariş panosundan teslimat, coin + XP ile seviye atlama, 11 yeni mekan (Tohum Dükkanı, Açık Yetiştirme Bahçesi, Kompost Alanı … Egzotik Sera), her birinin küçük bir bonusu.
+- **Aletler:** Eldiven, püskürtücü, budama makası gibi gerçek etkisi olan aletler.
+- **Otomatik kayıt:** İlerleme düzenli aralıklarla ve çıkışta kaydedilir.
+
+Nasıl oynanacağı için [3. Nasıl oynanır](#3-nasıl-oynanır), geliştirme sürecinde öğrenilenler için [Docs/OGRENME_NOTLARI.md](Docs/OGRENME_NOTLARI.md).
+
+## Teknik bilgiler
+
+- **Unity sürümü:** 6000.4.8f1
 - **Paketler:** URP 17.4.0 (2D Renderer), Input System 1.19.0, UGUI 2.0.0, 2D Sprite/Tilemap, **NavMeshPlus** (proje içinde `Packages/com.h8man.2d.navmeshplus`, MIT, commit `d615919`)
 - **Sahneler:** `Assets/Scenes/Garden.unity` (ana bahçe), `Assets/Scenes/Greenhouse.unity` (sera iç mekânı)
 
@@ -25,7 +47,7 @@ Komut satırından (Windows, hepsi + exe):
 
 ## 2. Windows .exe
 
-Menü: **Botanical Garden → 2. Build Windows (x86_64)** → `Builds/Windows/BotanicalGarden.exe` (+ `BotanicalGarden_Data/`, `UnityPlayer.dll` …). Klasörün tamamı gerekir. 1600×900 pencere, yeniden boyutlandırılabilir.
+Menü: **Botanical Garden → 2. Build Windows (x86_64)** → `Builds/Windows/BotanicalGarden.exe` (+ `BotanicalGarden_Data/`, `UnityPlayer.dll` …). Klasörün tamamı gerekir. Paylaşırken `BotanicalGarden_BurstDebugInformation_DoNotShip` klasörünü dışarıda bırakıp geri kalanını zip'le. 1600×900 pencere, yeniden boyutlandırılabilir.
 Development build olarak alınır; NavMesh/müşteri teşhis logları `%USERPROFILE%\AppData\LocalLow\Bobo\BotanicalGarden\Player.log` içine yazılır.
 
 ## 3. Nasıl oynanır
@@ -105,7 +127,7 @@ Başlangıç 60 coin + 4 papatya + 2 gül tohumu. Sulama 1 coin. Seviye XP: 30 /
 - **Aletler:** Tools.png ikonları bitki eylemlerinde (sula, hasat, tara, ilaçla, saksı, gübre) ve mağazada; Eldiven, Püskürtücü ve Budama Makası gerçek etki verir.
 - **Mekanlar:** 11 mekan görseli mağazanın *Mekanlar* sekmesinde; seviye gelince satın alınır ve haritadaki yerinde belirir (Lv2 Tohum Dükkanı … Lv20 Egzotik Sera). Her birinin küçük bir bonusu var (büyüme, bahşiş, XP, tohum).
 
-## 9. Sera yerleştirme, sabit kasa ve müşteri diyaloğu (yeni)
+## 9. Sera yerleştirme, sabit kasa ve müşteri diyaloğu
 
 Ayrıntılı ve öğretici anlatım (her tekniğin hocanın hangi örneğinden geldiği): **[Docs/OGRENME_NOTLARI.md](Docs/OGRENME_NOTLARI.md)**
 
