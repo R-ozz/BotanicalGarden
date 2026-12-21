@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c1a18c749664134e845979b4f4d5776, type: 3}
+  m_Name: Expansion_repot_station
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.ExpansionData
+  id: repot_station
+  displayName: "Saks\u0131 De\u011Fi\u015Fimi ve Toprak \u0130stasyonu"
+  requiredLevel: 3
+  coinCost: 150
+  requiredMaterials: []
+  description: "Sol parsele kurulur. Toprak ve saks\u0131 burada; bitkiler %5 h\u0131zl\u0131
+    b\xFCy\xFCr."
+  art: {fileID: 21300000, guid: 2469f385161d50d45aea9ce705ecd41e, type: 3}
+  growthBonus: 0.05
+  tipBonus: 0
+  xpBonus: 0
+  seedReturnBonus: 0

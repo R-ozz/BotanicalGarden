@@ -1,0 +1,1236 @@
+fileFormatVersion: 2
+guid: 63cc519b8a4d8214fb50de340a5d3156
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6504432017814837015
+    second: Character5_Walk_0
+  - first:
+      213: 1300166005577559532
+    second: Character5_Walk_1
+  - first:
+      213: -8100825880745166948
+    second: Character5_Walk_2
+  - first:
+      213: 1423725077650991621
+    second: Character5_Walk_3
+  - first:
+      213: 6626180398404678044
+    second: Character5_Walk_4
+  - first:
+      213: -4259904225294632644
+    second: Character5_Walk_5
+  - first:
+      213: -4036020117896601285
+    second: Character5_Walk_6
+  - first:
+      213: 1791642331082988502
+    second: Character5_Walk_7
+  - first:
+      213: 7642541723316433344
+    second: Character5_Walk_8
+  - first:
+      213: 7058929914327233571
+    second: Character5_Walk_9
+  - first:
+      213: 1761145346913898075
+    second: Character5_Walk_10
+  - first:
+      213: 1295245783839512089
+    second: Character5_Walk_11
+  - first:
+      213: -2250050434669451845
+    second: Character5_Walk_12
+  - first:
+      213: -5385449500867645836
+    second: Character5_Walk_13
+  - first:
+      213: 4762850488760446033
+    second: Character5_Walk_14
+  - first:
+      213: -537836294716022774
+    second: Character5_Walk_15
+  - first:
+      213: 2735056216375034944
+    second: Character5_Walk_16
+  - first:
+      213: 4136681714092675238
+    second: Character5_Walk_17
+  - first:
+      213: 9114424233240131900
+    second: Character5_Walk_18
+  - first:
+      213: 2726200335734906229
+    second: Character5_Walk_19
+  - first:
+      213: 974834265266619835
+    second: Character5_Walk_20
+  - first:
+      213: 3384967097313261477
+    second: Character5_Walk_21
+  - first:
+      213: -1799384597927614183
+    second: Character5_Walk_22
+  - first:
+      213: -2572844214067904474
+    second: Character5_Walk_23
+  - first:
+      213: -3787630648331933222
+    second: Character5_Walk_24
+  - first:
+      213: -9061419949943680238
+    second: Character5_Walk_25
+  - first:
+      213: 137267109290743570
+    second: Character5_Walk_26
+  - first:
+      213: 4775052580110376484
+    second: Character5_Walk_27
+  - first:
+      213: -7202710949362567994
+    second: Character5_Walk_28
+  - first:
+      213: -247214559720210718
+    second: Character5_Walk_29
+  - first:
+      213: 5462893641562833816
+    second: Character5_Walk_30
+  - first:
+      213: 2531917956457312039
+    second: Character5_Walk_31
+  - first:
+      213: 3079947286141524484
+    second: Character5_Walk_32
+  - first:
+      213: 2966705412560443666
+    second: Character5_Walk_33
+  - first:
+      213: 732961192575731485
+    second: Character5_Walk_34
+  - first:
+      213: -4422203534988927411
+    second: Character5_Walk_35
+  - first:
+      213: -6627632417168881472
+    second: Character5_Walk_36
+  - first:
+      213: 6128555902825147736
+    second: Character5_Walk_37
+  - first:
+      213: 7429651854390711534
+    second: Character5_Walk_38
+  - first:
+      213: 5935718448218733288
+    second: Character5_Walk_39
+  - first:
+      213: 278513444824062667
+    second: Character5_Walk_40
+  - first:
+      213: -155526777837363146
+    second: Character5_Walk_41
+  - first:
+      213: -7504612996858752750
+    second: Character5_Walk_42
+  - first:
+      213: 7874839524939413922
+    second: Character5_Walk_43
+  - first:
+      213: -2894566308071158278
+    second: Character5_Walk_44
+  - first:
+      213: 4044610661279003916
+    second: Character5_Walk_45
+  - first:
+      213: 1381667588113870560
+    second: Character5_Walk_46
+  - first:
+      213: 1067807121965047481
+    second: Character5_Walk_47
+  - first:
+      213: 3544958467594209280
+    second: Character5_Walk_48
+  - first:
+      213: 1440001474627917805
+    second: Character5_Walk_49
+  - first:
+      213: -9190357973746997725
+    second: Character5_Walk_50
+  - first:
+      213: 7347067587814458367
+    second: Character5_Walk_51
+  - first:
+      213: -2534566124769709248
+    second: Character5_Walk_52
+  - first:
+      213: -1259382174789817136
+    second: Character5_Walk_53
+  - first:
+      213: 2433724921973244242
+    second: Character5_Walk_54
+  - first:
+      213: -2150892607257630814
+    second: Character5_Walk_55
+  - first:
+      213: -3222277569866944449
+    second: Character5_Walk_56
+  - first:
+      213: 3812293212319220436
+    second: Character5_Walk_57
+  - first:
+      213: -6209540365512210459
+    second: Character5_Walk_58
+  - first:
+      213: -799680704721596634
+    second: Character5_Walk_59
+  - first:
+      213: 7998450052752566889
+    second: Character5_Walk_60
+  - first:
+      213: -8330039602633332585
+    second: Character5_Walk_61
+  - first:
+      213: -2775278205566098576
+    second: Character5_Walk_62
+  - first:
+      213: -6193156201191049535
+    second: Character5_Walk_63
+  - first:
+      213: 1865948026793492639
+    second: Character5_Walk_64
+  - first:
+      213: -5563811027220059968
+    second: Character5_Walk_65
+  - first:
+      213: -7613835521950677503
+    second: Character5_Walk_66
+  - first:
+      213: -8641843409730704085
+    second: Character5_Walk_67
+  - first:
+      213: -2376487426167797276
+    second: Character5_Walk_68
+  - first:
+      213: -5029232770074786864
+    second: Character5_Walk_69
+  - first:
+      213: -2783899197577531606
+    second: Character5_Walk_70
+  - first:
+      213: -2378270151320934745
+    second: Character5_Walk_71
+  - first:
+      213: 6205197344849315529
+    second: Character5_Walk_72
+  - first:
+      213: 1423331587604840146
+    second: Character5_Walk_73
+  - first:
+      213: -4282787256288306427
+    second: Character5_Walk_74
+  - first:
+      213: -9215714665562221586
+    second: Character5_Walk_75
+  - first:
+      213: 5353484987108783915
+    second: Character5_Walk_76
+  - first:
+      213: 3110215782027807044
+    second: Character5_Walk_77
+  - first:
+      213: 4073141798712010794
+    second: Character5_Walk_78
+  - first:
+      213: 4861416994485802454
+    second: Character5_Walk_79
+  - first:
+      213: 8904711022486506391
+    second: Character5_Walk_80
+  - first:
+      213: 5100387134915700767
+    second: Character5_Walk_81
+  - first:
+      213: 6693384433063149392
+    second: Character5_Walk_82
+  - first:
+      213: -3915390898975176104
+    second: Character5_Walk_83
+  - first:
+      213: 7134046867302435807
+    second: Character5_Walk_84
+  - first:
+      213: 7046992966581962484
+    second: Character5_Walk_85
+  - first:
+      213: -6790030571453806248
+    second: Character5_Walk_86
+  - first:
+      213: -4866870943483898060
+    second: Character5_Walk_87
+  - first:
+      213: -6063488149588017920
+    second: Character5_Walk_88
+  - first:
+      213: -5858447369041059754
+    second: Character5_Walk_89
+  - first:
+      213: -3090830060241187846
+    second: Character5_Walk_90
+  - first:
+      213: -8916018307815683766
+    second: Character5_Walk_91
+  - first:
+      213: 9043923153700483880
+    second: Character5_Walk_92
+  - first:
+      213: 5775162169918224437
+    second: Character5_Walk_93
+  - first:
+      213: 1563531578443147976
+    second: Character5_Walk_94
+  - first:
+      213: 6593768101543682650
+    second: Character5_Walk_95
+  - first:
+      213: -1901428789048166554
+    second: Character5_Walk_96
+  - first:
+      213: -8036929616079400472
+    second: Character5_Walk_97
+  - first:
+      213: -974811218720077458
+    second: Character5_Walk_98
+  - first:
+      213: -5336377141401207630
+    second: Character5_Walk_99
+  - first:
+      213: -1051428679102261966
+    second: Character5_Walk_100
+  - first:
+      213: 3738036436985732966
+    second: Character5_Walk_101
+  - first:
+      213: 609512979801732421
+    second: Character5_Walk_102
+  - first:
+      213: -4249282072379376686
+    second: Character5_Walk_103
+  - first:
+      213: -6263244216240092600
+    second: Character5_Walk_104
+  - first:
+      213: 5688279982157700943
+    second: Character5_Walk_105
+  - first:
+      213: -1330617715252471567
+    second: Character5_Walk_106
+  - first:
+      213: 757253861531443754
+    second: Character5_Walk_107
+  - first:
+      213: 3204515027743483112
+    second: Character5_Walk_108
+  - first:
+      213: 2657232874959347975
+    second: Character5_Walk_109
+  - first:
+      213: 5980143394166998848
+    second: Character5_Walk_110
+  - first:
+      213: -7638150987902019610
+    second: Character5_Walk_111
+  - first:
+      213: 4442758260978716985
+    second: Character5_Walk_112
+  - first:
+      213: -7795822515180146354
+    second: Character5_Walk_113
+  - first:
+      213: 5071596107024816983
+    second: Character5_Walk_114
+  - first:
+      213: -332177697450167315
+    second: Character5_Walk_115
+  - first:
+      213: -1005014402691640023
+    second: Character5_Walk_116
+  - first:
+      213: 7396660833400645286
+    second: Character5_Walk_117
+  - first:
+      213: 6797256927855515012
+    second: Character5_Walk_118
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Character5_Walk_down_0
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94355ab859ad9be499a02a1d644208b9
+      internalID: 1782579243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_1
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a1ae97cf927e449896d01969baf1ca
+      internalID: -2023991671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_2
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d80af3830da588448977dfee3b0de869
+      internalID: 1790125662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_3
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79929539c1d6bbc41848a50303bf5e55
+      internalID: -164016209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_4
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd437637491fbf94caec3fd6a853a212
+      internalID: 1214217176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_5
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2dda4c94790feb45ae76d6ec2a9358a
+      internalID: -717506636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_6
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eae54b97a1b39764586a9fc40a8a4ee7
+      internalID: 632438600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_down_7
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 670
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a036cae1d75ae43b3ad4327f4a27aa
+      internalID: -1610569564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_0
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef8b247578be9849b56417fb7c8e850
+      internalID: -1651806584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_1
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc9cd889788735e42adf58581d53c8f0
+      internalID: 1961609813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_2
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4468f17b4ad8c4f409206ec2ecce6770
+      internalID: 895712087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_3
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab086b2439a54934e8c879675db1e2fa
+      internalID: -1845027648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_4
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c87a76f157973e949aee3860d883c89d
+      internalID: -578588116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_5
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80be0e6dbce692f41b7222e5312bb52c
+      internalID: -1258989209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_6
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de0503cd0adadc140b6a7ac21ec8002c
+      internalID: -428017477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_up_7
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 450
+        width: 103
+        height: 207
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21ea171ec4659ed4c8d1239d214a76e3
+      internalID: 1191203361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_0
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2b612233a10f4446b05688b9efb23da
+      internalID: 930678258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e502d4ff07fe164496b727a1bd10ffd
+      internalID: -1426579209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_2
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be4e49c8ca3610549af097053eeddff4
+      internalID: -474444736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_3
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e5ad482cd44f4f43a80d66f84ffdbb1
+      internalID: -421872538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_4
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a0a92bb2b23c04fa3eeabfbaa671d1
+      internalID: 1012966964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_5
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2fdad7a1b15d474998e7b0c3ebd29b2
+      internalID: -1444581572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_6
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e450fe955fe483b4ba50387424e3ba1e
+      internalID: 774769742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_left_7
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 228
+        width: 103
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052bb1694b7e32b4db775c23bbf0a4e7
+      internalID: -952776937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_0
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba3db57431441364ba9df7c545e73992
+      internalID: 541983975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807723689ec132949a4ede145a110a8d
+      internalID: 486675527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_2
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 679cdae94ba326c4c9915f4e2346b438
+      internalID: 480676716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_3
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f3d6020bf3c04344ab9873709f9e396
+      internalID: -1651217220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_4
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fcaae2169517164fb3df373083a3da3
+      internalID: -877357574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_5
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 711b57ce9fa652f4e9e5e9473d2c3cad
+      internalID: 19431418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_6
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e888ca48d31cff4ea25b958181f336c
+      internalID: 1247824983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character5_Walk_right_7
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 8
+        width: 103
+        height: 205
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddd99acc01f40e74bbab7314cf04a23e
+      internalID: -1959266893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 20774747ec174af4ba68aab3b42e8309
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Character5_Walk_down_0: 1782579243
+      Character5_Walk_down_1: -2023991671
+      Character5_Walk_down_2: 1790125662
+      Character5_Walk_down_3: -164016209
+      Character5_Walk_down_4: 1214217176
+      Character5_Walk_down_5: -717506636
+      Character5_Walk_down_6: 632438600
+      Character5_Walk_down_7: -1610569564
+      Character5_Walk_left_0: 930678258
+      Character5_Walk_left_1: -1426579209
+      Character5_Walk_left_2: -474444736
+      Character5_Walk_left_3: -421872538
+      Character5_Walk_left_4: 1012966964
+      Character5_Walk_left_5: -1444581572
+      Character5_Walk_left_6: 774769742
+      Character5_Walk_left_7: -952776937
+      Character5_Walk_right_0: 541983975
+      Character5_Walk_right_1: 486675527
+      Character5_Walk_right_2: 480676716
+      Character5_Walk_right_3: -1651217220
+      Character5_Walk_right_4: -877357574
+      Character5_Walk_right_5: 19431418
+      Character5_Walk_right_6: 1247824983
+      Character5_Walk_right_7: -1959266893
+      Character5_Walk_up_0: -1651806584
+      Character5_Walk_up_1: 1961609813
+      Character5_Walk_up_2: 895712087
+      Character5_Walk_up_3: -1845027648
+      Character5_Walk_up_4: -578588116
+      Character5_Walk_up_5: -1258989209
+      Character5_Walk_up_6: -428017477
+      Character5_Walk_up_7: 1191203361
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

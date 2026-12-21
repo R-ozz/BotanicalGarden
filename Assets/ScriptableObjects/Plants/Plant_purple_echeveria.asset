@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bf77b144e8a49478b379f1b177da4c, type: 3}
+  m_Name: Plant_purple_echeveria
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlantData
+  id: purple_echeveria
+  displayName: Mor Ekeverya
+  seedCost: 37
+  sellingPrice: 110
+  xpOnHarvest: 12
+  unlockLevel: 10
+  growingDuration: 216
+  waterRequirementSeconds: 120
+  lightPreference: 1
+  maxHealth: 100
+  harvestYield: {x: 1, y: 2}
+  seedReturnChance: 0.25
+  seedItem: {fileID: 11400000, guid: e51ee9da7b9c0744f9bf765f61cb0de4, type: 2}
+  productItem: {fileID: 11400000, guid: 0993be648695a2e43bb3620cfa946a08, type: 2}
+  matureSprite: {fileID: 965223320, guid: 7bc74efd845373a4894227845cfa60b4, type: 3}
+  stageSprites: []

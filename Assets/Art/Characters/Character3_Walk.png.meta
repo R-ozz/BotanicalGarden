@@ -1,0 +1,1002 @@
+fileFormatVersion: 2
+guid: 418c8ba38e04b3b4c9b1f22e48e06697
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4634145577855428600
+    second: Character3_Walk_0
+  - first:
+      213: 5102621056446679383
+    second: Character3_Walk_1
+  - first:
+      213: 3881061392104227468
+    second: Character3_Walk_2
+  - first:
+      213: -567786945113842684
+    second: Character3_Walk_3
+  - first:
+      213: 127443643703928292
+    second: Character3_Walk_4
+  - first:
+      213: -2361654135509951273
+    second: Character3_Walk_5
+  - first:
+      213: -3336043133677994671
+    second: Character3_Walk_6
+  - first:
+      213: 3578158853489518775
+    second: Character3_Walk_7
+  - first:
+      213: -6383353356654937994
+    second: Character3_Walk_8
+  - first:
+      213: 5472608565086031298
+    second: Character3_Walk_9
+  - first:
+      213: 5550482576786514920
+    second: Character3_Walk_10
+  - first:
+      213: 6041437655731856495
+    second: Character3_Walk_11
+  - first:
+      213: 8168880789511344734
+    second: Character3_Walk_12
+  - first:
+      213: 7682590421592342539
+    second: Character3_Walk_13
+  - first:
+      213: -6954832603698961636
+    second: Character3_Walk_14
+  - first:
+      213: 5224060301980291381
+    second: Character3_Walk_15
+  - first:
+      213: 119549397641634604
+    second: Character3_Walk_16
+  - first:
+      213: 686588384206198557
+    second: Character3_Walk_17
+  - first:
+      213: -6065766467352213474
+    second: Character3_Walk_18
+  - first:
+      213: 8411291203568453843
+    second: Character3_Walk_19
+  - first:
+      213: -1444715178067428664
+    second: Character3_Walk_20
+  - first:
+      213: -5789843960809943298
+    second: Character3_Walk_21
+  - first:
+      213: -8300978936935393726
+    second: Character3_Walk_22
+  - first:
+      213: -6653723616796744271
+    second: Character3_Walk_23
+  - first:
+      213: 921127496847613079
+    second: Character3_Walk_24
+  - first:
+      213: -399929039370458440
+    second: Character3_Walk_25
+  - first:
+      213: -2059790343520028014
+    second: Character3_Walk_26
+  - first:
+      213: -989356323337496229
+    second: Character3_Walk_27
+  - first:
+      213: -4387831156480223315
+    second: Character3_Walk_28
+  - first:
+      213: -2979866116501055464
+    second: Character3_Walk_29
+  - first:
+      213: -4721217273884215010
+    second: Character3_Walk_30
+  - first:
+      213: 6037197350866742338
+    second: Character3_Walk_31
+  - first:
+      213: -7783781936271204840
+    second: Character3_Walk_32
+  - first:
+      213: -3453160499883469205
+    second: Character3_Walk_33
+  - first:
+      213: 5403206323754568370
+    second: Character3_Walk_34
+  - first:
+      213: 4901541744112582131
+    second: Character3_Walk_35
+  - first:
+      213: -5390241683102195510
+    second: Character3_Walk_36
+  - first:
+      213: -969469530867551447
+    second: Character3_Walk_37
+  - first:
+      213: 7215196918867633034
+    second: Character3_Walk_38
+  - first:
+      213: 7846603725207670095
+    second: Character3_Walk_39
+  - first:
+      213: -3105247826502622568
+    second: Character3_Walk_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Character3_Walk_down_0
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39eb3604c5a642e449be6febc5a4e1cf
+      internalID: 168783303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_1
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 463d05fbff929d54d8422096e63f24c1
+      internalID: -909040212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_2
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d671c6735b1fb1442b0a81867e724cec
+      internalID: 1883904090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_3
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 616b9ee1ce33c2c4ba2f655e69f64457
+      internalID: -1101071934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_4
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ba79c7c41244be40b7ccc4695e3f563
+      internalID: 2029881419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_5
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc7385345750074eb3d97b606f0d9e8
+      internalID: -1457508321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_6
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76cd6cdc7cedd7b4aa4ae03dd858f140
+      internalID: -1864601613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_down_7
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 663
+        width: 109
+        height: 212
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cf236c2673eded48b04499f2e4f0e49
+      internalID: 914995483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_0
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a4876d08688b964d8124a41c98444e1
+      internalID: -47033102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_1
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6de0f86bbbadf454d98a346384d22eec
+      internalID: -840318836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_2
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cc4e005764fa44418c6b90639744f21
+      internalID: -1865047563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_3
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 847e7dc6c94ab634ebc736aa7d690a75
+      internalID: 1383445317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_4
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fcb37e72a3a2a244bd27d567f7460a1
+      internalID: 818446878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_5
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d253241a275fb4a478ba93d3c2ba9b00
+      internalID: 784078514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_6
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3191994d1b257b744b89f215dc2796bd
+      internalID: -714037119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_up_7
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 449
+        width: 108
+        height: 209
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aad4ffb102e856458ba77a1da213332
+      internalID: -1603322261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_0
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40eec24040c335441ac1d4964e75cb77
+      internalID: -995109587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a79c7c7237e6984b9f974565eabe627
+      internalID: -642315122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_2
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3d6d2d0cbcbe8249ab412104130ad82
+      internalID: 590087892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_3
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02381a65c5447624fb525dee34caa3b9
+      internalID: -816334009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_4
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d6a7fe7622b6364f93f3172ad509ed3
+      internalID: 1365714223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_5
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2953e528a7471bf479fdf4caa4c3996c
+      internalID: 1996788868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_6
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdbac4dde1ab0384098d7f87fdece03f
+      internalID: -1621001289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_left_7
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 229
+        width: 114
+        height: 214
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d63896ace0f967d4b9a29bd940198515
+      internalID: 1869635725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_0
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51df80507c944be43b6dc6e0506a4f64
+      internalID: 387533366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_1
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4b53e28522d2ac42a89ce088312da99
+      internalID: 656973911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_2
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 840527e807aceec41bef879a3c98a17b
+      internalID: 979419810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_3
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f454952fb20b5bd4e80e616b958c8390
+      internalID: 1929373376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_4
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c517f9019208844bd5defbf0bbb9d8
+      internalID: 1840562176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_5
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 901d317cac0e7cb4bb97c9d9675453f7
+      internalID: 1939204334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_6
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45fb54bab6bd17e4e87782cbb84b5310
+      internalID: 27647665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character3_Walk_right_7
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 11
+        width: 114
+        height: 211
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec1c240fcbc95e43a79de86d467d0fe
+      internalID: -822061750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1511cbe9f42722a49b00712c81b32272
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Character3_Walk_down_0: 168783303
+      Character3_Walk_down_1: -909040212
+      Character3_Walk_down_2: 1883904090
+      Character3_Walk_down_3: -1101071934
+      Character3_Walk_down_4: 2029881419
+      Character3_Walk_down_5: -1457508321
+      Character3_Walk_down_6: -1864601613
+      Character3_Walk_down_7: 914995483
+      Character3_Walk_left_0: -995109587
+      Character3_Walk_left_1: -642315122
+      Character3_Walk_left_2: 590087892
+      Character3_Walk_left_3: -816334009
+      Character3_Walk_left_4: 1365714223
+      Character3_Walk_left_5: 1996788868
+      Character3_Walk_left_6: -1621001289
+      Character3_Walk_left_7: 1869635725
+      Character3_Walk_right_0: 387533366
+      Character3_Walk_right_1: 656973911
+      Character3_Walk_right_2: 979419810
+      Character3_Walk_right_3: 1929373376
+      Character3_Walk_right_4: 1840562176
+      Character3_Walk_right_5: 1939204334
+      Character3_Walk_right_6: 27647665
+      Character3_Walk_right_7: -822061750
+      Character3_Walk_up_0: -47033102
+      Character3_Walk_up_1: -840318836
+      Character3_Walk_up_2: -1865047563
+      Character3_Walk_up_3: 1383445317
+      Character3_Walk_up_4: 818446878
+      Character3_Walk_up_5: 784078514
+      Character3_Walk_up_6: -714037119
+      Character3_Walk_up_7: -1603322261
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

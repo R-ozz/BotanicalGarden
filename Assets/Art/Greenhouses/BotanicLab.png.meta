@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: e31d75b01325dc14b8f3ed5fdf853dd6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4371028598440758269
+    second: BotanicLab_0
+  - first:
+      213: 5319871791859413980
+    second: BotanicLab_1
+  - first:
+      213: -5623041777338165918
+    second: BotanicLab_2
+  - first:
+      213: 1068631599783680176
+    second: BotanicLab_3
+  - first:
+      213: 5088675031459905304
+    second: BotanicLab_4
+  - first:
+      213: 8349693524355919048
+    second: BotanicLab_5
+  - first:
+      213: 2000520830045559187
+    second: BotanicLab_6
+  - first:
+      213: -7336856051753896627
+    second: BotanicLab_7
+  - first:
+      213: -164696708740581041
+    second: BotanicLab_8
+  - first:
+      213: 8837155878361606678
+    second: BotanicLab_9
+  - first:
+      213: -6892561196485132698
+    second: BotanicLab_10
+  - first:
+      213: -4382969732986489433
+    second: BotanicLab_11
+  - first:
+      213: -8790734351001092716
+    second: BotanicLab_12
+  - first:
+      213: -6265256315720629790
+    second: BotanicLab_13
+  - first:
+      213: -774989494642286901
+    second: BotanicLab_14
+  - first:
+      213: 1600826444183756662
+    second: BotanicLab_15
+  - first:
+      213: -8823338716895213103
+    second: BotanicLab_16
+  - first:
+      213: 1808393454093851257
+    second: BotanicLab_17
+  - first:
+      213: 7592048175228808792
+    second: BotanicLab_18
+  - first:
+      213: 1662668008482105882
+    second: BotanicLab_19
+  - first:
+      213: -2224747839073894218
+    second: BotanicLab_20
+  - first:
+      213: 4991464565013160379
+    second: BotanicLab_21
+  - first:
+      213: 7551158728234625465
+    second: BotanicLab_22
+  - first:
+      213: -7184052219773275865
+    second: BotanicLab_23
+  - first:
+      213: -3278177142481034112
+    second: BotanicLab_24
+  - first:
+      213: 5545715841542610457
+    second: BotanicLab_25
+  - first:
+      213: -3856841798244235975
+    second: BotanicLab_26
+  - first:
+      213: 5285642467682121725
+    second: BotanicLab_27
+  - first:
+      213: -5703849284750275653
+    second: BotanicLab_28
+  - first:
+      213: 2950889385689014883
+    second: BotanicLab_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BotanicLab_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1533
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb82210a5309ac30800000000000000
+      internalID: 4371028598440758269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_1
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 960
+        width: 39
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3b664753bf3d940800000000000000
+      internalID: 5319871791859413980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_2
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 991
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265d390bb41f6f1b0800000000000000
+      internalID: -5623041777338165918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_3
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 869
+        width: 56
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b81dd437ca84de00800000000000000
+      internalID: 1068631599783680176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_4
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 751
+        width: 66
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f319beafa9e9640800000000000000
+      internalID: 5088675031459905304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_5
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 817
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc2d96950210e370800000000000000
+      internalID: 8349693524355919048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_6
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 785
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39992a0881743cb10800000000000000
+      internalID: 2000520830045559187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_7
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 734
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45b8031b404e2a90800000000000000
+      internalID: -7336856051753896627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_8
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 748
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4977db4731e6bdf0800000000000000
+      internalID: -164696708740581041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 709
+        width: 5
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61aaf7a3372e3aa70800000000000000
+      internalID: 8837155878361606678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 727
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ebcd23c14b850a0800000000000000
+      internalID: -6892561196485132698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 726
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a53d04ff309c23c0800000000000000
+      internalID: -4382969732986489433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_12
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 713
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d71cddea9010680800000000000000
+      internalID: -8790734351001092716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 693
+        width: 5
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e103ba53965d09a0800000000000000
+      internalID: -6265256315720629790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_14
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 703
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcedf23292fae35f0800000000000000
+      internalID: -774989494642286901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_15
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 599
+        width: 42
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67fdf906b27473610800000000000000
+      internalID: 1600826444183756662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_16
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 626
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9828e5f243d8580800000000000000
+      internalID: -8823338716895213103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_17
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 633
+        width: 21
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ad765e344b81910800000000000000
+      internalID: 1808393454093851257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_18
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 583
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e6a2a479f5c5960800000000000000
+      internalID: 7592048175228808792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 548
+        width: 5
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a6bf89ebbf21710800000000000000
+      internalID: 1662668008482105882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_20
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 535
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b0ce29a0ab1021e0800000000000000
+      internalID: -2224747839073894218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_21
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 486
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb12f82739e354540800000000000000
+      internalID: 4991464565013160379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_22
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 481
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9e3070bda1bc860800000000000000
+      internalID: 7551158728234625465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_23
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 369
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721be80a19e1d4c90800000000000000
+      internalID: -7184052219773275865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_24
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 367
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084ec97e1439182d0800000000000000
+      internalID: -3278177142481034112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_25
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 133
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e5768ec2756fc40800000000000000
+      internalID: 5545715841542610457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_26
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 65
+        width: 48
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93506c4a1deb97ac0800000000000000
+      internalID: -3856841798244235975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_27
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df779efd1df5a5940800000000000000
+      internalID: 5285642467682121725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_28
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb081abb4bd7d0b0800000000000000
+      internalID: -5703849284750275653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotanicLab_29
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 39
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362e675034aa3f820800000000000000
+      internalID: 2950889385689014883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BotanicLab_0: 4371028598440758269
+      BotanicLab_1: 5319871791859413980
+      BotanicLab_10: -6892561196485132698
+      BotanicLab_11: -4382969732986489433
+      BotanicLab_12: -8790734351001092716
+      BotanicLab_13: -6265256315720629790
+      BotanicLab_14: -774989494642286901
+      BotanicLab_15: 1600826444183756662
+      BotanicLab_16: -8823338716895213103
+      BotanicLab_17: 1808393454093851257
+      BotanicLab_18: 7592048175228808792
+      BotanicLab_19: 1662668008482105882
+      BotanicLab_2: -5623041777338165918
+      BotanicLab_20: -2224747839073894218
+      BotanicLab_21: 4991464565013160379
+      BotanicLab_22: 7551158728234625465
+      BotanicLab_23: -7184052219773275865
+      BotanicLab_24: -3278177142481034112
+      BotanicLab_25: 5545715841542610457
+      BotanicLab_26: -3856841798244235975
+      BotanicLab_27: 5285642467682121725
+      BotanicLab_28: -5703849284750275653
+      BotanicLab_29: 2950889385689014883
+      BotanicLab_3: 1068631599783680176
+      BotanicLab_4: 5088675031459905304
+      BotanicLab_5: 8349693524355919048
+      BotanicLab_6: 2000520830045559187
+      BotanicLab_7: -7336856051753896627
+      BotanicLab_8: -164696708740581041
+      BotanicLab_9: 8837155878361606678
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

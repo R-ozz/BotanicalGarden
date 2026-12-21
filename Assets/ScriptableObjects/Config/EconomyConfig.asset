@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39f14e599cbf4cc4489c368172de1c7c, type: 3}
+  m_Name: EconomyConfig
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.EconomyConfig
+  startCoins: 60
+  startGems: 10
+  inventoryCapacity: 60
+  wateringCost: 1
+  dryHealthLossPerSecond: 1.5
+  healthRegenPerSecond: 2
+  pestChancePerMinute: 0.12
+  pestsFromLevel: 2
+  pestHealthLossPerSecond: 0.8
+  soilLossPerHarvest: 0.34
+  soilSystemLevel: 3
+  wiltThreshold: 30
+  customerSpawnInterval: {x: 35, y: 55}
+  maxCustomers: 3
+  customerPatience: 75
+  customerTipMax: 0.2
+  xpPerCustomerSale: 2
+  activeOrderSlots: 3
+  orderRewardMultiplier: 1.5
+  orderXpPerItem: 3
+  orderRefreshSeconds: 20
+  compostInputProducts: 2
+  compostXp: 4
+  levelXp: 000000001e0000005a000000be0000004a01000008020000f80200001a040000780500001c07000010090000540b0000f20d0000f4100000641400004c180000b61c0000ac21000038270000642d000058340000
+  levelUpGemReward: 2

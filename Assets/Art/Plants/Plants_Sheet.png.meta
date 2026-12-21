@@ -1,0 +1,1256 @@
+fileFormatVersion: 2
+guid: 7bc74efd845373a4894227845cfa60b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7618812962130924780
+    second: Plants_Sheet_0
+  - first:
+      213: 7952452922462649828
+    second: Plants_Sheet_1
+  - first:
+      213: 7700701998249028335
+    second: Plants_Sheet_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 846
+        width: 169
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ad82eeeb9a0cf0428510746307bd4d4
+      internalID: -1019258415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 844
+        width: 166
+        height: 158
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b964192dd4612324990d6b0bc1fcfea1
+      internalID: -970891045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c2
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 848
+        width: 147
+        height: 154
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad4e80a310a8e7448773482957e4154
+      internalID: 490066970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c3
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 846
+        width: 170
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe5a5975b4347954fb72d596434766ca
+      internalID: 2014564120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c4
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 847
+        width: 157
+        height: 154
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bb53ceb62f62224380d202c26ee1bdd
+      internalID: 407435434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c5
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 846
+        width: 150
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a945afa6e99e5f344a244070be34e811
+      internalID: -896822826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c6
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 846
+        width: 140
+        height: 158
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd26e9afae9960147b4e650b71e79e32
+      internalID: -45284106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r0_c7
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 846
+        width: 121
+        height: 158
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b602ddb707ffae34caed77c591b7960f
+      internalID: -1538973777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 680
+        width: 188
+        height: 151
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f160810b85b617f4997e916b47c46ab7
+      internalID: -790283574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c1
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 676
+        width: 183
+        height: 156
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6ce5daabf2aff7459142ebc58b5d009
+      internalID: -1032039354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c2
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 678
+        width: 159
+        height: 161
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d7871b513efebd41b934c03921c73ed
+      internalID: -1252166556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c3
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 681
+        width: 156
+        height: 152
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faa24e5db62448a4c865a1123b5ddb10
+      internalID: 527849711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c4
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 680
+        width: 156
+        height: 153
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a38d097e938514eb338f8a1bec4257
+      internalID: 265362298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c5
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 682
+        width: 153
+        height: 149
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64153dfdb86d8c0409667add720ecf2d
+      internalID: -1878451869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c6
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 680
+        width: 147
+        height: 152
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3943b7dead972f47ac6dc5257aba4bd
+      internalID: 1657221172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r1_c7
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 679
+        width: 144
+        height: 155
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f57bca46665411240be4ac5553a4b014
+      internalID: -1961152187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 525
+        width: 165
+        height: 145
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a72a24e1e22e5b54ba2ebb7aacd0e5a6
+      internalID: 1388997082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c1
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 524
+        width: 162
+        height: 142
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07f3de37710984142ba252f6d2ff9c3f
+      internalID: 270057890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 525
+        width: 147
+        height: 144
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e42d88469037a64c907af19ac1a4987
+      internalID: -536789884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c3
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 527
+        width: 150
+        height: 143
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7daeec687628bd7499138009a283bad9
+      internalID: 1480570761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c4
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 531
+        width: 140
+        height: 131
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee6c5f624eaa7a14588528df2352dbd9
+      internalID: -1821672870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c5
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 526
+        width: 156
+        height: 145
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dba89e2145074a48a0100864d647d6a
+      internalID: 1194045983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c6
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 529
+        width: 124
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7e25bc92b601e844a85f35f88e834f9
+      internalID: 1717338397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r2_c7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 527
+        width: 146
+        height: 137
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac3528848661d7246bf90e0c39e68831
+      internalID: 965223320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 341
+        width: 181
+        height: 174
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a7f0d904faa32e4393d8d49313e26f3
+      internalID: 1464285637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c1
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 342
+        width: 174
+        height: 166
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c5f60935f8e7d4f96546b2e028f790
+      internalID: -1538810830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c2
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 342
+        width: 188
+        height: 174
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16cf6b4565600b4449ad0ef5e3f900e1
+      internalID: 100795497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c3
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 345
+        width: 140
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8210205142c65e54a932a3a9d86e50ff
+      internalID: 442443354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c4
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 343
+        width: 153
+        height: 172
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc3e5cac4860af4db289d2a13266bf7
+      internalID: 78379731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c5
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 342
+        width: 177
+        height: 169
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca7a32130cf98fe45b2a52e6e30d8233
+      internalID: -702628822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c6
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 343
+        width: 157
+        height: 167
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fde49bc22678d40b499a521683d26f
+      internalID: -1143033025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r3_c7
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 345
+        width: 156
+        height: 167
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35db9fcb51b66b044a4f0ea14e62513e
+      internalID: -757578932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c0
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 191
+        width: 148
+        height: 143
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f1373a4de94865499f5f279bdf0e40a
+      internalID: -360012679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 194
+        width: 140
+        height: 139
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52990ed78f599b4458a3dd3a191013dc
+      internalID: -1179078140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c2
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 192
+        width: 136
+        height: 140
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20667ed7a5440a34ba8424dc3b6b71c8
+      internalID: 689364937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c3
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 194
+        width: 143
+        height: 139
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 953b57e907ac4e047ba07ab554fe5a09
+      internalID: 989078979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 196
+        width: 146
+        height: 137
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 267d7a430bd709c469904760c4de2575
+      internalID: -1714508800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c5
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 195
+        width: 146
+        height: 136
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47dab4ecf82243248be34acc009092a4
+      internalID: -1204295414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c6
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 196
+        width: 148
+        height: 133
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e1f3bb242475941903b85e8cc25673
+      internalID: -1755497943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r4_c7
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 196
+        width: 146
+        height: 139
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e386b88e9b4a0d4798f8b6fd98ca8d3
+      internalID: 1102433477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 22
+        width: 191
+        height: 162
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03ff80d062c83a84081075ab4114cdc1
+      internalID: -854469893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c1
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 20
+        width: 162
+        height: 162
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac0d1bd441c920349a3ecb4abf552f5a
+      internalID: 1314086508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c2
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 20
+        width: 170
+        height: 163
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b720463e78f45d8469eee00196e5b596
+      internalID: 476331895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c3
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 21
+        width: 182
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fff310ad3637324d8a43bdb4d6cf87b
+      internalID: 1465363358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c4
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 21
+        width: 139
+        height: 162
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d42b113d4b5cb1458566dcd1eaad9be
+      internalID: 556274963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c5
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 19
+        width: 174
+        height: 164
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f124417442b80854fb421bdfd606fbf2
+      internalID: -41159225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c6
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 23
+        width: 109
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b9da05ef23cb774f81d86f894710044
+      internalID: 1150040102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plants_Sheet_r5_c7
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 20
+        width: 152
+        height: 164
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e30312968fcb648a6ba1b65df240cb
+      internalID: -1064842748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6530a45e8b33e9647b30d840b229d3e1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Plants_Sheet_r0_c0: -1019258415
+      Plants_Sheet_r0_c1: -970891045
+      Plants_Sheet_r0_c2: 490066970
+      Plants_Sheet_r0_c3: 2014564120
+      Plants_Sheet_r0_c4: 407435434
+      Plants_Sheet_r0_c5: -896822826
+      Plants_Sheet_r0_c6: -45284106
+      Plants_Sheet_r0_c7: -1538973777
+      Plants_Sheet_r1_c0: -790283574
+      Plants_Sheet_r1_c1: -1032039354
+      Plants_Sheet_r1_c2: -1252166556
+      Plants_Sheet_r1_c3: 527849711
+      Plants_Sheet_r1_c4: 265362298
+      Plants_Sheet_r1_c5: -1878451869
+      Plants_Sheet_r1_c6: 1657221172
+      Plants_Sheet_r1_c7: -1961152187
+      Plants_Sheet_r2_c0: 1388997082
+      Plants_Sheet_r2_c1: 270057890
+      Plants_Sheet_r2_c2: -536789884
+      Plants_Sheet_r2_c3: 1480570761
+      Plants_Sheet_r2_c4: -1821672870
+      Plants_Sheet_r2_c5: 1194045983
+      Plants_Sheet_r2_c6: 1717338397
+      Plants_Sheet_r2_c7: 965223320
+      Plants_Sheet_r3_c0: 1464285637
+      Plants_Sheet_r3_c1: -1538810830
+      Plants_Sheet_r3_c2: 100795497
+      Plants_Sheet_r3_c3: 442443354
+      Plants_Sheet_r3_c4: 78379731
+      Plants_Sheet_r3_c5: -702628822
+      Plants_Sheet_r3_c6: -1143033025
+      Plants_Sheet_r3_c7: -757578932
+      Plants_Sheet_r4_c0: -360012679
+      Plants_Sheet_r4_c1: -1179078140
+      Plants_Sheet_r4_c2: 689364937
+      Plants_Sheet_r4_c3: 989078979
+      Plants_Sheet_r4_c4: -1714508800
+      Plants_Sheet_r4_c5: -1204295414
+      Plants_Sheet_r4_c6: -1755497943
+      Plants_Sheet_r4_c7: 1102433477
+      Plants_Sheet_r5_c0: -854469893
+      Plants_Sheet_r5_c1: 1314086508
+      Plants_Sheet_r5_c2: 476331895
+      Plants_Sheet_r5_c3: 1465363358
+      Plants_Sheet_r5_c4: 556274963
+      Plants_Sheet_r5_c5: -41159225
+      Plants_Sheet_r5_c6: 1150040102
+      Plants_Sheet_r5_c7: -1064842748
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

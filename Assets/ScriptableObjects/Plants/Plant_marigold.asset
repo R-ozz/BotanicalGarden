@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bf77b144e8a49478b379f1b177da4c, type: 3}
+  m_Name: Plant_marigold
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlantData
+  id: marigold
+  displayName: "Kadife \xC7i\xE7e\u011Fi"
+  seedCost: 5
+  sellingPrice: 21
+  xpOnHarvest: 4
+  unlockLevel: 2
+  growingDuration: 54
+  waterRequirementSeconds: 40
+  lightPreference: 2
+  maxHealth: 100
+  harvestYield: {x: 1, y: 2}
+  seedReturnChance: 0.25
+  seedItem: {fileID: 11400000, guid: 6e6513cde4560f34ead2d032ce99eff1, type: 2}
+  productItem: {fileID: 11400000, guid: 1645b632e37f0b044aa769db932fc05f, type: 2}
+  matureSprite: {fileID: 527849711, guid: 7bc74efd845373a4894227845cfa60b4, type: 3}
+  stageSprites: []

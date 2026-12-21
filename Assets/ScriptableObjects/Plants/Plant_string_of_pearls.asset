@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bf77b144e8a49478b379f1b177da4c, type: 3}
+  m_Name: Plant_string_of_pearls
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlantData
+  id: string_of_pearls
+  displayName: "\u0130nci Dizisi"
+  seedCost: 23
+  sellingPrice: 73
+  xpOnHarvest: 10
+  unlockLevel: 8
+  growingDuration: 179
+  waterRequirementSeconds: 120
+  lightPreference: 1
+  maxHealth: 100
+  harvestYield: {x: 1, y: 2}
+  seedReturnChance: 0.25
+  seedItem: {fileID: 11400000, guid: 297faa9a63d9e994f8181e881fd753c6, type: 2}
+  productItem: {fileID: 11400000, guid: 7240ca868a1d9714c856fa04dcb10b3b, type: 2}
+  matureSprite: {fileID: -1821672870, guid: 7bc74efd845373a4894227845cfa60b4, type: 3}
+  stageSprites: []

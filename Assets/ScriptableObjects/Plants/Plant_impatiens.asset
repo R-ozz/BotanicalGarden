@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bf77b144e8a49478b379f1b177da4c, type: 3}
+  m_Name: Plant_impatiens
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlantData
+  id: impatiens
+  displayName: "Cam G\xFCzeli"
+  seedCost: 8
+  sellingPrice: 31
+  xpOnHarvest: 6
+  unlockLevel: 4
+  growingDuration: 82
+  waterRequirementSeconds: 40
+  lightPreference: 2
+  maxHealth: 100
+  harvestYield: {x: 1, y: 2}
+  seedReturnChance: 0.25
+  seedItem: {fileID: 11400000, guid: 05147a88466e20e458734f2f82b1384b, type: 2}
+  productItem: {fileID: 11400000, guid: fa5b34d43476c4344888e5b4373a9eb8, type: 2}
+  matureSprite: {fileID: 1657221172, guid: 7bc74efd845373a4894227845cfa60b4, type: 3}
+  stageSprites: []

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d99661f51591ea9449a04df8a01ef146, type: 3}
+  m_Name: Chars_Character3
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.CharacterSpriteSet
+  down:
+  - {fileID: 168783303, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -909040212, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1883904090, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -1101071934, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 2029881419, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -1457508321, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -1864601613, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 914995483, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  up:
+  - {fileID: -47033102, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -840318836, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -1865047563, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1383445317, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 818446878, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 784078514, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -714037119, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -1603322261, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  left:
+  - {fileID: 387533366, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 656973911, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 979419810, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1929373376, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1840562176, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1939204334, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 27647665, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -822061750, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  right:
+  - {fileID: -995109587, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -642315122, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 590087892, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -816334009, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1365714223, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1996788868, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: -1621001289, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  - {fileID: 1869635725, guid: 418c8ba38e04b3b4c9b1f22e48e06697, type: 3}
+  framesPerSecond: 10

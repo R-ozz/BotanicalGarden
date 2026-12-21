@@ -4,6 +4,12 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Garden.unity
+    guid: e69ac9d15e0199d4aa1300dc7f2041f1
+  - enabled: 1
+    path: Assets/Scenes/Greenhouse.unity
+    guid: 02b6d725294504c4689910df29253f5c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
