@@ -49,9 +49,10 @@ namespace BotanicalGarden.World
 
         void Start() { Bind(); }
 
-        void Bind()
+        /// <summary>Saksıyı PlantManager durumuna bağlar. Yerleştirilen objeler spotId verdikten sonra tekrar çağırabilir.</summary>
+        public void Bind()
         {
-            if (PlantManager.Instance == null) return;
+            if (PlantManager.Instance == null || string.IsNullOrEmpty(spotId)) return;
             _state = PlantManager.Instance.GetOrCreate(spotId, (int)spotLight);
             _state.scene = SceneManager.GetActiveScene().name;
             _state.posX = transform.position.x; _state.posY = transform.position.y;
@@ -75,6 +76,7 @@ namespace BotanicalGarden.World
             }
             // Always re-fetch: a save load replaces the state objects.
             _state = PlantManager.Instance.GetOrCreate(spotId, (int)spotLight);
+            if (_state == null) return;
 
             var d = Data;
             var stage = PlantManager.StageOf(_state, d);

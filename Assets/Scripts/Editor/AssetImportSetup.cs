@@ -84,6 +84,8 @@ namespace BotanicalGarden.EditorTools
                 settings.spriteMeshType = SpriteMeshType.FullRect;
                 if (file.Contains("White")) settings.spritePixelsPerUnit = 16;
                 else if (file.Contains("UIRounded")) { settings.spritePixelsPerUnit = 100; settings.spriteBorder = new Vector4(22, 22, 22, 22); }   // must go through settings: SetTextureSettings overwrites spriteBorder
+                else if (file.Contains("Furniture_")) settings.spritePixelsPerUnit = 100;   // yer tutucu mobilya: gerçek boyutunda çizildi
+                else if (file.Contains("GridCell")) { settings.spritePixelsPerUnit = 100; settings.wrapMode = TextureWrapMode.Repeat; }   // 25 px = 1 hücre (0.25), Tiled çizilir
                 else settings.spritePixelsPerUnit = 64;
                 imp.filterMode = FilterMode.Bilinear;
             }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BotanicalGarden.Data
 {
-    public enum ItemCategory { Seed, Product, Supply, Pot, Tool, Decoration, Material }
+    public enum ItemCategory { Seed, Product, Supply, Pot, Tool, Decoration, Material, Furniture }   // Furniture: yeni, sona eklendi (eski kayıtlar bozulmasın)
 
     /// <summary>Any inventory / shop item. Icons are references to the provided artwork sprites.</summary>
     [CreateAssetMenu(menuName = "Botanical Garden/Item", fileName = "Item_")]

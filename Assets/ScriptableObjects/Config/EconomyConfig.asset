@@ -29,6 +29,12 @@ MonoBehaviour:
   customerPatience: 75
   customerTipMax: 0.2
   xpPerCustomerSale: 2
+  approachPlayerChanceGreenhouse: 0.3
+  approachPlayerChanceGarden: 0.6
+  nearPlayerPatience: 25
+  xpPerHelpfulAnswer: 1
+  greenhouseBaseCapacity: 6
+  greenhouseCapacityPerLevel: 2
   activeOrderSlots: 3
   orderRewardMultiplier: 1.5
   orderXpPerItem: 3

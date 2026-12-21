@@ -33,6 +33,19 @@ namespace BotanicalGarden.Data
         public float customerPatience = 75f;
         [Range(0, 1)] public float customerTipMax = 0.2f;
         public int xpPerCustomerSale = 2;
+        [Tooltip("Serada müşterinin kasaya gitmek yerine oyuncuya gelip soru sorma şansı.")]
+        [Range(0, 1)] public float approachPlayerChanceGreenhouse = 0.3f;
+        [Tooltip("Bahçede (kasa yok) müşterinin oyuncuya gelme şansı.")]
+        [Range(0, 1)] public float approachPlayerChanceGarden = 0.6f;
+        [Tooltip("Oyuncunun yanında konuşmak için bekleme süresi (sn).")]
+        public float nearPlayerPatience = 25f;
+        public int xpPerHelpfulAnswer = 1;
+
+        [Header("Greenhouse placement")]
+        [Tooltip("Seviye 1de seraya konabilecek obje sayısı.")]
+        public int greenhouseBaseCapacity = 6;
+        [Tooltip("Her seviye atlayınca eklenen yer.")]
+        public int greenhouseCapacityPerLevel = 2;
 
         [Header("Orders")]
         public int activeOrderSlots = 3;

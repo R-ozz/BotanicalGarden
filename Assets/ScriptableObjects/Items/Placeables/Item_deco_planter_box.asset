@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a632772c3977f8440be0242a91b11f77, type: 3}
+  m_Name: Item_deco_planter_box
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlaceableData
+  id: deco_planter_box
+  displayName: "Ah\u015Fap Saks\u0131l\u0131k"
+  category: 7
+  icon: {fileID: -462970143, guid: 7e7551d811a03d44c9ccc455dfd5f21e, type: 3}
+  buyPrice: 100
+  sellPrice: 0
+  unlockLevel: 3
+  isTool: 0
+  plant: {fileID: 0}
+  description: "2 bitkilik ah\u015Fap saks\u0131l\u0131k."
+  prefab: {fileID: 2412191539873917479, guid: 3e06bfbe9c3e7de498e6d3e5da93d82b, type: 3}
+  footprint: {x: 4, y: 2}
+  plantSlots: 2
+  storageBonus: 0
+  isDecoration: 0
+  hideArtWhenPlanted: 0

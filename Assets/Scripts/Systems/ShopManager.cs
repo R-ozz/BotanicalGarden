@@ -50,7 +50,8 @@ namespace BotanicalGarden.Systems
         public float DecorationBonus()
         {
             int n = 0;
-            foreach (var kv in InventoryManager.Instance.All()) if (kv.Key.category == ItemCategory.Decoration) n += kv.Value;
+            // Artık envanterdeki değil, seraya YERLEŞTİRİLMİŞ dekorlar bahşişi artırır.
+            n = World.PlacementSystem.PlacedDecorations();
             return Mathf.Min(0.15f, n * 0.03f);
         }
 

@@ -122,15 +122,91 @@ namespace BotanicalGarden.Core
             var entrance = points.First(p => p.type == TargetPointType.Entrance);
             int reachable = points.Count(p => p != entrance && PathComplete(entrance.transform.position, p.transform.position));
             Check(reachable == points.Length - 1, $"All customer target points reachable from entrance ({reachable}/{points.Length - 1})");
+            Check(FindObjectsByType<PlantController>(FindObjectsSortMode.None).Length == 0, "New greenhouse starts empty (no pre-placed pots)");
+            Shot("02a_greenhouse_empty");
+            yield return new WaitForEndOfFrame(); yield return null;
 
-            // ---------- Plants: plant, water, grow, harvest
+            // ---------- Layered sorting (configuration checks)
+            var pg = player.GetComponent<UnityEngine.Rendering.SortingGroup>();
+            Check(pg != null && pg.sortingLayerName == SortingLayers.Characters, "Player sorts on the shared Y-sorted 'Characters' layer");
+            var counterL = GameObject.Find("Occluder_GH_CounterLeft");
+            var counterR = GameObject.Find("Occluder_GH_CounterRight");
+            Check(counterL && counterR && counterL.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName == SortingLayers.Characters,
+                  "Fixed cashier counter is a separate Y-sorted cutout (left + right part)");
+            var bgArt = GameObject.Find("Background_GreenhouseInterior_Yeni");
+            Check(bgArt && bgArt.GetComponent<SpriteRenderer>().sortingLayerName == SortingLayers.Background, "Greenhouse art is on the Background layer");
+            Check(UI.UIManager.Instance.canvas.sortingLayerName == SortingLayers.UI, "UI canvas is on the UI sorting layer");
+
+            // ---------- Placement system
             var db = GameDatabase.Instance;
+            var ps = PlacementSystem.Instance;
+            Check(ps != null, "PlacementSystem present in Greenhouse");
+            var potData = db.GetItem("place_pot_terracotta") as PlaceableData;
+            var benchData = db.GetItem("place_bench") as PlaceableData;
+            Check(potData && benchData && potData.prefab && benchData.prefab, "Placeable data + prefabs exist (pot, bench)");
+            Check(InventoryManager.Instance.Count(potData) == 2 && InventoryManager.Instance.Count(benchData) == 1, "New game gives 2 pots + 1 bench in the inventory");
+            Check(PlacementSystem.Capacity == db.economy.greenhouseBaseCapacity + db.economy.greenhouseCapacityPerLevel * (LevelManager.Instance.Level - 1),
+                  $"Greenhouse capacity follows level ({PlacementSystem.Capacity})");
+            Vector3 G(float x, float y) => entrance.transform.position + new Vector3((x - 838f) / 100f, (600f - y) / 100f, 0f);   // image px -> world
+            int potsBefore = InventoryManager.Instance.Count(potData);
+            Check(ps.BeginPlace(potData) && PlacementSystem.IsPlacing, "Inventory 'Yerleştir' starts placement mode");
+            ps.MoveGhostTo(G(838, 650));
+            Check(!ps.GhostValid, "Ghost is red in the door corridor");
+            ps.MoveGhostTo(G(300, 860));
+            Check(!ps.GhostValid, "Ghost is red in the cashier / queue area");
+            ps.MoveGhostTo(G(1150, 700));
+            Check(ps.GhostValid, "Ghost is green on free floor");
+            Shot("02b_placement_ghost");
+            yield return new WaitForEndOfFrame(); yield return null;
+            ps.Confirm();
+            Check(!PlacementSystem.IsPlacing && PlacementSystem.Used == 1 && InventoryManager.Instance.Count(potData) == potsBefore - 1, "Confirm places the pot and uses 1 from the inventory");
+            ps.BeginPlace(potData);
+            ps.MoveGhostTo(G(1150, 700));
+            Check(!ps.GhostValid, "Ghost is red on top of another object (no overlap)");
+            ps.Rotate();
+            Check(ps.Ghost != null && ps.Ghost.Flipped, "Rotate (flip) works in placement mode");
+            ps.MoveGhostTo(G(1320, 800));
+            Check(ps.GhostValid, "Second pot fits next to it");
+            ps.Confirm();
+            ps.BeginPlace(benchData);
+            ps.MoveGhostTo(G(1150, 870));
+            if (!ps.GhostValid) Debug.Log($"[AutoTest] info - bench invalid: {ps.LastReason} at {ps.Ghost.transform.position}");
+            ps.Confirm();
+            Check(PlacementSystem.Used == 3, $"Bench placed (3 objects, {PlacementSystem.Used})");
+            yield return null;
+            float rb = 0f;
+            while (NavMeshManager.Instance.IsRebaking && rb < 5f) { rb += Time.unscaledDeltaTime; yield return null; }
+            yield return new WaitForSeconds(0.3f);
+            Check(ps.PathOk(), "After placing, the door -> cashier path is still open (async NavMesh rebake)");
+            var placedBench = ps.Spawned.First(o => o.Data == benchData);
+            bool benchBlocks = NavMesh.SamplePosition(placedBench.transform.position, out var bh, 0.05f, NavMesh.AllAreas);
+            Check(!benchBlocks, "Placed bench is a NavMesh obstacle");
+            // Move + remove
+            var firstPot = ps.Spawned.First(o => o.Data == potData);
+            var oldCell = firstPot.Cell;
+            ps.BeginMove(firstPot);
+            ps.MoveGhostTo(G(1450, 860));
+            bool moveValid = ps.GhostValid;
+            ps.Confirm();
+            Check(moveValid && firstPot.Cell != oldCell && PlacementSystem.Records.Any(r => r.uid == firstPot.Uid && r.cellX == firstPot.Cell.x), "Move: pot moved and the save record updated");
+            ps.OpenObjectMenu(placedBench);
+            ps.Remove();
+            Check(PlacementSystem.Used == 2 && InventoryManager.Instance.Count(benchData) == 1, "Remove: bench back in the inventory");
+            ps.BeginPlace(benchData);
+            ps.MoveGhostTo(G(1150, 870));
+            if (!ps.GhostValid) Debug.Log($"[AutoTest] info - bench invalid: {ps.LastReason} at {ps.Ghost.transform.position}");
+            ps.Confirm();
+            yield return new WaitForSeconds(0.5f);
+            Shot("02c_placed_furniture");
+            yield return new WaitForEndOfFrame(); yield return null;
+
+            // ---------- Plants in the placed pots / bench: plant, water, grow, harvest
             var daisy = db.GetPlant("daisy");
-            var spots = FindObjectsByType<PlantController>(FindObjectsSortMode.None).OrderBy(s => s.spotId).ToArray();
-            Check(spots.Length >= 10, $"Greenhouse has plant spots ({spots.Length})");
+            var spots = FindObjectsByType<PlantController>(FindObjectsSortMode.None).Where(s => !string.IsNullOrEmpty(s.spotId)).OrderBy(s => s.spotId).ToArray();
+            Check(spots.Length == 5, $"Placed pots + bench give plant slots ({spots.Length})");
             int coins0 = EconomyManager.Instance.Coins;
             bool planted = PlantManager.Instance.Plant(spots[0].spotId, daisy);
-            Check(planted, "Plant a Daisy seed");
+            Check(planted, "Plant a Daisy seed in a placed pot");
             var st = PlantManager.Instance.Get(spots[0].spotId);
             st.waterSeconds = 0f;
             Check(PlantManager.Instance.Water(spots[0].spotId) && EconomyManager.Instance.Coins == coins0 - db.economy.wateringCost, "Watering works and costs coins");
@@ -156,26 +232,40 @@ namespace BotanicalGarden.Core
             Check(PlantManager.Instance.Harvest(spots[0].spotId), "Harvest a ready Daisy");
             Check(InventoryManager.Instance.Count(daisy.productItem) > before, "Harvest adds product to inventory");
             Check(PlantManager.Instance.Get(spots[0].spotId).IsEmpty, "Spot is empty again after harvest");
+            PlantManager.Instance.Plant(spots[1].spotId, daisy);
+            var potWithPlant = spots[1].GetComponentInParent<PlacedObject>();
+            ps.OpenObjectMenu(potWithPlant);
+            ps.Remove();
+            Check(ps.Spawned.Contains(potWithPlant), "An object with a plant in it cannot be removed");
+            ps.CancelPlacement();
 
             // Stock for customers
             InventoryManager.Instance.Add(daisy.productItem, 4);
             InventoryManager.Instance.Add(db.GetPlant("rose").productItem, 2);
 
-            // ---------- Customers (NavMesh)
+            // ---------- Customers (NavMesh + pool) -> cashier queue -> dialogue sale
             var cm = CustomerManager.Instance;
             Check(cm != null, "CustomerManager present in Greenhouse");
+            var cfg = db.economy;
+            float approachSaved = cfg.approachPlayerChanceGreenhouse;
+            cfg.approachPlayerChanceGreenhouse = 0f;   // this part tests the cashier path only
+            cm.enabled = false;   // test spawns its own customers (no timer spawns in between)
             var customers = new List<CustomerAI>();
             for (int i = 0; i < 3; i++) { customers.Add(cm.Spawn()); yield return new WaitForSeconds(0.4f); }
             yield return null;
             Check(customers.All(c => c != null && c.GetComponent<NavMeshAgent>().isOnNavMesh), "3 customers spawned on the NavMesh");
+            Check(customers.All(c => c.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName == SortingLayers.Characters),
+                  "Customers sort on the 'Characters' layer (same as player and furniture)");
+            var bubbleGroup = customers[0].bubble ? customers[0].bubble.GetComponentInParent<UnityEngine.Rendering.SortingGroup>() : null;
+            Check(bubbleGroup != null && bubbleGroup.sortAtRoot && bubbleGroup.sortingLayerName == SortingLayers.Effects, "Speech bubble sorts on the Effects layer (sortAtRoot)");
             Time.timeScale = 3f;
             float wait = 0f;
             var maxOffMesh = 0f;
             var seenStates = new HashSet<CustomerState>();
             bool shot3 = false;
-            while (wait < 90f && customers.Any(c => c != null && !c.IsWaitingAtCounter))
+            while (wait < 90f && customers.Any(c => c != null && c.isActiveAndEnabled && !c.IsWaitingAtCounter))
             {
-                foreach (var c in customers.Where(c => c != null))
+                foreach (var c in customers.Where(c => c != null && c.isActiveAndEnabled))
                 {
                     seenStates.Add(c.State);
                     if (NavMesh.SamplePosition(c.transform.position, out var hit, 2f, NavMesh.AllAreas))
@@ -187,7 +277,7 @@ namespace BotanicalGarden.Core
                 yield return null;
             }
             Time.timeScale = 1f;
-            var alive = customers.Where(c => c != null).ToList();
+            var alive = customers.Where(c => c != null && c.isActiveAndEnabled).ToList();
             Check(alive.Count > 0 && alive.All(c => c.IsWaitingAtCounter), $"Customers browsed and queued at the cashier ({alive.Count} waiting, {wait:0}s)");
             Check(seenStates.Contains(CustomerState.Browsing) && seenStates.Contains(CustomerState.SelectingPlant), "State machine went through Browsing and SelectingPlant");
             Check(maxOffMesh < 0.2f, $"Customers stayed on the NavMesh (max offset {maxOffMesh:0.00})");
@@ -198,11 +288,82 @@ namespace BotanicalGarden.Core
             Shot("04_queue");
             yield return new WaitForEndOfFrame(); yield return null;
 
+            var dlg = UI.DialogueUI.Instance;
             int coinsBeforeSales = EconomyManager.Instance.Coins;
-            foreach (var _ in alive) { cm.ServeNext(); yield return new WaitForSeconds(0.2f); }
+            int sales = 0;
+            bool sawStopped = false, cashierContext = true;
+            Time.timeScale = 3f;
+            for (int n = 0; n < alive.Count; n++)
+            {
+                float q = 0f;
+                while (q < 12f && cm.FrontOfQueue() == null) { q += Time.unscaledDeltaTime; yield return null; }
+                var front = cm.FrontOfQueue();
+                if (front == null) break;
+                q = 0f;
+                while (q < 12f && front.QueueOrder > 0) { q += Time.unscaledDeltaTime; yield return null; }   // moves up the line
+                cm.ServeNext();
+                yield return null;
+                if (dlg == null || !UI.DialogueUI.IsOpen) continue;
+                cashierContext &= dlg.Data.context == DialogueContext.Cashier;
+                sawStopped |= front.GetComponent<NavMeshAgent>().isStopped && front.State == CustomerState.Talking;
+                if (n == 0) { Time.timeScale = 1f; Shot("04b_cashier_dialogue"); yield return new WaitForEndOfFrame(); yield return null; Time.timeScale = 3f; }
+                int sell = System.Array.FindIndex(dlg.Data.options, o => o.action == DialogueAction.SellRequested);
+                dlg.PressOption(sell >= 0 ? sell : 0);
+                if (dlg.HasOffer) dlg.PressSellOffer();
+                if (dlg.ReplyText.Contains("coin")) sales++;
+                dlg.Close();
+                yield return new WaitForSeconds(0.5f);
+            }
+            Time.timeScale = 1f;
             yield return new WaitForSeconds(1.5f);
-            Check(EconomyManager.Instance.Coins > coinsBeforeSales, $"Customer sales paid coins (+{EconomyManager.Instance.Coins - coinsBeforeSales})");
+            Check(sales > 0 && EconomyManager.Instance.Coins > coinsBeforeSales, $"Cashier dialogue sales paid coins ({sales} sales, +{EconomyManager.Instance.Coins - coinsBeforeSales})");
+            Check(cashierContext, "Cashier conversations use cashier dialogue lines");
+            Check(sawStopped, "NavMesh movement pauses while talking (agent.isStopped)");
             Check(LevelManager.Instance.TotalXp > 0, $"XP earned ({LevelManager.Instance.TotalXp})");
+
+            // ---------- A customer comes up to the player (anywhere) -> same dialogue + sale system
+            cfg.approachPlayerChanceGreenhouse = 1f;
+            Time.timeScale = 3f;
+            int poolBefore = FindObjectsByType<CustomerAI>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+            var walker = cm.Spawn();
+            int poolAfter = FindObjectsByType<CustomerAI>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+            Check(poolAfter == poolBefore, $"Object pool reuses a customer that left (instances {poolBefore} -> {poolAfter})");
+            float w2 = 0f;
+            bool approached = false;
+            // Only one customer approaches the player at a time: accept whichever customer comes up.
+            CustomerAI Talker() => cm.Active.FirstOrDefault(c => c != null && c.isActiveAndEnabled && c.IsWaitingForTalk);
+            while (w2 < 40f && Talker() == null)
+            {
+                approached |= cm.Active.Any(c => c != null && c.State == CustomerState.ApproachingPlayer);
+                float before2 = w2;
+                w2 += Time.unscaledDeltaTime;
+                if ((int)(before2 / 2f) != (int)(w2 / 2f))
+                    Debug.Log($"[AutoTest] info - walker {walker.State}, distance to player {Vector2.Distance(walker.transform.position, player.transform.position):0.00}");
+                yield return null;
+            }
+            Time.timeScale = 1f;
+            cfg.approachPlayerChanceGreenhouse = approachSaved;
+            if (Talker() != null) walker = Talker();
+            Check(approached && walker.IsWaitingForTalk, $"Customer walked up to the player and waits to talk ({w2:0}s, approached={approached})");
+            Shot("04c_customer_near_player");
+            yield return new WaitForEndOfFrame(); yield return null;
+            int coinsNear = EconomyManager.Instance.Coins;
+            walker.Interact(player.GetComponent<PlayerInteraction>());   // = player taps the customer
+            yield return null;
+            Check(UI.DialogueUI.IsOpen && dlg.Data.context != DialogueContext.Cashier, "Tapping the customer opens a near-player dialogue");
+            if (UI.DialogueUI.IsOpen)
+            {
+                Shot("04d_near_player_dialogue");
+                yield return new WaitForEndOfFrame(); yield return null;
+                int pick = System.Array.FindIndex(dlg.Data.options, o => o.action == DialogueAction.SellPlant || o.action == DialogueAction.OfferAlternative);
+                dlg.PressOption(pick >= 0 ? pick : 0);
+                if (dlg.HasOffer) dlg.PressSellOffer();
+                dlg.Close();
+            }
+            yield return new WaitForSeconds(0.3f);
+            Check(EconomyManager.Instance.Coins > coinsNear, $"Near-player dialogue sold a plant (+{EconomyManager.Instance.Coins - coinsNear})");
+            Check(walker.State == CustomerState.Leaving && !walker.GetComponent<NavMeshAgent>().isStopped, "After the talk the customer resumes NavMesh movement (leaves)");
+            cm.enabled = true;
 
             // ---------- Orders
             OrderManager.Instance.Fill();
@@ -279,6 +440,7 @@ namespace BotanicalGarden.Core
 
             // ---------- Save / Load
             int lvl = LevelManager.Instance.Level, coins = EconomyManager.Instance.Coins, inv = InventoryManager.Instance.UsedCapacity;
+            int placedCount = PlacementSystem.Records.Count;
             SaveManager.Instance.Save();
             string path = Path.Combine(Application.persistentDataPath, SaveManager.FileName);
             Check(File.Exists(path), "Save file written");
@@ -290,6 +452,7 @@ namespace BotanicalGarden.Core
             Check(LevelManager.Instance.Level == lvl && EconomyManager.Instance.Coins == coins && InventoryManager.Instance.UsedCapacity == inv,
                   $"Load restores level/coins/inventory (L{LevelManager.Instance.Level} {EconomyManager.Instance.Coins}c {InventoryManager.Instance.UsedCapacity} items)");
             Check(ExpansionManager.Instance.IsUnlocked("open_garden"), "Load restores unlocked area");
+            Check(placedCount > 0 && PlacementSystem.Records.Count == placedCount, $"Load restores placed greenhouse furniture ({PlacementSystem.Records.Count}/{placedCount})");
             Check(!PlantManager.Instance.Get(gardenSpot.spotId).IsEmpty, "Load restores planted plant");
 
             _done = true;

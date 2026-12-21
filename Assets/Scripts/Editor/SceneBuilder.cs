@@ -33,7 +33,8 @@ namespace BotanicalGarden.EditorTools
         const int NotWalkable = 1;
 
         // Provided artwork
-        const string ArtInterior = "Assets/Art/UI/Backgrounds/GreenhouseInterior_Empty.png";
+        // Yeni boş sera görseli (Empty_Sera_Yeni.png, byte kopyası). Eski görsel yedek olarak duruyor: GreenhouseInterior_Empty.png
+        const string ArtInterior = "Assets/Art/UI/Backgrounds/GreenhouseInterior_Empty_Yeni.png";
         const string ArtMainGreenhouse = "Assets/Art/Greenhouses/MainGreenhouse_AnaSera.png";
         const string ArtSeedShop = "Assets/Art/Environment/Buildings/SeedShopOrderBoard.png";
         const string ArtRepot = "Assets/Art/Environment/Buildings/RepotSoilStation.png";
@@ -41,7 +42,12 @@ namespace BotanicalGarden.EditorTools
         const string ArtCompost = "Assets/Art/Environment/Buildings/CompostArea.png";
         const string ArtMap = "Assets/Art/Environment/Backgrounds/Map_Level0.png";   // byte-identical copy of the provided Map.png (reference)
         // Working copy of Map.png with its painted HUD filled with nearby forest, because the map now scrolls under the live HUD.
-        const string ArtMapNoHud = "Assets/Art/Environment/Backgrounds/WorkingCopy_Map_Level0_NoHUD.png";
+        // Yeni harita (Map_Yeni.png) çalışma kopyası: boyalı HUD alanı eski NoHUD kopyasından yamalandı. Eski kopya yedekte duruyor.
+        const string ArtMapNoHud = "Assets/Art/Environment/Backgrounds/WorkingCopy_Map_Level0_Yeni_NoHUD.png";
+        const string OccluderJson = "Assets/Art/Environment/Occluders_Yeni.json";
+        const string OccluderDir = "Assets/Art/Environment/Occluders/";
+        const string PhFurniture = "Assets/Art/Placeholders/PLACEHOLDER_Furniture_";
+        const string PhGrid = "Assets/Art/Placeholders/PLACEHOLDER_GridCell.png";
         const string MapLayout = "Assets/Art/Environment/Map_Level0_Nav.json";        // paths/obstacles traced on Map.png (pixels)
         const string HudDir = "Assets/Art/UI/HUD/";                                    // working copies cut from Map.png's HUD
 
@@ -57,6 +63,10 @@ namespace BotanicalGarden.EditorTools
         // Greenhouse background: pixel -> world (PPU 100, centred)
         const float BgW = 1672f, BgH = 941f;
         static Vector2 Px(float x, float y) => new Vector2((x - BgW / 2f) / 100f, (BgH / 2f - y) / 100f);
+        // Yeni sera görseli 1670x942 piksel: kendi merkezine göre dönüştürülür.
+        const float GhW = 1670f, GhH = 942f;
+        static Vector2 Gx(float x, float y) => new Vector2((x - GhW / 2f) / 100f, (GhH / 2f - y) / 100f);
+        static Vector2 ToScene(string scene, float x, float y) => scene == "Greenhouse" ? Gx(x, y) : Px(x, y);
 
         [MenuItem("Botanical Garden/Steps/C. Build Prefabs And Scenes")]
         public static void Run()
@@ -69,9 +79,12 @@ namespace BotanicalGarden.EditorTools
             var player = BuildCharacterPrefab("Player", db.playerSprites, false);
             var customer = BuildCharacterPrefab("Customer", db.customerSprites[0], true);
             var spot = BuildPlantSpotPrefab();
+            var popup = BuildCoinPopupPrefab();
+            BuildPlaceablePrefabs(db);
+            SetupPhysicsMatrix();
 
-            BuildGreenhouse(player, customer, spot);
-            BuildGarden(player, spot, db);
+            BuildGreenhouse(player, customer, popup);
+            BuildGarden(player, customer, popup, spot, db);
 
             EditorBuildSettings.scenes = new[]
             {
@@ -136,6 +149,7 @@ namespace BotanicalGarden.EditorTools
             for (int r = 0; r < 5; r++) for (int c = 0; c < 7; c++) tools[r * 7 + c] = DataAssetBuilder.Tool(r, c);
             ui.toolIcons = tools;
             ui.BuildUI();
+            uiGo.AddComponent<DialogueUI>();   // müşteri konuşma penceresi: kendi nested canvas'ını oyun başında kurar
 
             Directory.CreateDirectory("Assets/Resources");
             PrefabUtility.SaveAsPrefabAsset(root, "Assets/Resources/GameSystems.prefab");
@@ -145,13 +159,18 @@ namespace BotanicalGarden.EditorTools
         static GameObject BuildCharacterPrefab(string name, CharacterSpriteSet sprites, bool customer)
         {
             var root = new GameObject(name);
-            root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            root.layer = LayerMask.NameToLayer("Characters");   // fizik katmanı: yerleştirmede "birisi orada duruyor" kontrolü
+            // Kökteki Sorting Group: karakter tek parça sıralanır, pivot = ayak. Katman: Y-sıralı ortak "Characters".
+            var group = root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            group.sortingLayerName = SortingLayers.Characters;
             var body = SpriteGO(root.transform, "Body", sprites.down[0], Vector2.zero, 0);
-            if (customer)
-            {
-                var col = root.AddComponent<CapsuleCollider2D>();
-                col.isTrigger = true; col.size = new Vector2(0.9f, 1.9f); col.offset = new Vector2(0, 0.95f);
-            }
+            var col = root.AddComponent<CapsuleCollider2D>();
+            col.isTrigger = true; col.size = new Vector2(0.9f, 1.9f); col.offset = new Vector2(0, 0.95f);
+            // Hareket eden collider'a kinematic Rigidbody2D: yoksa Box2D onu "statik" sayar ve
+            // her karede yeniden kurar (hocanın fizik optimizasyonu dersindeki kural).
+            var rb = root.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            rb.interpolation = RigidbodyInterpolation2D.None;
             var agent = root.AddComponent<NavMeshAgent>();
             // Radius ~ half the body width so walking characters steer around each other instead of overlapping.
             agent.radius = 0.4f; agent.height = 1f; agent.baseOffset = 0f;
@@ -167,9 +186,16 @@ namespace BotanicalGarden.EditorTools
             if (customer)
             {
                 var ai = root.AddComponent<CustomerAI>();
-                var bubble = SpriteGO(root.transform, "Bubble", Single(PhBubble), new Vector2(0.55f, 2.25f), 50);
+                // Konuşma balonu: kendi Sorting Group'u "sortAtRoot" ile Effects katmanında çizilir,
+                // böylece önünden geçen başka bir karakterin / mobilyanın arkasında kalmaz.
+                var bubbleRoot = new GameObject("BubbleGroup");
+                bubbleRoot.transform.SetParent(root.transform, false);
+                var bubbleGroup = bubbleRoot.AddComponent<UnityEngine.Rendering.SortingGroup>();
+                bubbleGroup.sortAtRoot = true;
+                bubbleGroup.sortingLayerName = SortingLayers.Effects;
+                var bubble = SpriteGO(bubbleRoot.transform, "Bubble", Single(PhBubble), new Vector2(0.55f, 2.25f), 0);
                 bubble.transform.localScale = Vector3.one * 0.62f;
-                var icon = SpriteGO(bubble.transform, "Icon", null, new Vector2(0, 0.17f), 51);
+                var icon = SpriteGO(bubble.transform, "Icon", null, new Vector2(0, 0.17f), 1);
                 icon.transform.localScale = Vector3.one * 0.45f;
                 ai.bubble = bubble; ai.bubbleIcon = icon;
                 bubble.enabled = false; icon.enabled = false;
@@ -187,7 +213,7 @@ namespace BotanicalGarden.EditorTools
         static GameObject BuildPlantSpotPrefab()
         {
             var root = new GameObject("PlantSpot");
-            root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            root.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = SortingLayers.Characters;
             var col = root.AddComponent<CircleCollider2D>();
             col.isTrigger = true; col.radius = 0.55f; col.offset = new Vector2(0, 0.4f);
             var pc = root.AddComponent<PlantController>();
@@ -222,109 +248,327 @@ namespace BotanicalGarden.EditorTools
             return prefab;
         }
 
+        static GameObject BuildCoinPopupPrefab()
+        {
+            var root = new GameObject("CoinPopup");
+            var group = root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            group.sortingLayerName = SortingLayers.Effects;
+            var icon = SpriteGO(root.transform, "Icon", DataAssetBuilder.Tool(4, 4), new Vector2(-0.38f, 0f), 0);
+            icon.transform.localScale = Vector3.one * 0.22f;
+            var textGo = new GameObject("Text");
+            textGo.transform.SetParent(root.transform, false);
+            textGo.transform.localPosition = new Vector3(0.05f, 0f, 0f);
+            var tm = textGo.AddComponent<TextMesh>();
+            tm.text = "+0"; tm.fontSize = 64; tm.characterSize = 0.06f; tm.anchor = TextAnchor.MiddleLeft;
+            tm.fontStyle = FontStyle.Bold; tm.color = new Color(1f, 0.86f, 0.25f);
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font) { tm.font = font; textGo.GetComponent<MeshRenderer>().sharedMaterial = font.material; }
+            textGo.GetComponent<MeshRenderer>().sortingOrder = 1;
+            var popup = root.AddComponent<CoinPopup>();
+            popup.text = tm; popup.icon = icon;
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabsDir}/CoinPopup.prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>Fizik katman matrisi: sadece gerçekten birbirini kontrol etmesi gereken katmanlar çarpışır.</summary>
+        static void SetupPhysicsMatrix()
+        {
+            int placeable = LayerMask.NameToLayer("Placeable"), characters = LayerMask.NameToLayer("Characters");
+            if (placeable < 0 || characters < 0) { Debug.LogError("[Botanical] Physics layers Placeable / Characters missing."); return; }
+            // Karakterler birbirine çarpmaz (kaçınmayı NavMeshAgent yapar), mobilyalarla da fiziksel temas gerekmez:
+            // yerleştirme kontrolü OverlapBox sorgusuyla yapılır, sürekli temas hesaplanmaz.
+            Physics2D.IgnoreLayerCollision(characters, characters, true);
+            Physics2D.IgnoreLayerCollision(characters, placeable, true);
+            Physics2D.IgnoreLayerCollision(placeable, placeable, true);
+            Physics2D.queriesHitTriggers = true;   // dokunma ve yerleştirme sorguları trigger collider'ları görmeli
+        }
+
+        // ------------------------------------------------------------------ placeable furniture prefabs
+
+        /// <summary>
+        /// Saksı, raf, masa ve dekor prefab'ları. Hepsi aynı yapıda:
+        ///   kök (PlacedObject + SortingGroup "Characters", ayak hizası) -> Art (alt-orta) -> Footprint (Placeable katmanı,
+        ///   NavMesh engeli) -> SlotN (PlantController, bitki ekilebilen yer) -> BrowsePoint (müşterinin duracağı yer).
+        /// </summary>
+        static void BuildPlaceablePrefabs(GameDatabase db)
+        {
+            Directory.CreateDirectory($"{PrefabsDir}/Placeables");
+            foreach (var item in db.items)
+            {
+                if (!(item is PlaceableData data)) continue;
+                var prefab = BuildPlaceablePrefab(data);
+                data.prefab = prefab;
+                EditorUtility.SetDirty(data);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        // Yer tutucu mobilya çizimleri (PLACEHOLDER_Furniture_<id>.png) PPU 100 ile gerçek boyutunda çizildi.
+        // Bitki yuvalarının çizim üzerindeki piksel konumları (sol üst köşe orijinli):
+        static readonly Dictionary<string, Vector2[]> FurnitureSlots = new Dictionary<string, Vector2[]>
+        {
+            { "place_shelf",   new[] { new Vector2(42, 74), new Vector2(108, 74), new Vector2(42, 134), new Vector2(108, 134) } },
+            { "place_bench",   new[] { new Vector2(36, 26), new Vector2(85, 26), new Vector2(134, 26) } },
+            { "place_display", new[] { new Vector2(40, 24), new Vector2(90, 24) } },
+        };
+
+        static GameObject BuildPlaceablePrefab(PlaceableData data)
+        {
+            const float cell = PlacementCell;
+            var root = new GameObject("Placeable_" + data.id);
+            root.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = SortingLayers.Characters;
+            float fw = data.footprint.x * cell, fd = data.footprint.y * cell;
+
+            // Art: tabanı kökte (ayak hizası, ayak izinin ortası).
+            var furnitureArt = AssetDatabase.LoadAssetAtPath<Sprite>($"{PhFurniture}{data.id}.png");
+            Sprite sprite = furnitureArt ? furnitureArt : data.icon;
+            var art = SpriteGO(root.transform, "Art", sprite, Vector2.zero, 0);
+            float scale = furnitureArt ? 1f : (fw * 1.05f) / Mathf.Max(0.01f, sprite.bounds.size.x);
+            art.transform.localScale = Vector3.one * scale;
+            float baseY = -sprite.bounds.min.y * scale;
+            art.transform.localPosition = new Vector3(0f, baseY, 0f);
+            float artTop = sprite.bounds.size.y * scale;
+
+            // Tap alanı: görselin tamamı (kökte; Interactable bunu kullanır).
+            var hit = root.AddComponent<BoxCollider2D>();
+            hit.isTrigger = true;
+            hit.size = new Vector2(fw, artTop + fd * 0.5f);
+            hit.offset = new Vector2(0f, hit.size.y * 0.5f - fd * 0.5f);
+
+            // Ayak izi: çakışma kontrolü + NavMesh engeli.
+            var fpGo = new GameObject("Footprint");
+            fpGo.transform.SetParent(root.transform, false);
+            fpGo.layer = LayerMask.NameToLayer("Placeable");
+            var fp = fpGo.AddComponent<BoxCollider2D>();
+            fp.isTrigger = true; fp.size = new Vector2(fw, fd);
+            var mod = fpGo.AddComponent<NavMeshModifier>();
+            mod.overrideArea = true; mod.area = NotWalkable;
+
+            var po = root.AddComponent<PlacedObject>();
+            po.art = art; po.footprint = fp; po.interactRange = 6f;
+
+            // Bitki yuvaları
+            var slots = new List<PlantController>();
+            FurnitureSlots.TryGetValue(data.id, out var pixelSlots);
+            for (int i = 0; i < data.plantSlots; i++)
+            {
+                var slotGo = new GameObject($"Slot{i}");
+                slotGo.transform.SetParent(root.transform, false);
+                var c = slotGo.AddComponent<CircleCollider2D>();   // önce collider: Interactable [RequireComponent(Collider2D)] ister
+                c.isTrigger = true;
+                var pc = slotGo.AddComponent<PlantController>();
+                pc.priority = 10; pc.interactRange = 6f; pc.spotLight = LightPreference.Bright;
+                if (data.hideArtWhenPlanted)
+                {
+                    // Saksı: saksı görselinin kendisi "boş saksı"dır; bitki ekilince Plants.png çizimi (kendi saksısıyla) yerine geçer.
+                    slotGo.transform.localPosition = Vector3.zero;
+                    pc.emptyPotRenderer = art;
+                    pc.matureScale = 0.6f;   // eski sera saksılarıyla aynı görünür boyut
+                    c.radius = fw * 0.55f; c.offset = new Vector2(0f, artTop * 0.5f);
+                }
+                else
+                {
+                    // Raf / tezgah / sandık: yüzeyinde küçük boş saksılar.
+                    Vector2 local;
+                    if (pixelSlots != null && i < pixelSlots.Length)
+                        local = new Vector2((pixelSlots[i].x - sprite.rect.width * 0.5f) / 100f, (sprite.rect.height - pixelSlots[i].y) / 100f);
+                    else
+                        local = new Vector2(data.plantSlots == 1 ? 0f : Mathf.Lerp(-fw * 0.3f, fw * 0.3f, i / (float)(data.plantSlots - 1)), artTop * 0.75f);
+                    slotGo.transform.localPosition = local;
+                    pc.emptyPotRenderer = SpriteGO(slotGo.transform, "EmptyPot", DataAssetBuilder.Tool(3, 0), new Vector2(0f, 0.1f), 1);
+                    pc.emptyPotRenderer.transform.localScale = Vector3.one * 0.12f;
+                    pc.matureScale = 0.32f;
+                    c.radius = 0.24f; c.offset = new Vector2(0f, 0.2f);
+                }
+                pc.plantRenderer = SpriteGO(slotGo.transform, "Plant", null, Vector2.zero, 2);
+                pc.plantRenderer.enabled = false;
+                pc.warningRenderer = SpriteGO(slotGo.transform, "Warning", Single(PhAlert), new Vector2(0.22f, 0.7f), 3);
+                pc.warningRenderer.transform.localScale = Vector3.one * 0.28f;
+                pc.warningRenderer.enabled = false;
+                slots.Add(pc);
+            }
+            po.slots = slots.ToArray();
+
+            // Müşterinin bakacağı nokta: objenin önünde (aşağıda).
+            if (data.plantSlots > 0)
+            {
+                var bp = new GameObject("BrowsePoint").AddComponent<TargetPoint>();
+                bp.transform.SetParent(root.transform, false);
+                bp.transform.localPosition = new Vector3(0f, -fd * 0.5f - 0.45f, 0f);
+                bp.type = TargetPointType.Browse; bp.isPlaced = true;
+                po.browsePoint = bp;
+            }
+
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabsDir}/Placeables/{data.id}.prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        public const float PlacementCell = 0.25f;
+
+        // ------------------------------------------------------------------ occluders (cut from the new artwork)
+
+        [System.Serializable] class OccluderInfo { public string name, scene; public float x, y, w, h, sortY; }
+        [System.Serializable] class OccluderList { public OccluderInfo[] occluders; }
+
+        /// <summary>
+        /// Arka plan görselinde boyalı, önünden ve arkasından geçilebilen nesneler (sera binası, fener, ağaç, kasa tezgahı)
+        /// görselden piksel değiştirilmeden kesildi. Kesit, kökü nesnenin zemin çizgisinde (sortY) olan bir Sorting Group'a konur:
+        /// karakter o çizginin üstündeyse (arkasında) kesitin arkasında, altındaysa önünde çizilir.
+        /// </summary>
+        static void PlaceOccluders(string scene)
+        {
+            if (!File.Exists(OccluderJson)) { Debug.LogWarning("[Botanical] Occluder list missing."); return; }
+            var list = JsonUtility.FromJson<OccluderList>(File.ReadAllText(OccluderJson).TrimStart('\uFEFF'));
+            var parent = new GameObject("Occluders").transform;
+            foreach (var o in list.occluders)
+            {
+                if (o.scene != scene) continue;
+                var sprite = Single($"{OccluderDir}WorkingCopy_Occluder_{o.name}.png");
+                if (sprite == null) { Debug.LogWarning($"[Botanical] Occluder sprite missing: {o.name}"); continue; }
+                var root = new GameObject("Occluder_" + o.name);
+                root.transform.SetParent(parent, false);
+                root.transform.position = ToScene(scene, o.x + o.w * 0.5f, o.sortY);
+                root.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = SortingLayers.Characters;
+                // Sprite pivotu merkezde: görseli kendi piksel konumuna geri taşı.
+                var art = SpriteGO(root.transform, "Art", sprite, Vector2.zero, 0);
+                art.transform.position = ToScene(scene, o.x + o.w * 0.5f, o.y + o.h * 0.5f);
+            }
+        }
+
         // ------------------------------------------------------------------ greenhouse
 
-        static void BuildGreenhouse(GameObject playerPrefab, GameObject customerPrefab, GameObject spotPrefab)
+        static void BuildGreenhouse(GameObject playerPrefab, GameObject customerPrefab, GameObject popupPrefab)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            // Camera frame (non-destructive): the provided interior artwork has a mock-up HUD painted into its
-            // top strip and left column. The camera only shows px x 215..1603, y 160..941, so that painted HUD
-            // stays outside the view without editing the image.
-            var tl = Px(215, 160); var br = Px(1603, 941);
+            // Yeni sera görselinde boyalı HUD yok: kamera görselin tamamını gösterir.
+            var tl = Gx(0, 0); var br = Gx(GhW, GhH);
             var bounds = Rect.MinMaxRect(tl.x, br.y, br.x, tl.y);
             SetupCameraAndLight(bounds, bounds.height / 2f, 2.8f, bounds.height / 2f, false);
 
-            var bg = SpriteGO(null, "Background_GreenhouseInterior", Single(ArtInterior), Vector2.zero, 0);
-            bg.sortingLayerName = "Background";
+            var bg = SpriteGO(null, "Background_GreenhouseInterior_Yeni", Single(ArtInterior), Vector2.zero, 0);
+            bg.sortingLayerName = SortingLayers.Background;
+            PlaceOccluders("Greenhouse");
 
             var nav = NavRoot();
+            var floor = new[] { Gx(0, 772), Gx(372, 584), Gx(1352, 564), Gx(1670, 782), Gx(1670, 942), Gx(0, 942) };
+            Walkable(nav.transform, "Floor", floor);
+            // Sabit kasa tezgahının zemindeki izi (görseldeki tezgah, taşınamaz).
+            Obstacle(nav.transform, "CashierCounter", new[] { Gx(213, 750), Gx(332, 756), Gx(534, 616), Gx(534, 594), Gx(413, 604) });
 
-            // Walkable floor (traced on the provided interior artwork)
-            Walkable(nav.transform, "Floor", new[]
-            {
-                Px(232, 941), Px(232, 640), Px(265, 590), Px(330, 578), Px(1300, 578), Px(1545, 625),
-                Px(1545, 790), Px(1672, 800), Px(1672, 941)
-            });
-
-            // Furniture footprints painted in the background -> NavMesh obstacles
-            var obstacles = new (string, float, float, float, float)[]
-            {
-                ("LeftShelf", 15, 640, 270, 795), ("Stool", 215, 575, 320, 660), ("CashierCounter", 318, 590, 545, 700),
-                ("TableBottomLeft", 232, 755, 520, 862), ("TableCenter", 748, 700, 1058, 815), ("SmallTable", 1050, 770, 1192, 855),
-                ("ArmChair", 1295, 575, 1470, 685), ("SideTable", 1410, 640, 1552, 735), ("Stove", 1540, 580, 1672, 780),
-                ("BackBenchLeft", 535, 550, 710, 592), ("BackBenchRight", 965, 550, 1118, 592), ("BackShelfRight", 1112, 550, 1340, 592),
-            };
-            foreach (var (oname, x0, y0, x1, y1) in obstacles)
-                Obstacle(nav.transform, oname, new[] { Px(x0, y1), Px(x0, y0), Px(x1, y0), Px(x1, y1) });
-
-            // Customer target points
+            // Müşteri hedef noktaları
             var pts = new GameObject("TargetPoints").transform;
-            Point(pts, "Entrance", TargetPointType.Entrance, Px(840, 600));
-            Point(pts, "Exit", TargetPointType.Exit, Px(840, 592));
-            Point(pts, "Service_Player", TargetPointType.Service, Px(575, 625));
-            var queue = new[] { Px(575, 765), Px(705, 765), Px(400, 895) };   // ~1.5 bodies apart; no one stands under another's bubble
+            Point(pts, "Entrance", TargetPointType.Entrance, Gx(838, 600));
+            Point(pts, "Exit", TargetPointType.Exit, Gx(838, 590));
+            Point(pts, "Service_Player", TargetPointType.Service, Gx(585, 610));
+            // Kasa sırası: tezgahın önünde, kapıdan uzağa doğru (0 = en önde, kasaya konuşan müşteri).
+            var queue = new[] { Gx(462, 752), Gx(332, 828), Gx(200, 892) };
             for (int i = 0; i < queue.Length; i++) Point(pts, $"Queue_{i}", TargetPointType.Queue, queue[i], i);
-            var browse = new[] { Px(275, 905), Px(640, 905), Px(900, 865), Px(1120, 905), Px(620, 625), Px(1040, 625), Px(1225, 625), Px(1350, 770) };
+            // Sera boşken müşteriler bu noktalarda gezinir; oyuncu raf / saksı koydukça onların önündeki noktaları tercih ederler.
+            var browse = new[] { Gx(1100, 660), Gx(1420, 760), Gx(980, 860), Gx(720, 800), Gx(1250, 880) };
             for (int i = 0; i < browse.Length; i++) Point(pts, $"Browse_{i}", TargetPointType.Browse, browse[i]);
 
-            // Interactables
-            var door = Box(null, "Door_ToGarden", Px(840, 420), new Vector2(2.3f, 2.8f));
+            // Etkileşimler
+            var door = Box(null, "Door_ToGarden", Gx(838, 420), new Vector2(2.3f, 2.8f));
             var sd = door.AddComponent<SceneDoor>();
             sd.targetScene = GameManager.GardenScene; sd.targetSpawnId = "from_greenhouse"; sd.label = "Bahçeye Çık";
-            sd.priority = 5; sd.standPoint = Child(door.transform, "Stand", Px(840, 610));
+            sd.priority = 5; sd.standPoint = Child(door.transform, "Stand", Gx(838, 615));
 
-            var cashier = Box(null, "Cashier", Px(430, 610), new Vector2(2.3f, 1.8f));
+            // Sabit kasa: kapının solundaki tezgah. Yerleştirme sisteminin parçası değil, taşınamaz.
+            var cashier = Box(null, "Cashier", Gx(370, 600), new Vector2(3.4f, 2.4f));
             var cs = cashier.AddComponent<StationInteractable>();
             cs.type = StationType.Cashier; cs.title = "Kasa"; cs.priority = 5;
-            cs.standPoint = Child(cashier.transform, "Stand", Px(575, 625));
+            cs.standPoint = Child(cashier.transform, "Stand", Gx(585, 610));
 
-            // Plant spots on the painted tables / benches
-            var spots = new GameObject("PlantSpots").transform;
-            int n = 0;
-            void Spot(Vector2 p, LightPreference light, float scale = 0.62f)
-            {
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(spotPrefab, scene);
-                go.transform.SetParent(spots);
-                go.transform.position = p;
-                go.transform.localScale = Vector3.one * scale;
-                go.name = $"GH_Spot_{n:00}";
-                var pc = go.GetComponent<PlantController>();
-                pc.spotId = $"gh_{n:00}"; pc.spotLight = light;
-                pc.matureScale = 0.95f;   // plant (with its own pot) about the size of the painted pots
-                PrefabUtility.RecordPrefabInstancePropertyModifications(pc);
-                n++;
-            }
-            foreach (var x in new[] { 575f, 628f, 681f }) Spot(Px(x, 512), LightPreference.Bright);
-            foreach (var x in new[] { 1010f, 1075f }) Spot(Px(x, 512), LightPreference.Bright);
-            foreach (var x in new[] { 795f, 865f, 935f, 1005f }) Spot(Px(x, 688), LightPreference.Bright);
-            foreach (var x in new[] { 290f, 355f, 420f, 485f }) Spot(Px(x, 752), LightPreference.Partial);
-            foreach (var x in new[] { 1095f, 1150f }) Spot(Px(x, 765), LightPreference.Shade);
-            // Shelves, side tables and the plant stand of the empty interior: filling them gives the "full greenhouse" look.
-            const float shelf = 0.4f;
-            foreach (var (y, xs) in new[] { (399f, new[] { 315f, 365f, 412f }), (457f, new[] { 315f, 365f, 412f }), (517f, new[] { 315f, 365f, 412f }) })
-                foreach (var x in xs) Spot(Px(x, y - (x - 315f) * 0.2f), LightPreference.Partial, shelf);
-            foreach (var y in new[] { 435f, 488f, 538f })
-                foreach (var x in new[] { 1160f, 1215f, 1270f }) Spot(Px(x, y), LightPreference.Partial, shelf);
-            foreach (var y in new[] { 428f, 478f }) Spot(Px(1462f, y), LightPreference.Shade, shelf);
-            Spot(Px(1345, 558), LightPreference.Partial, 0.5f);
-            foreach (var x in new[] { 1455f, 1505f }) Spot(Px(x, 640), LightPreference.Shade, 0.5f);
+            // Yerleştirme sistemi: ızgara, düzenlenebilir zemin, yasak bölgeler (kasa alanı + kapı koridoru)
+            var placement = BuildPlacement(floor);
 
-            // Spawn points & actors
-            Spawn("from_garden", Px(900, 650));
-            Spawn("start", Px(900, 650));
+            Spawn("from_garden", Gx(900, 690));
+            Spawn("start", Gx(900, 690));
             var player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
-            player.transform.position = Px(900, 650);
+            player.transform.position = Gx(900, 690);
             player.transform.localScale = Vector3.one * 0.8f;
 
             var mgr = new GameObject("CustomerManager").AddComponent<CustomerManager>();
             mgr.customerPrefab = customerPrefab.GetComponent<CustomerAI>();
-            mgr.spawnPoint = Child(mgr.transform, "SpawnPoint", Px(840, 588));
+            mgr.coinPopupPrefab = popupPrefab.GetComponent<CoinPopup>();
+            mgr.spawnPoint = Child(mgr.transform, "SpawnPoint", Gx(838, 588));
             mgr.coinIcon = DataAssetBuilder.Tool(4, 4);
             mgr.sadIcon = Single(PhAlert);
-            mgr.customerScale = 0.8f;   // same interior scale as the player
+            mgr.talkIcon = Single("Assets/Art/Placeholders/PLACEHOLDER_Talk.png");   // "..." konuşmak istiyor
+            mgr.customerScale = 0.8f;   // oyuncuyla aynı iç mekan ölçeği
+            mgr.customerSpeed = 2f;
+            placement.pathCheckFrom = pts.Find("Entrance");
+            placement.pathCheckTo = pts.Find("Queue_0");
 
             BakeAndSave(nav, "Greenhouse");
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/Greenhouse.unity");
+        }
+
+        static bool Reachable(Vector2 from, Vector2 to)
+        {
+            var path = new NavMeshPath();
+            return NavMesh.SamplePosition(from, out var a, 0.5f, NavMesh.AllAreas) &&
+                   NavMesh.SamplePosition(to, out var b, 0.3f, NavMesh.AllAreas) &&
+                   NavMesh.CalculatePath(a.position, b.position, NavMesh.AllAreas, path) && path.status == NavMeshPathStatus.PathComplete;
+        }
+
+        static Vector2 FirstReachable(Vector2 from, params Vector2[] candidates)
+        {
+            foreach (var c in candidates)
+                if (NavMesh.SamplePosition(c, out var hit, 0.3f, NavMesh.AllAreas) && Reachable(from, hit.position)) return hit.position;
+            Debug.LogWarning("[Botanical] No reachable garden customer point; using the first candidate.");
+            return candidates[0];
+        }
+
+        static PlacementSystem BuildPlacement(Vector2[] floor)
+        {
+            var go = new GameObject("PlacementSystem");
+            var grid = go.AddComponent<Grid>();
+            grid.cellSize = new Vector3(PlacementCell, PlacementCell, 0f);
+            var ps = go.AddComponent<PlacementSystem>();
+            ps.grid = grid;
+            ps.blockingLayers = LayerMask.GetMask("Placeable", "Characters");
+
+            var area = new GameObject("EditableArea");
+            area.transform.SetParent(go.transform, false);
+            area.layer = LayerMask.NameToLayer("Ignore Raycast");
+            var poly = area.AddComponent<PolygonCollider2D>();
+            poly.isTrigger = true;
+            // Duvar dibinden biraz içeri: objeler duvarın içine girmesin.
+            poly.points = new[] { Gx(10, 790), Gx(380, 600), Gx(1345, 580), Gx(1660, 795), Gx(1660, 935), Gx(10, 935) };
+            ps.editableArea = poly;
+
+            // Yasak bölgeler (Placeable katmanında): kasa ve sıra alanı, kapı koridoru.
+            NoBuild(go.transform, "NoBuild_CashierAndQueue", new[] { Gx(0, 760), Gx(380, 580), Gx(660, 575), Gx(660, 720), Gx(470, 942), Gx(0, 942) });
+            NoBuild(go.transform, "NoBuild_DoorCorridor", new[] { Gx(715, 560), Gx(962, 560), Gx(995, 735), Gx(685, 735) });
+
+            // Izgara görünümü: sadece yerleştirme modunda açılır (Floor katmanı, karakterlerin altında).
+            var gridSprite = Single(PhGrid);
+            var overlay = SpriteGO(go.transform, "GridOverlay", gridSprite, Vector2.zero, 0);
+            overlay.sortingLayerName = SortingLayers.Floor;
+            var min = floor[0]; var max = floor[0];
+            foreach (var p in floor) { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
+            // Izgara çizgileri Grid hücreleriyle çakışsın: köşeleri hücre boyutuna yuvarla.
+            min = new Vector2(Mathf.Floor(min.x / PlacementCell), Mathf.Floor(min.y / PlacementCell)) * PlacementCell;
+            max = new Vector2(Mathf.Ceil(max.x / PlacementCell), Mathf.Ceil(max.y / PlacementCell)) * PlacementCell;
+            overlay.drawMode = SpriteDrawMode.Tiled;
+            overlay.transform.position = (min + max) * 0.5f;
+            overlay.size = max - min;
+            overlay.color = new Color(1f, 1f, 1f, 0.35f);
+            overlay.enabled = false;
+            ps.gridOverlay = overlay;
+            return ps;
+        }
+
+        static void NoBuild(Transform parent, string name, Vector2[] poly)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.layer = LayerMask.NameToLayer("Placeable");
+            var col = go.AddComponent<PolygonCollider2D>();
+            col.isTrigger = true; col.points = poly;
         }
 
         // ------------------------------------------------------------------ garden
@@ -348,15 +592,17 @@ namespace BotanicalGarden.EditorTools
         /// Walkable paths, obstacles and locked plots come from Map_Level0_Nav.json, traced on that image.
         /// Its painted HUD is covered by the live HUD (UIManager) placed on the same pixels.
         /// </summary>
-        static void BuildGarden(GameObject playerPrefab, GameObject spotPrefab, GameDatabase db)
+        static void BuildGarden(GameObject playerPrefab, GameObject customerPrefab, GameObject popupPrefab, GameObject spotPrefab, GameDatabase db)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var bounds = new Rect(-BgW / 200f, -BgH / 200f, BgW / 100f, BgH / 100f);
             // Scrolling map, 3x closer by default (zoom out with wheel / pinch up to the whole map).
             SetupCameraAndLight(bounds, bounds.height / 6f, bounds.height / 6f, bounds.height / 2f, false);
 
-            var map = SpriteGO(null, "Background_Map_Level0", Single(ArtMapNoHud), Vector2.zero, -100);
-            map.sortingLayerName = "Background";
+            var map = SpriteGO(null, "Background_Map_Level0_Yeni", Single(ArtMapNoHud), Vector2.zero, 0);
+            map.sortingLayerName = SortingLayers.Background;
+            // Haritada önünden/arkasından geçilen boyalı nesneler (sera binası, fenerler, kiraz ağacı): ayrı kesitler.
+            PlaceOccluders("Garden");
 
             var layout = JsonUtility.FromJson<Layout>(File.ReadAllText(MapLayout));
             var nav = NavRoot();
@@ -419,6 +665,31 @@ namespace BotanicalGarden.EditorTools
             PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
 
             BakeAndSave(nav, "Garden");
+            // Bahçe müşterileri: soldaki yoldan gelir, gezinir, bazen oyuncunun yanına gelip soru sorar, aşağıdaki yoldan çıkar.
+            // Bahçede kasa yok: satış diyaloğu oyuncunun yanında olur (aynı diyalog + satış sistemi).
+            var pts = new GameObject("TargetPoints").transform;
+            // Noktalar NavMesh pişirildikten SONRA seçilir: oyuncunun başlangıç noktasından yolu olan ilk aday kullanılır.
+            var home = Px(800, 655);
+            var entry = FirstReachable(home, Px(40, 494), Px(15, 494), Px(620, 915), Px(1060, 905), Px(1600, 575));
+            var exit = FirstReachable(home, Px(620, 915), Px(1060, 905), Px(1600, 575), Px(40, 494));
+            Point(pts, "Entrance", TargetPointType.Entrance, entry);
+            Point(pts, "Exit", TargetPointType.Exit, exit);
+            int bi = 0;
+            foreach (var p in new[] { Px(731, 488), Px(800, 655), Px(660, 480), Px(960, 610), Px(1000, 720), Px(880, 700), Px(600, 560) })
+                if (Reachable(home, p)) Point(pts, $"Browse_{bi++}", TargetPointType.Browse, p);
+            Debug.Log($"[Botanical] Garden customers: entrance {entry}, exit {exit}, {bi} browse points.");
+            var mgr = new GameObject("CustomerManager").AddComponent<CustomerManager>();
+            mgr.customerPrefab = customerPrefab.GetComponent<CustomerAI>();
+            mgr.coinPopupPrefab = popupPrefab.GetComponent<CoinPopup>();
+            mgr.spawnPoint = Child(mgr.transform, "SpawnPoint", entry);
+            mgr.coinIcon = DataAssetBuilder.Tool(4, 4);
+            mgr.sadIcon = Single(PhAlert);
+            mgr.talkIcon = Single("Assets/Art/Placeholders/PLACEHOLDER_Talk.png");   // "..." konuşmak istiyor
+            mgr.customerScale = 0.34f;   // haritadaki oyuncuyla aynı ölçek
+            mgr.customerSpeed = 0.7f;
+            mgr.maxCustomersOverride = 2;
+            mgr.firstCustomerDelay = 12f;
+
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/Garden.unity");
         }
 
@@ -446,7 +717,8 @@ namespace BotanicalGarden.EditorTools
             var building = SpriteGO(content.transform, "Art_" + id, Single(art), artPos, 0);
             building.transform.localScale = Vector3.one * artScale;
             building.spriteSortPoint = SpriteSortPoint.Pivot;
-            building.sortingOrder = -10;
+            building.sortingLayerName = SortingLayers.Characters;   // karakterlerle aynı katman, Y'ye göre sıralanır
+            building.sortingOrder = 0;
             var tap = Box(content.transform, "Tap_" + id, zonePos, zoneSize);
             if (station.HasValue)
             {
@@ -515,7 +787,8 @@ namespace BotanicalGarden.EditorTools
             var building = SpriteGO(content.transform, "Art_" + data.id, Single(art), artPos, 0);
             building.transform.localScale = Vector3.one * artScale;
             building.spriteSortPoint = SpriteSortPoint.Pivot;
-            building.sortingOrder = -10;
+            building.sortingLayerName = SortingLayers.Characters;   // karakterlerle aynı katman, Y'ye göre sıralanır
+            building.sortingOrder = 0;
             if (station.HasValue)
             {
                 var stGo = Box(content.transform, "Station_" + data.id, stationPos, new Vector2(1.6f, 1.0f));
@@ -679,7 +952,7 @@ namespace BotanicalGarden.EditorTools
             go.transform.rotation = Quaternion.identity;
             var canvas = go.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
-            canvas.sortingLayerName = "Overlay";
+            canvas.sortingLayerName = BotanicalGarden.Core.SortingLayers.UI;
             var rt = (RectTransform)go.transform;
             rt.sizeDelta = new Vector2(600, 160);
             float ps = parent ? Mathf.Max(0.0001f, parent.lossyScale.x) : 1f;

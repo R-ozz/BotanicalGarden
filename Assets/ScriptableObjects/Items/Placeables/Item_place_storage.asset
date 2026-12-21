@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a632772c3977f8440be0242a91b11f77, type: 3}
+  m_Name: Item_place_storage
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlaceableData
+  id: place_storage
+  displayName: "Depo Raf\u0131"
+  category: 7
+  icon: {fileID: 21300000, guid: eaedbc2dcfd478d40a2ee425f2ad6089, type: 3}
+  buyPrice: 150
+  sellPrice: 0
+  unlockLevel: 3
+  isTool: 0
+  plant: {fileID: 0}
+  description: Depo kapasitesi +10.
+  prefab: {fileID: 2641820621293541545, guid: f8115f554a590614484a8ab522de3258, type: 3}
+  footprint: {x: 5, y: 2}
+  plantSlots: 0
+  storageBonus: 10
+  isDecoration: 0
+  hideArtWhenPlanted: 0

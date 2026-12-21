@@ -11,8 +11,8 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - Placeable
+  - Characters
   - 
   - 
   - 
@@ -41,9 +41,27 @@ TagManager:
   - name: Background
     uniqueID: 1104205313
     locked: 0
+  - name: Floor
+    uniqueID: 1338810011
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Overlay
+  - name: Environment
+    uniqueID: 1554227389
+    locked: 0
+  - name: Furniture
+    uniqueID: 1770644767
+    locked: 0
+  - name: Characters
+    uniqueID: 1987062145
+    locked: 0
+  - name: Foreground
+    uniqueID: 1203479523
+    locked: 0
+  - name: Effects
+    uniqueID: 1419896901
+    locked: 0
+  - name: UI
     uniqueID: 2087131779
     locked: 0

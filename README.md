@@ -39,7 +39,7 @@ Development build olarak alınır; NavMesh/müşteri teşhis logları `%USERPROF
 
 Başlangıç haritası (Level 0) yüklenen **Map.png**'dir. Üstündeki arayüz oyunun gerçek arayüzüdür: sol üstte seviye/XP, sağ üstte coin/elmas/ayarlar, solda Siparişler (pano) / Tohumlar (saksı) / Mağaza (tezgah), sağ altta Çanta (envanter) / Çekiç (inşa & genişleme listesi) / Kitap (bitki kataloğu). Haritada: sera kapısı → seraya gir, çiçek tezgahı → mağaza, fide yatağı → Level 1 bahçe saksıları (6), çekiçli inşaat alanı → genişleme listesi, sol alt çitli parsel → Lv4 Açık Yetiştirme Bahçesi, sağ alt çitli parsel → Lv5 Kompost Alanı. Kilitli seralar (Lv10/15/20), harabe ve diğer parseller dokununca bilgi verir.
 
-Döngü: Bahçe → **Seraya Gir** → masadaki boş saksıya tıkla → tohum ek → **Sula** → büyüyünce **Hasat** → müşteriler (NavMesh) seraya girer, rafları gezer, ürün seçer, kasada sıraya girer → müşteriye ya da kasaya tıkla → **Satış**. Sipariş panosu (sol üstteki pano butonu) → **Teslim Et** → coin + XP. Seviye 4'te Açık Yetiştirme Bahçesi, seviye 5'te Kompost Alanı açılır.
+Döngü: Bahçe → **Seraya Gir** → Çanta → Mobilya → saksıyı **Yerleştir** → saksıya tıkla → tohum ek → **Sula** → büyüyünce **Hasat** → müşteriler (NavMesh) seraya girer, rafları gezer, ürün seçer, kasada sıraya girer → müşteriye ya da kasaya tıkla → diyalogda **Sat** (bazı müşteriler oyuncunun yanına gelip soru sorar). Sipariş panosu (sol üstteki pano butonu) → **Teslim Et** → coin + XP. Seviye 4'te Açık Yetiştirme Bahçesi, seviye 5'te Kompost Alanı açılır.
 
 ## 4. Görsel eşlemesi (orijinal dosyalar birebir kopyalandı, yalnızca İngilizce dosya adı verildi)
 
@@ -104,3 +104,16 @@ Başlangıç 60 coin + 4 papatya + 2 gül tohumu. Sulama 1 coin. Seviye XP: 30 /
 - **Bitkiler:** Plants.png'deki 48 bitkinin hepsi satılabilir; seviye 1'den 18'e kadar açılır.
 - **Aletler:** Tools.png ikonları bitki eylemlerinde (sula, hasat, tara, ilaçla, saksı, gübre) ve mağazada; Eldiven, Püskürtücü ve Budama Makası gerçek etki verir.
 - **Mekanlar:** 11 mekan görseli mağazanın *Mekanlar* sekmesinde; seviye gelince satın alınır ve haritadaki yerinde belirir (Lv2 Tohum Dükkanı … Lv20 Egzotik Sera). Her birinin küçük bir bonusu var (büyüme, bahşiş, XP, tohum).
+
+## 9. Sera yerleştirme, sabit kasa ve müşteri diyaloğu (yeni)
+
+Ayrıntılı ve öğretici anlatım (her tekniğin hocanın hangi örneğinden geldiği): **[Docs/OGRENME_NOTLARI.md](Docs/OGRENME_NOTLARI.md)**
+
+- **Yeni görseller:** Sera arka planı `Art/UI/Backgrounds/GreenhouseInterior_Empty_Yeni.png` (Empty_Sera_Yeni.png'nin birebir kopyası), harita `Art/Environment/Backgrounds/Map_Level0_Yeni.png` (Map_Yeni.png'nin birebir kopyası) ve kayan harita için HUD'u yamalanmış çalışma kopyası `WorkingCopy_Map_Level0_Yeni_NoHUD.png`. Eski görseller silinmedi, yedek olarak duruyor.
+- **Katmanlar:** Background, Floor, Environment, Furniture, Characters, Foreground, Effects, UI. Karakterler, mobilyalar, saksılar ve görsellerden kesilen nesneler (sera binası, fenerler, kiraz ağacı, kasa tezgahı) aynı Y-sıralı **Characters** katmanında, ayak hizasına göre sıralanır.
+- **Sera boş başlar.** Yeni oyunda envantere 2 saksı + 1 bitki tezgahı gelir. Eski kayıttaki sabit saksılardaki bitkiler envantere iade edilir (tohum, hasada hazırsa ürün).
+- **Yerleştirme:** Çanta → *Mobilya* sekmesi → **Yerleştir** → obje parmağı / fareyi takip eder ve ızgaraya oturur → yeşil = konabilir, kırmızı = konamaz → **Onayla**. Yerleşmiş objeye dokun: **Taşı / Döndür / Kaldır**. Ya da objeye 0.6 sn basılı tut (taşıma). Saksıdaki bitki panelinde de *Taşı* var. PC kısayolları: R döndür, Enter onayla, Esc iptal, Delete kaldır. Kasa ve sıra alanına, kapı koridoruna, başka objelerin ve karakterlerin üstüne konamaz. Kapıdan kasaya yolu kapatan yerleşim geri alınır. Sera kapasitesi: 6 + seviye başına 2.
+- **Sabit kasa:** Kapının solundaki tezgah (görseldeki haliyle). Taşınamaz, yerleştirme sisteminin parçası değil. Müşteriler önünde sıraya girer. Kasaya ya da öndeki müşteriye dokununca kasa diyaloğu açılır.
+- **Oyuncuya yaklaşan müşteri:** Serada %30, bahçede %60 ihtimalle müşteri oyuncunun yanına gelir ve "..." balonuyla bekler. Ona dokununca aynı diyalog ve satış sistemi açılır. Konuşurken müşterinin NavMesh hareketi durur, bitince kaldığı davranışa döner.
+- **Diyaloglar:** `Assets/ScriptableObjects/Dialogues/` (ScriptableObject). Stokta olmayan ürün istenirse stoktaki başka bir ürün önerilir (*Sat / Vazgeç*).
+- **Yer tutucular:** Raf, tezgah, sergi masası ve depo rafı için özel çizim olmadığından `Art/Placeholders/PLACEHOLDER_Furniture_*.png` basit yer tutucuları kullanılıyor. Saksılar ve dekorlar Tools.png ikonlarıdır.

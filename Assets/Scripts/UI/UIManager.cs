@@ -50,7 +50,8 @@ namespace BotanicalGarden.UI
 
         public bool IsModalOpen =>
             Active(shopWindow) || Active(inventoryWindow) || Active(ordersWindow) || Active(settingsWindow) ||
-            Active(scanWindow) || Active(expansionWindow) || Active(buildWindow) || Active(catalogWindow);
+            Active(scanWindow) || Active(expansionWindow) || Active(buildWindow) || Active(catalogWindow) ||
+            DialogueUI.IsOpen;
 
         static bool Active(GameObject g) => g != null && g.activeSelf;
 
@@ -90,7 +91,7 @@ namespace BotanicalGarden.UI
             canvas.renderMode = cam ? RenderMode.ScreenSpaceCamera : RenderMode.ScreenSpaceOverlay;
             canvas.worldCamera = cam;
             canvas.planeDistance = 1f;
-            canvas.sortingLayerName = "Overlay";
+            canvas.sortingLayerName = BotanicalGarden.Core.SortingLayers.UI;
             canvas.sortingOrder = 100;
         }
 
@@ -178,7 +179,7 @@ namespace BotanicalGarden.UI
             if (uiOrdersHeader == null) UIFactory.SkinBody = null;   // incomplete skin -> plain widgets
         }
 
-        static readonly string[] ShopTabNames = { "Tümü", "Tohumlar", "Araçlar", "Malzemeler", "Dekorasyon", "Mekanlar" };
+        static readonly string[] ShopTabNames = { "Tümü", "Tohumlar", "Araçlar", "Malzemeler", "Mobilya", "Mekanlar" };
 
         void BuildShopTabs()
         {
@@ -291,7 +292,7 @@ namespace BotanicalGarden.UI
         public void OpenShop(ItemCategory? filter)
         {
             _shopTab = !filter.HasValue ? 0 : filter == ItemCategory.Seed ? 1 : filter == ItemCategory.Tool ? 2
-                     : filter == ItemCategory.Decoration ? 4 : 3;
+                     : filter == ItemCategory.Decoration || filter == ItemCategory.Furniture ? 4 : 3;
             Open(shopWindow);
             RefreshShop();
         }
@@ -305,7 +306,7 @@ namespace BotanicalGarden.UI
                 case 1: return it.category == ItemCategory.Seed;
                 case 2: return it.category == ItemCategory.Tool;
                 case 3: return it.category == ItemCategory.Supply || it.category == ItemCategory.Pot || it.category == ItemCategory.Material;
-                case 4: return it.category == ItemCategory.Decoration;
+                case 4: return it.category == ItemCategory.Decoration || it.category == ItemCategory.Furniture;
                 default: return true;
             }
         }
@@ -388,7 +389,7 @@ namespace BotanicalGarden.UI
                 case 0: return it.category == ItemCategory.Product;
                 case 1: return it.category == ItemCategory.Tool;
                 case 2: return it.category == ItemCategory.Seed || it.category == ItemCategory.Supply || it.category == ItemCategory.Pot || it.category == ItemCategory.Material;
-                case 3: return it.category == ItemCategory.Decoration;
+                case 3: return it.category == ItemCategory.Decoration || it.category == ItemCategory.Furniture;
                 default: return false;
             }
         }
@@ -398,7 +399,8 @@ namespace BotanicalGarden.UI
             for (int i = 0; i < _invTabViews.Count; i++)
                 _invTabViews[i].color = i == _invTab ? Color.white : new Color(0.82f, 0.78f, 0.72f, 1f);
             UIFactory.Clear(inventoryContent);
-            inventoryCapacityText.text = $"Depo: {InventoryManager.Instance.UsedCapacity}/{InventoryManager.Instance.Capacity}";
+            inventoryCapacityText.text = $"Depo: {InventoryManager.Instance.UsedCapacity}/{InventoryManager.Instance.Capacity}" +
+                                         (_invTab == 3 ? $"   •   Sera: {World.PlacementSystem.Used}/{World.PlacementSystem.Capacity}" : "");
             if (_invTab == 4)
             {
                 foreach (var e in GameDatabase.Instance.expansions)
@@ -413,6 +415,16 @@ namespace BotanicalGarden.UI
                 var cell = ItemCell(inventoryContent, it, it.displayName, it.icon);
                 var count = UIFactory.Label(cell.transform, "Count", it.isTool ? "" : $"x{kv.Value}", 30, UIFactory.TextDark, TextAnchor.MiddleRight);
                 count.rectTransform.Fixed(new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-16, 58), new Vector2(120, 34));
+                if (it is PlaceableData placeable)
+                {
+                    // Yerleştirme modunu başlatır (sadece serada).
+                    var b = UIFactory.Button(cell.transform, "Place", "Yerleştir", UIFactory.Green, 24, () =>
+                    {
+                        if (World.PlacementSystem.Instance == null) { GameEvents.ShowToast("Mobilyaları seranın içinde yerleştirebilirsin."); return; }
+                        World.PlacementSystem.Instance.BeginPlace(placeable);
+                    });
+                    ((RectTransform)b.transform).Fixed(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 8), new Vector2(150, 46));
+                }
                 if (it.category == ItemCategory.Product)
                 {
                     int quick = Mathf.Max(1, Mathf.RoundToInt(it.sellPrice * 0.7f));
@@ -701,9 +713,11 @@ namespace BotanicalGarden.UI
                 AddAction("Tara", T(4, 0), () => ShowScan(pm.Scan(id)));
                 if (s != null && LevelManager.Instance.Level >= db.economy.soilSystemLevel && s.soil < 0.99f)
                     AddAction("Saksı Değiştir", T(0, 6), () => { pm.Repot(id, db.GetItem("soil_bag"), FirstPot()); RefreshPlant(); });
+                AddMoveAction();
                 return;
             }
 
+            AddMoveAction();
             var stage = PlantManager.StageOf(s, d);
             // Action icons come from Tools.png: basket, watering can, magnifier, spray, trowel, fertilizer
             if (stage == GrowthStage.Ready) AddAction("Hasat", T(4, 6), () => { pm.Harvest(id); RefreshPlant(); }, true);
@@ -714,6 +728,14 @@ namespace BotanicalGarden.UI
                 AddAction("Saksı Değiştir", T(0, 6), () => { pm.Repot(id, db.GetItem("soil_bag"), FirstPot()); RefreshPlant(); });
             if (stage != GrowthStage.Ready && InventoryManager.Instance.Has(db.GetItem("fertilizer")))
                 AddAction("Gübrele", T(3, 5), () => { pm.Fertilize(id, db.GetItem("fertilizer")); RefreshPlant(); });
+        }
+
+        /// <summary>Saksı / raf yerleştirilmiş bir objeyse: "Taşı" (yerleştirme moduna geçer).</summary>
+        void AddMoveAction()
+        {
+            var placed = _plant ? _plant.GetComponentInParent<World.PlacedObject>() : null;
+            if (placed == null || World.PlacementSystem.Instance == null) return;
+            AddAction("Taşı", T(1, 1), () => { CloseContextPanels(); World.PlacementSystem.Instance.BeginMove(placed); });
         }
 
         static ItemData FirstPot()

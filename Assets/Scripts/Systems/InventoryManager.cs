@@ -12,7 +12,11 @@ namespace BotanicalGarden.Systems
 
         readonly Dictionary<string, int> _counts = new Dictionary<string, int>();
 
-        public int Capacity => GameDatabase.Instance.economy.inventoryCapacity;
+        /// <summary>Temel kapasite + yerleştirilmiş depo raflarının bonusu.</summary>
+        public int Capacity => GameDatabase.Instance.economy.inventoryCapacity + World.PlacementSystem.StorageBonus();
+
+        /// <summary>Aletler ve yerleştirilebilir mobilyalar depoda yer kaplamaz (mobilya serada durur).</summary>
+        static bool UsesSpace(ItemData item) => item != null && !item.isTool && !(item is PlaceableData);
 
         void Awake() { Instance = this; }
 
@@ -25,7 +29,7 @@ namespace BotanicalGarden.Systems
                 foreach (var kv in _counts)
                 {
                     var item = GameDatabase.Instance.GetItem(kv.Key);
-                    if (item != null && !item.isTool) used += kv.Value;
+                    if (UsesSpace(item)) used += kv.Value;
                 }
                 return used;
             }
@@ -36,7 +40,7 @@ namespace BotanicalGarden.Systems
         public int Count(ItemData item) => item != null && _counts.TryGetValue(item.id, out var c) ? c : 0;
         public bool Has(ItemData item, int amount = 1) => Count(item) >= amount;
 
-        public bool CanAdd(ItemData item, int amount) => item != null && (item.isTool || FreeSpace >= amount);
+        public bool CanAdd(ItemData item, int amount) => item != null && (!UsesSpace(item) || FreeSpace >= amount);
 
         public bool Add(ItemData item, int amount)
         {
@@ -85,7 +89,8 @@ namespace BotanicalGarden.Systems
             _counts.Clear();
             if (items != null)
                 foreach (var ic in items)
-                    if (ic.count > 0 && GameDatabase.Instance.GetItem(ic.id) != null) _counts[ic.id] = ic.count;
+                    if (ic.count > 0 && GameDatabase.Instance.GetItem(ic.id) != null)
+                        _counts[ic.id] = (_counts.TryGetValue(ic.id, out var have) ? have : 0) + ic.count;   // aynı id iki kez gelirse topla (kayıt taşıma)
             GameEvents.RaiseInventory();
         }
     }

@@ -16,6 +16,7 @@ namespace BotanicalGarden.Core
         public static event Action<string> PlantChanged;            // spotId
         public static event Action<string> Toast;
         public static event Action<ItemData, int> ItemSold;         // item, coins
+        public static event Action PlacementChanged;                // seraya obje kondu / taşındı / kaldırıldı
 
         public static void RaiseCoins(int v) => CoinsChanged?.Invoke(v);
         public static void RaiseGems(int v) => GemsChanged?.Invoke(v);
@@ -27,5 +28,6 @@ namespace BotanicalGarden.Core
         public static void RaisePlant(string spotId) => PlantChanged?.Invoke(spotId);
         public static void ShowToast(string msg) => Toast?.Invoke(msg);
         public static void RaiseItemSold(ItemData item, int coins) => ItemSold?.Invoke(item, coins);
+        public static void RaisePlacement() => PlacementChanged?.Invoke();
     }
 }

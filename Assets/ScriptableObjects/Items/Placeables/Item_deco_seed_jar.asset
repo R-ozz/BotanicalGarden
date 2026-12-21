@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a632772c3977f8440be0242a91b11f77, type: 3}
+  m_Name: Item_deco_seed_jar
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlaceableData
+  id: deco_seed_jar
+  displayName: Tohum Kavanozu
+  category: 5
+  icon: {fileID: -55751097, guid: 7e7551d811a03d44c9ccc455dfd5f21e, type: 3}
+  buyPrice: 60
+  sellPrice: 0
+  unlockLevel: 2
+  isTool: 0
+  plant: {fileID: 0}
+  description: "Dekor: yerle\u015Ftirince m\xFC\u015Fteri bah\u015Fi\u015Fi +%3."
+  prefab: {fileID: 1940348387937892933, guid: 45923f7d77a69354fb3c20f8e756bad1, type: 3}
+  footprint: {x: 2, y: 1}
+  plantSlots: 0
+  storageBonus: 0
+  isDecoration: 1
+  hideArtWhenPlanted: 0

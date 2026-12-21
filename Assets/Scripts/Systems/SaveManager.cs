@@ -67,19 +67,58 @@ namespace BotanicalGarden.Systems
             if (rose) InventoryManager.Instance.Add(rose.seedItem, 2);
             var scanner = db.GetItem("tool_scanner"); if (scanner) InventoryManager.Instance.Add(scanner, 1);
             var can = db.GetItem("tool_watering_can"); if (can) InventoryManager.Instance.Add(can, 1);
+            GiveStarterFurniture();
             PlantManager.Instance.Import(null);
+            World.PlacementSystem.Import(null);   // sera boş başlar: oyuncu kendisi yerleştirir
             ExpansionManager.Instance.Import(null);
             OrderManager.Instance.SetState(null, 0, null, 0);
             if (GameClock.Instance) GameClock.Instance.TotalActiveSeconds = 0f;
             GameEvents.ShowToast("Botanical Garden'a hoş geldin! Tohum ek, sula ve sat.");
         }
 
+        /// <summary>Boş serada başlangıç için 2 saksı + 1 tezgah (envantere, yerleştirilmemiş).</summary>
+        static void GiveStarterFurniture()
+        {
+            var db = GameDatabase.Instance;
+            var pot = db.GetItem("place_pot_terracotta"); if (pot) InventoryManager.Instance.Add(pot, 2);
+            var bench = db.GetItem("place_bench"); if (bench) InventoryManager.Instance.Add(bench, 1);
+        }
+
+        /// <summary>
+        /// Eski kayıt (sabit "gh_" saksılı sera) -> yeni boş sera. Eski saksılardaki bitkiler kaybolmasın:
+        /// ekili her bitki için tohumu, hasada hazır olanlar için ürünü envantere geri verilir.
+        /// </summary>
+        static void MigrateOldGreenhouse(SaveData d)
+        {
+            var db = GameDatabase.Instance;
+            int refunded = 0;
+            for (int i = d.plants.Count - 1; i >= 0; i--)
+            {
+                var p = d.plants[i];
+                if (p.spotId == null || !p.spotId.StartsWith("gh_")) continue;
+                var plant = p.IsEmpty ? null : db.GetPlant(p.plantId);
+                if (plant != null)
+                {
+                    bool ready = PlantManager.StageOf(p, plant) == GrowthStage.Ready;
+                    var give = ready ? plant.productItem : plant.seedItem;
+                    if (give) { d.inventory.Add(new SaveData.ItemCount { id = give.id, count = 1 }); refunded++; }
+                }
+                d.plants.RemoveAt(i);
+            }
+            d.greenhouseV2 = true;
+            Debug.Log($"[Botanical] Old greenhouse save migrated: {refunded} plant(s) returned to the inventory.");
+        }
+
         void Apply(SaveData d)
         {
+            bool migrate = !d.greenhouseV2;
+            if (migrate) MigrateOldGreenhouse(d);
             EconomyManager.Instance.SetState(d.coins, d.gems);
             LevelManager.Instance.SetState(d.level, d.totalXp);
             InventoryManager.Instance.Import(d.inventory);
+            if (migrate) { GiveStarterFurniture(); GameEvents.ShowToast("Sera yenilendi! Eski bitkiler envanterinde, saksıları yerleştir."); }
             PlantManager.Instance.Import(d.plants);
+            World.PlacementSystem.Import(d.placedObjects);
             ExpansionManager.Instance.Import(d.unlockedAreas);
             OrderManager.Instance.SetState(d.activeOrders, d.completedOrders, d.completedOrderIds, d.orderSerial);
             if (GameClock.Instance) GameClock.Instance.TotalActiveSeconds = d.activeSeconds;
@@ -103,7 +142,9 @@ namespace BotanicalGarden.Systems
                 completedOrders = OrderManager.Instance.CompletedCount,
                 completedOrderIds = OrderManager.Instance.CompletedIds,
                 orderSerial = OrderManager.Instance.Serial,
-                musicVolume = AudioListener.volume
+                musicVolume = AudioListener.volume,
+                placedObjects = World.PlacementSystem.Export(),
+                greenhouseV2 = true
             };
             foreach (var kv in InventoryManager.Instance.Export())
                 d.inventory.Add(new SaveData.ItemCount { id = kv.Key, count = kv.Value });

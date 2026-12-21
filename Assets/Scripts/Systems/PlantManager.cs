@@ -32,6 +32,7 @@ namespace BotanicalGarden.Systems
 
         public PlantState GetOrCreate(string spotId, int lightLevel)
         {
+            if (string.IsNullOrEmpty(spotId)) return null;   // prefab kopyası henüz kimlik almadıysa durum oluşturma
             if (!_states.TryGetValue(spotId, out var s))
             {
                 s = new PlantState { spotId = spotId, lightLevel = lightLevel };
@@ -39,6 +40,12 @@ namespace BotanicalGarden.Systems
             }
             s.lightLevel = lightLevel;
             return s;
+        }
+
+        /// <summary>Yerleştirilen saksı / raf envantere geri alınınca boş saksı durumunu siler.</summary>
+        public void Remove(string spotId)
+        {
+            if (!string.IsNullOrEmpty(spotId)) _states.Remove(spotId);
         }
 
         public PlantState Get(string spotId) => _states.TryGetValue(spotId, out var s) ? s : null;

@@ -9,6 +9,10 @@ namespace BotanicalGarden.Systems
         [Serializable]
         public class ItemCount { public string id; public int count; }
 
+        /// <summary>Seraya yerleştirilmiş bir obje: hangi eşya, hangi hücre, aynalı mı.</summary>
+        [Serializable]
+        public class PlacedItem { public string uid; public string itemId; public string scene; public int cellX, cellY; public bool flipped; }
+
         public int version = 1;
         public int level = 1;
         public int totalXp;
@@ -23,5 +27,7 @@ namespace BotanicalGarden.Systems
         public List<string> completedOrderIds = new List<string>();
         public int orderSerial;
         public float musicVolume = 1f;
+        public List<PlacedItem> placedObjects = new List<PlacedItem>();
+        public bool greenhouseV2;   // true: yeni boş sera düzenine geçildi (eski sabit saksılar taşındı)
     }
 }

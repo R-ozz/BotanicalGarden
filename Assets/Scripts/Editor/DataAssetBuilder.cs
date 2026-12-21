@@ -17,6 +17,9 @@ namespace BotanicalGarden.EditorTools
         static Sprite Plant(int r, int c) => Sub(PlantsSheet, $"Plants_Sheet_r{r}_c{c}");
         public static Sprite Tool(int r, int c) => Sub(ToolsSheet, $"Tools_Sheet_r{r}_c{c}");
 
+        /// <summary>Yer tutucu mobilya çizimi (PLACEHOLDER_Furniture_<id>.png). Yoksa null.</summary>
+        static Sprite FurnitureArt(string id) => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Placeholders/PLACEHOLDER_Furniture_{id}.png");
+
         static T Asset<T>(string path) where T : ScriptableObject
         {
             var a = AssetDatabase.LoadAssetAtPath<T>(path);
@@ -124,11 +127,34 @@ namespace BotanicalGarden.EditorTools
             Item("tool_gloves", "Bahçe Eldiveni", ItemCategory.Tool, Tool(1, 5), 70, 0, 2, true, "Zararlıların verdiği hasar yarıya iner.");
             Item("tool_mister", "Püskürtücü", ItemCategory.Tool, Tool(0, 3), 90, 0, 3, true, "Sulama %25 daha uzun dayanır.");
             Item("tool_shears", "Budama Makası", ItemCategory.Tool, Tool(0, 4), 120, 0, 4, true, "Hasatta %30 şansla +1 ürün.");
-            Item("deco_flower_basket", "Çiçek Sepeti", ItemCategory.Decoration, Tool(4, 6), 80, 0, 2, false, "Dekor: müşteri bahşişi +%3.");
-            Item("deco_seed_jar", "Tohum Kavanozu", ItemCategory.Decoration, Tool(3, 6), 60, 0, 2, false, "Dekor: müşteri bahşişi +%3.");
-            Item("deco_planter_box", "Ahşap Saksılık", ItemCategory.Decoration, Tool(3, 2), 100, 0, 3, false, "Dekor: müşteri bahşişi +%3.");
-            Item("deco_hanging_basket", "Asma Saksı", ItemCategory.Decoration, Tool(3, 3), 120, 0, 3, false, "Dekor: müşteri bahşişi +%3.");
-            Item("deco_lantern_sign", "Bitki Kitabı", ItemCategory.Decoration, Tool(4, 2), 150, 0, 4, false, "Dekor: müşteri bahşişi +%3.");
+            // ----- yerleştirilebilir objeler (seraya konur). Eski deco_* id'leri korunur: eski kayıttaki dekorlar kaybolmaz.
+            PlaceableData Placeable(string id, string name, ItemCategory cat, Sprite icon, int buy, int lvl, Vector2Int footprint,
+                                    int slots, bool deco, bool potArt, int storage, string desc)
+            {
+                // Eski sürümde deco_* düz ItemData idi (Items/Decoration). Aynı id iki kez listelenmesin diye eski asset silinir.
+                string old = $"{SO}/Items/Decoration/Item_{id}.asset";
+                if (AssetDatabase.LoadAssetAtPath<ScriptableObject>(old) != null) AssetDatabase.DeleteAsset(old);
+                var p = Asset<PlaceableData>($"{SO}/Items/Placeables/Item_{id}.asset");
+                p.id = id; p.displayName = name; p.category = cat; p.icon = icon; p.buyPrice = buy; p.sellPrice = 0;
+                p.unlockLevel = lvl; p.isTool = false; p.description = desc;
+                p.footprint = footprint; p.plantSlots = slots; p.isDecoration = deco; p.hideArtWhenPlanted = potArt; p.storageBonus = storage;
+                EditorUtility.SetDirty(p);
+                items.Add(p);
+                return p;
+            }
+            var furnitureIcon = FurnitureArt("place_shelf");
+            Placeable("place_pot_terracotta", "Toprak Saksı (Yer)", ItemCategory.Furniture, Tool(3, 0), 15, 1, new Vector2Int(2, 1), 1, false, true, 0, "Seraya koy, içine 1 bitki ek.");
+            Placeable("place_pot_cream", "Krem Saksı (Yer)", ItemCategory.Furniture, Tool(3, 1), 25, 2, new Vector2Int(2, 1), 1, false, true, 0, "Seraya koy, içine 1 bitki ek.");
+            Placeable("place_bench", "Bitki Tezgahı", ItemCategory.Furniture, FurnitureArt("place_bench"), 60, 1, new Vector2Int(7, 2), 3, false, false, 0, "3 bitkilik tezgah.");
+            Placeable("place_display", "Sergi Masası", ItemCategory.Furniture, FurnitureArt("place_display"), 70, 2, new Vector2Int(5, 2), 2, false, false, 0, "2 bitkilik küçük masa.");
+            Placeable("place_shelf", "Bitki Rafı", ItemCategory.Furniture, furnitureIcon, 120, 3, new Vector2Int(6, 2), 4, false, false, 0, "İki katlı raf: 4 bitki.");
+            Placeable("place_storage", "Depo Rafı", ItemCategory.Furniture, FurnitureArt("place_storage"), 150, 3, new Vector2Int(5, 2), 0, false, false, 10, "Depo kapasitesi +10.");
+            Placeable("deco_flower_basket", "Çiçek Sepeti", ItemCategory.Decoration, Tool(4, 6), 80, 2, new Vector2Int(2, 1), 0, true, false, 0, "Dekor: yerleştirince müşteri bahşişi +%3.");
+            Placeable("deco_seed_jar", "Tohum Kavanozu", ItemCategory.Decoration, Tool(3, 6), 60, 2, new Vector2Int(2, 1), 0, true, false, 0, "Dekor: yerleştirince müşteri bahşişi +%3.");
+            Placeable("deco_planter_box", "Ahşap Saksılık", ItemCategory.Furniture, Tool(3, 2), 100, 3, new Vector2Int(4, 2), 2, false, false, 0, "2 bitkilik ahşap saksılık.");
+            Placeable("deco_hanging_basket", "Sarkan Sepet", ItemCategory.Decoration, Tool(3, 3), 120, 3, new Vector2Int(2, 1), 0, true, false, 0, "Dekor: yerleştirince müşteri bahşişi +%3.");
+            Placeable("deco_lantern_sign", "Bitki Kitabı", ItemCategory.Decoration, Tool(4, 2), 150, 4, new Vector2Int(2, 1), 0, true, false, 0, "Dekor: yerleştirince müşteri bahşişi +%3.");
+            Placeable("deco_crate", "Ahşap Kasa", ItemCategory.Decoration, Tool(4, 5), 40, 1, new Vector2Int(3, 2), 0, true, false, 0, "Dekor: yerleştirince müşteri bahşişi +%3.");
 
             // ----- places: the provided building images, bought in the shop ("Mekanlar") and shown on their map spot
             var places = new List<ExpansionData>();
@@ -188,12 +214,59 @@ namespace BotanicalGarden.EditorTools
                 charSets.Add(set);
             }
 
+            // ----- müşteri diyalogları (kullanıcının örnek cümleleri). Davranış kodda, metin asset'te.
+            var dialogues = new List<CustomerDialogueData>();
+            void Dialogue(string file, DialogueContext ctx, string question, params DialogueOption[] options)
+            {
+                var d = Asset<CustomerDialogueData>($"{SO}/Dialogues/Dialogue_{file}.asset");
+                d.context = ctx; d.question = question; d.options = options;
+                EditorUtility.SetDirty(d);
+                dialogues.Add(d);
+            }
+            DialogueOption Opt(string text, DialogueAction action, string reply, string plantId = null) =>
+                new DialogueOption { text = text, action = action, reply = reply, plant = plantId != null ? byId[plantId] : null };
+
+            Dialogue("EasyCare", DialogueContext.NearPlayer, "Bana bakımı kolay bir bitki önerebilir misin?",
+                Opt("Sukulent önerebilirim.", DialogueAction.SellPlant, "Harika, az su istiyormuş. Alıyorum!", "succulent"),
+                Opt("Monstera'ya bakabilirsin.", DialogueAction.SellPlant, "Ne güzel yaprakları var. Bunu alayım!", "monstera"),
+                Opt("Şu anda yardımcı olamıyorum.", DialogueAction.Decline, "Tamam, ben biraz daha bakınayım."));
+            Dialogue("PinkFlower", DialogueContext.NearPlayer, "Merhaba! Bana güzel bir pembe çiçek önerebilir misin?",
+                Opt("Gül çok güzel olur.", DialogueAction.SellPlant, "Pembe gül! Tam aradığım.", "rose"),
+                Opt("Lale de pembe açar.", DialogueAction.SellPlant, "Lale olsun o zaman.", "tulip"),
+                Opt("Şu anda yardımcı olamıyorum.", DialogueAction.Decline, "Peki, teşekkürler."));
+            Dialogue("CareHard", DialogueContext.NearPlayer, "Bu bitkinin bakımı zor mu?",
+                Opt("Hayır, haftada bir sulaman yeter.", DialogueAction.Info, "Oh, içim rahatladı!"),
+                Opt("Bunun yerine sukulent önereyim.", DialogueAction.SellPlant, "Daha kolaysa onu alayım.", "succulent"),
+                Opt("Şu anda yardımcı olamıyorum.", DialogueAction.Decline, "Anladım, sonra sorarım."));
+            Dialogue("NeedSucculent", DialogueContext.NearPlayer, "Bana bir sukulent lazım, yardımcı olabilir misin?",
+                Opt("Tabii, işte sukulent.", DialogueAction.SellPlant, "Süper, teşekkürler!", "succulent"),
+                Opt("Aloe vera da sukulenttir.", DialogueAction.SellPlant, "Aloe vera olsun!", "aloe"),
+                Opt("Şu anda yardımcı olamıyorum.", DialogueAction.Decline, "Başka zaman uğrarım."));
+            Dialogue("Lavender", DialogueContext.NearPlayer, "Burada lavanta bulabilir miyim?",
+                Opt("Evet, lavantamız var.", DialogueAction.SellPlant, "Kokusuna bayılıyorum. Alıyorum!", "lavender"),
+                Opt("Stokta ne varsa göstereyim.", DialogueAction.OfferAlternative, ""),
+                Opt("Şu anda yardımcı olamıyorum.", DialogueAction.Decline, "Peki, belki sonra."));
+            Dialogue("NewPlant", DialogueContext.NearPlayer, "Yeni bir bitki arıyorum, ne önerirsin?",
+                Opt("Stoktaki en iyi bitkiyi göstereyim.", DialogueAction.OfferAlternative, ""),
+                Opt("Papatya her yere yakışır.", DialogueAction.SellPlant, "Sade ve güzel. Alayım!", "daisy"),
+                Opt("Şu anda yardımcı olamıyorum.", DialogueAction.Decline, "Tamam, etrafa bakayım."));
+            // Kasada: müşteri seçtiği ürünü getirmiştir ({urun}, {fiyat} müşterinin istediği ürünle dolar).
+            Dialogue("Cashier_Buy", DialogueContext.Cashier, "Merhaba! {urun} almak istiyorum. Fiyatı {fiyat} coin, değil mi?",
+                Opt("Evet, buyurun. (Sat)", DialogueAction.SellRequested, "Teşekkürler, iyi günler!"),
+                Opt("Onun yerine başka bir şey önereyim.", DialogueAction.OfferAlternative, ""),
+                Opt("Kusura bakmayın, satamıyorum.", DialogueAction.Decline, "Hmm, peki..."));
+            Dialogue("Cashier_Gift", DialogueContext.Cashier, "Bu {urun} hediye için. Paketleyebilir misiniz?",
+                Opt("Tabii, paketleyip satayım.", DialogueAction.SellRequested, "Çok tatlı oldu, teşekkürler!"),
+                Opt("Bakımı kolay, sevecekler.", DialogueAction.Info, "Bilgi için sağ olun, biraz düşüneceğim."),
+                Opt("Şu anda satamıyorum.", DialogueAction.Decline, "Başka yerden bakarım."));
+
             // ----- database
             Directory.CreateDirectory("Assets/Resources");
             var db = Asset<GameDatabase>("Assets/Resources/GameDatabase.asset");
             db.economy = eco;
             db.plants = plants.ToArray();
             db.items = items.ToArray();
+            db.dialogues = dialogues.ToArray();
             db.expansions = places.ToArray();
             db.playerSprites = charSets[0];
             db.customerSprites = charSets.GetRange(1, 5).ToArray();

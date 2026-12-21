@@ -31,6 +31,8 @@ namespace BotanicalGarden.Data
         [Tooltip("Customer walk sheets (sliced sprites, 4 rows x 8 frames).")]
         public CharacterSpriteSet[] customerSprites;
         public CharacterSpriteSet playerSprites;
+        [Tooltip("Müşteri soruları (ScriptableObject). Bağlam: kasa / oyuncunun yanı / her ikisi.")]
+        public CustomerDialogueData[] dialogues;
 
         public ItemData GetItem(string id)
         {

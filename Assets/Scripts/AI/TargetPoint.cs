@@ -10,6 +10,8 @@ namespace BotanicalGarden.AI
         public TargetPointType type;
         [Tooltip("Queue order (0 = front of the cashier line).")]
         public int order;
+        [Tooltip("Oyuncunun yerleştirdiği bir mobilyanın önündeki nokta (müşteriler önce bunlara bakar).")]
+        public bool isPlaced;
         public Object ReservedBy { get; set; }
         public bool IsFree => ReservedBy == null;
 

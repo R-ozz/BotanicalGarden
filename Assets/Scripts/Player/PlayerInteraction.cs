@@ -33,6 +33,7 @@ namespace BotanicalGarden.Player
         void OnTap(Vector2 screenPos)
         {
             if (UI.UIManager.Instance != null && UI.UIManager.Instance.IsModalOpen) return;
+            if (World.PlacementSystem.IsPlacing) return;   // yerleştirme modunda dokunuşları PlacementSystem kullanır
             if (_cam == null) _cam = Camera.main;
             Vector3 world = _cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -_cam.transform.position.z));
             world.z = 0f;
@@ -56,12 +57,18 @@ namespace BotanicalGarden.Player
             _controller.MoveTo(world);
         }
 
+        // NonAlloc fizik sorgusu (hocanın OptimizedPhysicsAndUI / RaycastNonAlloc örneği): sonuç dizisi bir kere
+        // ayrılır ve her dokunuşta tekrar kullanılır. OverlapPointAll her çağrıda yeni dizi oluşturup GC'ye çöp bırakıyordu.
+        static readonly Collider2D[] _pickHits = new Collider2D[16];
+        static ContactFilter2D _pickFilter = new ContactFilter2D { useTriggers = true };   // katman filtresi yok, trigger dahil
+
         static Interactable PickInteractable(Vector2 world)
         {
             Interactable best = null;
-            foreach (var col in Physics2D.OverlapPointAll(world))
+            int count = Physics2D.OverlapPoint(world, _pickFilter, _pickHits);
+            for (int i = 0; i < count; i++)
             {
-                var it = col.GetComponent<Interactable>();
+                var it = _pickHits[i].GetComponent<Interactable>();
                 if (it == null || !it.isActiveAndEnabled) continue;
                 if (best == null || it.priority > best.priority) best = it;
             }

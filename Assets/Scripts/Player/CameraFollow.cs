@@ -75,6 +75,8 @@ namespace BotanicalGarden.Player
             transform.position = Clamp(new Vector3(p.x, p.y, -10f));
         }
 
+        UnityEngine.AI.NavMeshAgent _agent;   // cached
+
         void LateUpdate()
         {
             if (Screen.width != _lastW || Screen.height != _lastH) ApplyLetterbox();
@@ -90,7 +92,7 @@ namespace BotanicalGarden.Player
             _cam.orthographicSize = Mathf.Min(_cam.orthographicSize, MaxAllowedSize());
 
             // Drag (mouse / one finger) pans the map; the camera returns to the player when the player walks.
-            if (input != null && input.DragDelta.sqrMagnitude > 0f && _cam.pixelHeight > 0)
+            if (input != null && input.DragDelta.sqrMagnitude > 0f && _cam.pixelHeight > 0 && !World.PlacementSystem.IsPlacing)   // yerleştirirken sürükleme objeyi taşır, kamerayı değil
             {
                 float unitsPerPixel = 2f * _cam.orthographicSize / _cam.pixelHeight;
                 transform.position = Clamp(transform.position - (Vector3)(input.DragDelta * unitsPerPixel));
@@ -99,8 +101,8 @@ namespace BotanicalGarden.Player
             }
             if (_panHold > 0f)
             {
-                var agent = target ? target.GetComponent<UnityEngine.AI.NavMeshAgent>() : null;
-                bool walking = agent && agent.enabled && agent.velocity.sqrMagnitude > 0.05f;
+                if (target && (_agent == null || _agent.transform != target)) _agent = target.GetComponent<UnityEngine.AI.NavMeshAgent>();   // bir kere al, her karede GetComponent çağırma
+                bool walking = _agent && _agent.enabled && _agent.velocity.sqrMagnitude > 0.05f;
                 _panHold = walking ? 0f : _panHold - Time.unscaledDeltaTime;
                 if (_panHold > 0f) return;
             }

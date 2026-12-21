@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a632772c3977f8440be0242a91b11f77, type: 3}
+  m_Name: Item_place_pot_terracotta
+  m_EditorClassIdentifier: BotanicalGarden::BotanicalGarden.Data.PlaceableData
+  id: place_pot_terracotta
+  displayName: "Toprak Saks\u0131 (Yer)"
+  category: 7
+  icon: {fileID: -1929610134, guid: 7e7551d811a03d44c9ccc455dfd5f21e, type: 3}
+  buyPrice: 15
+  sellPrice: 0
+  unlockLevel: 1
+  isTool: 0
+  plant: {fileID: 0}
+  description: "Seraya koy, i\xE7ine 1 bitki ek."
+  prefab: {fileID: 7379052177921626207, guid: 8e410db88f5b4704e8b9da24fcbff5ac, type: 3}
+  footprint: {x: 2, y: 1}
+  plantSlots: 1
+  storageBonus: 0
+  isDecoration: 0
+  hideArtWhenPlanted: 1
